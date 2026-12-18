@@ -539,7 +539,7 @@
           <td><strong>BLAKE / BLAKE2</strong></td>
           <td>Hao et al. (Inscrypt 2014, ePrint 2014/1012); Biryukov–Nikolić–Roy (2011)</td>
           <td>7.5–8.5 rounds</td>
-          <td>Boomerang / impossible-differential distinguishers on internal permutation/compression (e.g. 8 R BLAKE-256 at 2<sup>198</sup>, 7.5 R BLAKE2s at 2<sup>184</sup>); do not produce collisions, preimages, or key recovery.</td>
+          <td>Boomerang / impossible-differential distinguishers on internal keyed permutation/compression (8 R BLAKE-256 at 2<sup>198</sup>, 7.5 R BLAKE2s at 2<sup>184</sup>; and ePrint 2023/299 reaching 8 R BLAKE2s and full 7 R BLAKE3 keyed permutation at 2<sup>180</sup>); distinguishers only — do not produce hash collisions, preimages, or key recovery.</td>
         </tr>
         <tr>
           <td><strong>BLAKE2b (preimage)</strong></td>
@@ -661,7 +661,7 @@
     For attacks that stream <code>D</code> plaintext/keystream pairs sequentially without random-access storage (e.g., systolic PNB rings on Salsa20/ChaCha20 with <code>O(1)</code> local wire length, small streaming parity counters on Serpent-128, or on-the-fly filtering on DES), data streaming still incurs its sequential work floor (<code>AT ≈ max(c · W, c<sub>D</sub> · D)</code>) rather than random-access <code>W · √D</code>; random-access lookup/distillation tables of size <code>M</code> pay <code>W · √M</code> (so hidden large tables such as Salsa20/8.5’s <code>M = 2<sup>102</sup></code> and ChaCha7.5’s <code>M = 2<sup>234</sup></code> remain decisively excluded).
     Primitives with zero qualifying attacks have unbounded headroom (<code>∞</code>, plotted at the top ceiling).
     Salsa20 and ChaCha20 are measured in double-rounds (10 DR = 20 single-rounds); SHA-2, SM3, RIPEMD-160, and MD/SHA-1 are measured in compression steps.
-    To avoid collapsing all broken hashes to 1.00 at publication, fallen MD/SHA hashes are calibrated against SHA-256’s 39-step ruler using approximate per-step mixing weights (MD4 0.45×, MD5/RIPEMD 0.55×, HAVAL-128 0.40×, SHA-0 0.65×, SHA-1 0.75×, SHA-2 1.00×).
+    <br><strong>Y-Axis Normalization &amp; Rationale:</strong> Different primitives define rounds of different size (7 rounds of BLAKE3 vs. 24 rounds of SHA-3 vs. 64 steps of SHA-256), and scaling each card to its own largest ancestor distorts cross-algorithm comparisons (making a 7-round descendant look shorter solely because an ancestor had 14 rounds). In <strong>Normalized mode</strong> (default), every card shares one Y-axis where <code>1×</code> equals that lineage’s <strong>smallest unbroken round count today</strong> (<code>⌊best attack⌋ + 1</code>, e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/SHA-512, 4 DR = 8 SR for ChaCha20) — equating each unbroken algorithm’s least-rounds unbroken version to the same height without <code>1/x</code> distortion or hand-tuned per-step weights. For fully <strong>broken</strong> primitives (where no unbroken round count exists), the full broken design sits on that same <code>1×</code> threshold line with zero remaining margin above it. <strong>Intra-year timing:</strong> when multiple novel attacks occur within a single year (especially 2026), each milestone is plotted at its verified ePrint/arXiv/publication month (fractional year) so chronological progression stays visible; the step curve tracks the running best round count while individual dots mark each published advance.
     Related: <a href="https://servil-software-factory.github.io/blincs-paper/">BLINCS Portal</a> ·
     <a href="https://eprint.iacr.org/2012/318">Bernstein &amp; Lange (2012/318)</a> ·
     <a href="https://servil-software-factory.github.io/symmetric-cryptography-survey/">Symmetric Cryptography Survey</a>.
@@ -706,14 +706,8 @@ const PRIMITIVES = [
     lineageGroup: "arx-hash", lineageLabel: "← BLAKE2s",
     events: [
       { yr: 2020, broken: 0, full: 7, label: "Published (10 → 7 R)", comp: "No attack (spec §4.4 gives 2 R trail bounds)", status: "design", note: "Derived from BLAKE2s; 7 rounds. Spec Table 5 lists differential trail probabilities, not a collision or preimage attack." },
-      {
-        yr: 2026, broken: 3.0, full: 7, label: "2026 breaks (2 R exploratory → 3 R executed, Goldzweig)", comp: "3 R practical (exhibited 129 B / 3-block std-IV pair; full 512-bit state collision on Block 1)", status: "preprint",
-        note: "Exploratory 2-round HashSmash candidate followed by Goldzweig's exhibited practical 3-round standard-IV collision (Dec 17, 2026).",
-        papers: [
-          { label: "HashSmash blake3-r2 (exploratory)", broken: 2.0, comp: "Claimed W ≈ 2^62.62 (+2^54 precomp), M ≈ 36 MiB, p = 0.39 (AT/p ≪ 2^128)", status: "preprint", note: "Exploratory heuristic 2-round candidate (Layr-Labs/hash-smash @ 0350ee27); no full 2-round collision exhibited." },
-          { label: "Goldzweig (@omergoldz, Dec 17, 2026 — 3 rounds executed)", broken: 3.0, comp: "Practical (exhibited 129 B / 3-block standard-IV pair; exact runtime unreported)", status: "preprint", note: "Actual colliding message pair published at x.com/omergoldz/status/2133592917159629282 and independently verified (3-block ordinary collision: 64 B chosen-CV prefix + 64 B flags=0 colliding block achieving a full 512-bit state collision via a 4-word modular-XOR local collision on m[2,3,11,13] + 1 B 0x00; does not collide at 4–7 rounds)." }
-        ]
-      }
+      { yr: 2026.75, dateLabel: "Oct 2026", broken: 2.0, full: 7, label: "HashSmash blake3-r2 (exploratory, Oct 2026)", comp: "Claimed W ≈ 2^62.62 (+2^54 precomp), M ≈ 36 MiB, p = 0.39 (AT/p ≪ 2^128)", status: "preprint", note: "Exploratory heuristic 2-round candidate (Layr-Labs/hash-smash, first committed Oct 2, 2026; @ 0350ee27 Oct 23, 2026); no full 2-round collision exhibited." },
+      { yr: 2026.96, dateLabel: "Dec 2026", broken: 3.0, full: 7, label: "Goldzweig (@omergoldz, Dec 17, 2026 — 3 rounds executed)", comp: "Practical (exhibited 129 B / 3-block std-IV pair; full 512-bit state collision on Block 1; exact runtime unreported)", status: "preprint", note: "Actual colliding message pair published at x.com/omergoldz/status/2133592917159629282 and independently verified (64 B chosen-CV prefix + 64 B flags=0 colliding block via 4-word modular-XOR local collision on m[2,3,11,13] + 1 B 0x00; does not collide at 4–7 rounds)." }
     ]
   },
   {
@@ -882,15 +876,9 @@ const PRIMITIVES = [
       { yr: 1996, broken: 0, full: 80, label: "Published (Dobbertin, Bosselaers, Preneel)", comp: "—", status: "design", note: "80 steps (5 rounds × 16 steps, dual branch)." },
       { yr: 2017, broken: 30, full: 80, label: "Liu, Mendel & Wang (ASIACRYPT 2017, ePrint 2017/800)", comp: "T ≈ 2^70, low M", status: "reviewed", note: "First standard-IV collision on round-reduced RIPEMD-160 (Mendel et al. ASIACRYPT 2013 was SFS-only)." },
       { yr: 2019, broken: 34, full: 80, label: "Liu, Mendel & Wang (CRYPTO 2019, ePrint 2018/652)", comp: "T ≈ 2^74.3 (31 st practical at 2^41.5)", status: "reviewed", note: "34-step theoretical and 30/31-step practical standard-IV collisions." },
-      {
-        yr: 2023, broken: 40, full: 80, label: "2 reviewed advances in 2023 (36 → 40 steps)", comp: "36 st: 2^64.5; 40 st practical", status: "reviewed",
-        note: "Two peer-reviewed 2023 advances reaching 40-step practical standard-IV collision.",
-        papers: [
-          { label: "Liu et al. (EUROCRYPT 2023, ePrint 2023/277)", broken: 36, comp: "T ≈ 2^64.5, low M", status: "reviewed", note: "36-step standard-IV collision via MILP characteristic search." },
-          { label: "Li, Liu & Wang (ToSC 2023, ePrint 2024/350)", broken: 40, comp: "Practical (40 st)", status: "reviewed", note: "Exhibited colliding message pair for 40-step standard-IV RIPEMD-160." }
-        ]
-      },
-      { yr: 2026, broken: 42, full: 80, label: "Lu, Yu, Li, Zhang & Lin (ePrint 2026/1744)", comp: "Practical (T ≈ 2^47.4, 3 pairs exhibited)", status: "preprint", note: "Three exhibited colliding message pairs for 42-step standard-IV RIPEMD-160." }
+      { yr: 2023.15, dateLabel: "Feb 2023", broken: 36, full: 80, label: "Liu et al. (EUROCRYPT 2023, ePrint 2023/277)", comp: "T ≈ 2^64.5, low M", status: "reviewed", note: "36-step standard-IV collision via MILP characteristic search (submitted Feb 24, 2023)." },
+      { yr: 2023.92, dateLabel: "Dec 2023", broken: 40, full: 80, label: "Li, Liu & Wang (ToSC 2023, ePrint 2024/350)", comp: "Practical (40 st)", status: "reviewed", note: "Exhibited colliding message pair for 40-step standard-IV RIPEMD-160." },
+      { yr: 2026.64, dateLabel: "Aug 2026", broken: 42, full: 80, label: "Lu, Yu, Li, Zhang & Lin (ePrint 2026/1744)", comp: "Practical (T ≈ 2^47.4, 3 pairs exhibited)", status: "preprint", note: "Three exhibited colliding message pairs for 42-step standard-IV RIPEMD-160 (submitted Aug 20, 2026)." }
     ]
   },
   {
@@ -900,14 +888,10 @@ const PRIMITIVES = [
       { yr: 2008, broken: 24, full: 80, label: "Sanadhya & Sarkar (INDOCRYPT 2008, ePrint 2008/270)", comp: "T ≈ 2^32.5, practical", status: "reviewed", note: "24-step practical std-IV collision." },
       { yr: 2015, broken: 27, full: 80, label: "Dobraunig, Eichlseder & Mendel (ASIACRYPT 2015)", comp: "Practical (27 st), tiny M", status: "reviewed", note: "27-step practical std-IV collision." },
       { yr: 2024, broken: 31, full: 80, label: "Li, Liu & Wang (EUROCRYPT 2024, ePrint 2024/349)", comp: "28 st prac.; 31 st T = 2^115.6, M = 2^77.3 (→ 2^85.5 / 29s prac. CRYPTO 2025)", status: "reviewed", note: "First 28-step practical and 31-step theoretical std-IV SHA-512 collisions (31 st improved to 2^97.3 / M=2^35.2 at ASIACRYPT 2024 and 2^85.5 / M=2^44.4 at CRYPTO 2025)." },
-      {
-        yr: 2026, broken: 39, full: 80, label: "CRYPTO 2026 (35s prac.) & 39-step preprints", comp: "35s prac. (CRYPTO 2026); 39s: 2^178 → 2^131.3 → 2^101", status: "preprint",
-        note: "Peer-reviewed 35-step practical / 37-step theoretical collision at CRYPTO 2026, plus 39-step preprints.",
-        papers: [
-          { label: "Li, Liu, Wang & Shi (CRYPTO 2026, ePrint 2026/1080)", broken: 37, comp: "35 st practical; 36/37 st theoretical", status: "reviewed", note: "First exhibited 35-step SHA-512 collision and theoretical extension to 36/37 steps." },
-          { label: "Li et al. (2026/1120) → Gong et al. (2026/2867) → Porechna et al. (arXiv:2611.38903)", broken: 39, comp: "T ≈ 2^178 (Li) → 2^131.3 (Gong) → 2^101 (Porechna), small M", status: "preprint", note: "39-step standard-IV SHA-512 collision estimates well below 2^256." }
-        ]
-      }
+      { yr: 2026.41, dateLabel: "May 2026", broken: 37, full: 80, label: "Li, Liu, Wang & Shi (CRYPTO 2026, ePrint 2026/1080)", comp: "35 st practical; 36/37 st theoretical", status: "reviewed", note: "First exhibited 35-step SHA-512 collision and theoretical extension to 36/37 steps (submitted May 28, 2026)." },
+      { yr: 2026.42, dateLabel: "Jun 2026", broken: 39, full: 80, label: "Li et al. (ePrint 2026/1120 — 39 steps)", comp: "T ≈ 2^178, small M", status: "preprint", note: "First 39-step standard-IV SHA-512 collision estimate (submitted Jun 1, 2026)." },
+      { yr: 2026.86, dateLabel: "Nov 11, 2026", broken: 39, full: 80, label: "Gong et al. (ePrint 2026/2867 — 39 steps)", comp: "T ≈ 2^131.3, small M", status: "preprint", note: "Improved 39-step SHA-512 collision complexity (submitted Nov 11, 2026)." },
+      { yr: 2026.91, dateLabel: "Nov 28, 2026", broken: 39, full: 80, label: "Porechna et al. (arXiv:2611.38903 — 39 steps)", comp: "T ≈ 2^101, small M", status: "preprint", note: "Further improved 39-step SHA-512 collision complexity (submitted Nov 28, 2026)." }
     ]
   },
   {
@@ -952,29 +936,17 @@ const PRIMITIVES = [
     events: [
       { yr: 2001, broken: 0, full: 64, label: "Published (FIPS 180-2)", comp: "—", status: "design", note: "64 compression steps." },
       { yr: 2006, broken: 18, full: 64, label: "Mendel et al. (FSE 2006)", comp: "Practical, tiny M", status: "reviewed", note: "18-step practical std-IV collision." },
-      {
-        yr: 2008, broken: 24, full: 64, label: "3 landmark 2008 papers (21 → 24 steps)", comp: "24 st: T ≈ 2^28.5, practical", status: "reviewed",
-        note: "Nikolić & Biryukov reached 21 steps (FSE 2008); Indesteege et al. (SAC 2008) and Sanadhya & Sarkar (INDOCRYPT 2008) reached 24 steps.",
-        papers: [
-          { label: "Nikolić & Biryukov (FSE 2008)", broken: 21, comp: "Practical (~2^19)", status: "reviewed", note: "21-step practical standard-IV collision." },
-          { label: "Indesteege, Mendel, Preneel & Rechberger (SAC 2008, ePrint 2008/131)", broken: 24, comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "First 23- and 24-step standard-IV collisions on SHA-256." },
-          { label: "Sanadhya & Sarkar (INDOCRYPT 2008, ePrint 2008/270)", broken: 24, comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "24-step practical standard-IV collision (ACNS 2008 reached 18 steps)." }
-        ]
-      },
+      { yr: 2008.11, dateLabel: "Feb 2008", broken: 21, full: 64, label: "Nikolić & Biryukov (FSE 2008)", comp: "Practical (~2^19)", status: "reviewed", note: "21-step practical standard-IV collision." },
+      { yr: 2008.23, dateLabel: "Mar 2008", broken: 24, full: 64, label: "Indesteege, Mendel, Preneel & Rechberger (SAC 2008, ePrint 2008/131)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "First 23- and 24-step standard-IV collisions on SHA-256 (submitted Mar 25, 2008)." },
+      { yr: 2008.46, dateLabel: "Jun 2008", broken: 24, full: 64, label: "Sanadhya & Sarkar (INDOCRYPT 2008, ePrint 2008/270)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "24-step practical standard-IV collision (submitted Jun 18, 2008)." },
       { yr: 2011, broken: 27, full: 64, label: "Mendel, Nad & Schläffer (ASIACRYPT 2011)", comp: "Practical, tiny M", status: "reviewed", note: "27-step practical std-IV collision." },
       { yr: 2013, broken: 31, full: 64, label: "Mendel, Nad & Schläffer (EUROCRYPT 2013)", comp: "W ≈ 2^65.5, M ≈ 2^34 (2D AT ≈ 2^82.5 ≪ 2^128; 31s prac. ASIACRYPT 2024)", status: "reviewed", note: "31-step std-IV collision (executed practically by Li–Liu–Wang at ASIACRYPT 2024)." },
-      {
-        yr: 2026, broken: 39, full: 64, label: "6 landmark 2026 papers (35–37s reviewed; 38–39s preprints)", comp: "35s prac. (CRYPTO 2026); 38s exec. (53 GPU-h + 52.3k vCPU-h, 7.4 GB); 39s: 2^98.7, 1 MiB", status: "preprint",
-        note: "Peer-reviewed 2026 breakthroughs (EUROCRYPT & CRYPTO 2026: 35s practical, 37s theoretical) plus 38–39-step preprints.",
-        papers: [
-          { label: "Zhang, Li, Gao & Wang (EUROCRYPT 2026, ePrint 2026/232)", broken: 37, comp: "Theoretical (37 st)", status: "reviewed", note: "First 37-step collision attack on SHA-256 (first step-count advance in 12 years)." },
-          { label: "Li, Liu, Wang & Shi (CRYPTO 2026, ePrint 2026/1080)", broken: 37, comp: "35 st practical; 36/37 st theoretical", status: "reviewed", note: "First exhibited 35-step SHA-256 collision and memory-efficient theoretical 36/37-step attacks." },
-          { label: "Li et al. (ePrint 2026/1120 — 36s practical, 38s theoretical)", broken: 38, comp: "T = 2^104.3, negligible M", status: "preprint", note: "36-step practical + first 38-step standard-IV collision on SHA-256." },
-          { label: "Goldzweig (ePrint 2026/2913 — 38 steps executed)", broken: 38, comp: "T ≈ 2^54.8 (+2^57.5 table lookups), M = 7.4 GB, 52,300 vCPU-h precomp; executed in 53 GPU-h (~10% exp.)", status: "preprint", note: "Actual colliding message pair exhibited for 38-step standard-IV SHA-256." },
-          { label: "Gong et al. (ePrint 2026/2867 — 39 steps)", broken: 39, comp: "W ≈ 2^108.8 expected (2^124.6 upper bound), M ≈ 17 GiB (~2^30 entries ⇒ AT ≈ 2^123.8 exp., 2^139.6 worst)", status: "preprint", note: "39-step standard-IV collision: expected 2D AT beats 2^128 while worst-case bound exceeds 2^128 (Porechna et al. dominates in 1 MiB)." },
-          { label: "Porechna et al. (arXiv:2611.38903 — 39 steps)", broken: 39, comp: "W ≈ 2^98.7, M = 1 MiB (2D AT ≪ 2^128)", status: "preprint", note: "39-step standard-IV collision on SHA-256 in 1 MiB (0.64 headroom)." }
-        ]
-      }
+      { yr: 2026.12, dateLabel: "Feb 2026", broken: 37, full: 64, label: "Zhang, Li, Gao & Wang (EUROCRYPT 2026, ePrint 2026/232)", comp: "Theoretical (37 st)", status: "reviewed", note: "First 37-step collision attack on SHA-256 (submitted Feb 12, 2026; first step-count advance in 12 years)." },
+      { yr: 2026.41, dateLabel: "May 2026", broken: 37, full: 64, label: "Li, Liu, Wang & Shi (CRYPTO 2026, ePrint 2026/1080)", comp: "35 st practical; 36/37 st theoretical", status: "reviewed", note: "First exhibited 35-step SHA-256 collision and memory-efficient 36/37-step attacks (submitted May 28, 2026)." },
+      { yr: 2026.42, dateLabel: "Jun 2026", broken: 38, full: 64, label: "Li et al. (ePrint 2026/1120 — 36s practical, 38s theoretical)", comp: "T = 2^104.3, negligible M", status: "preprint", note: "36-step practical + first 38-step standard-IV collision on SHA-256 (submitted Jun 1, 2026)." },
+      { yr: 2026.86, dateLabel: "Nov 11, 2026", broken: 39, full: 64, label: "Gong et al. (ePrint 2026/2867 — 39 steps)", comp: "W ≈ 2^108.8 exp., M ≈ 17 GiB (AT ≈ 2^123.8 exp.)", status: "preprint", note: "First 39-step standard-IV collision estimate (submitted Nov 11, 2026)." },
+      { yr: 2026.88, dateLabel: "Nov 16, 2026", broken: 38, full: 64, label: "Goldzweig (ePrint 2026/2913 — 38 steps executed)", comp: "53 GPU-h + 52,300 vCPU-h precomp, 7.4 GB", status: "preprint", note: "Actual colliding message pair exhibited for 38-step standard-IV SHA-256 (submitted Nov 16, 2026)." },
+      { yr: 2026.91, dateLabel: "Nov 28, 2026", broken: 39, full: 64, label: "Porechna et al. (arXiv:2611.38903 — 39 steps)", comp: "W ≈ 2^98.7, M = 1 MiB (2D AT ≪ 2^128)", status: "preprint", note: "39-step standard-IV collision on SHA-256 in 1 MiB (submitted Nov 28, 2026)." }
     ]
   },
 
@@ -1119,7 +1091,16 @@ function getEvents(prim) {
 }
 function currentEvent(prim) {
   const evs = getEvents(prim);
-  return evs[evs.length - 1];
+  if (!evs.length) return null;
+  let best = evs[evs.length - 1];
+  const maxBroken = Math.max(...evs.map(e => e.broken));
+  if (best.broken < maxBroken) {
+    best = { ...best, broken: maxBroken };
+  }
+  return best;
+}
+function fmtDate(ev) {
+  return ev.dateLabel || String(Math.floor(ev.yr));
 }
 function brokenPct(ev) {
   return ev.full > 0 ? Math.min(100, (ev.broken / ev.full) * 100) : 0;
@@ -1179,7 +1160,7 @@ function showTT(evt, prim, ev) {
       ${itemsHtml}`;
   } else {
     tt.innerHTML = `
-      <div class="tt-head">${prim.name} (${Math.floor(ev.yr)}) <span class="tt-tag ${tagCls}">${tagTxt}</span></div>
+      <div class="tt-head">${prim.name} (${fmtDate(ev)}) <span class="tt-tag ${tagCls}">${tagTxt}</span></div>
       <div><strong>${ev.label}</strong></div>
       <div class="tt-meta" style="margin-top:4px;">
         Reach: <strong>${ev.broken} / ${ev.full} ${prim.unit} (${Math.round(brokenPct(ev))}%)</strong> · Margin: <strong>${rem}</strong><br>
@@ -1325,7 +1306,7 @@ function renderMultiples() {
   }
 
   const W = 312, H = 162, x0 = 40, x1 = W - 12, y0 = 18, y1 = H - 22;
-  const xfn = yr => x0 + ((yr - bMinYr) / (2026.9 - bMinYr)) * (x1 - x0);
+  const xfn = yr => x0 + ((yr - bMinYr) / (2027.25 - bMinYr)) * (x1 - x0);
   const mkStep = pts => {
     let d = `M ${xfn(pts[0][0]).toFixed(1)} ${pts[0][2].toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
@@ -1342,14 +1323,16 @@ function renderMultiples() {
       const pr = PRIMITIVES.find(x => x.id === id);
       if (!pr) return;
       const nextPr = i + 1 < ids.length ? PRIMITIVES.find(x => x.id === ids[i + 1]) : null;
-      const cutoff = nextPr ? nextPr.pub : (pr.endYr || 2026.5);
+      const cutoff = nextPr ? nextPr.pub : (pr.endYr || 2027.05);
       const evs = getEvents(pr).filter(e => i === ids.length - 1 || e.yr <= cutoff + 0.01);
       if (!evs.length) return;
       segs.push({ prim: pr, evs, segEnd: cutoff });
     });
     if (!segs.length) return;
     const lastSeg = segs[segs.length - 1];
-    const lastEv = lastSeg.evs[lastSeg.evs.length - 1];
+    const maxB = Math.max(...lastSeg.evs.map(e => e.broken));
+    const rawLast = lastSeg.evs[lastSeg.evs.length - 1];
+    const lastEv = rawLast.broken < maxB ? { ...rawLast, broken: maxB } : rawLast;
     const maxFull = Math.max(...segs.flatMap(s => s.evs.map(e => e.full)));
     const unit = unitOverride || lastSeg.prim.unit;
     cards.push({
@@ -1421,7 +1404,9 @@ function renderMultiples() {
   standalones.forEach(p => {
     const evs = getEvents(p);
     if (!evs.length) return;
-    const lastEv = evs[evs.length - 1];
+    const maxB = Math.max(...evs.map(e => e.broken));
+    const rawLast = evs[evs.length - 1];
+    const lastEv = rawLast.broken < maxB ? { ...rawLast, broken: maxB } : rawLast;
     const brkEv = evs.find(e => e.status === "broken");
     const maxFull = Math.max(...evs.map(e => e.full));
     const linPre = p.lineageLabel ? `${p.lineageLabel.replace(/^←\s*/, "")} lineage · ` : "";
@@ -1434,7 +1419,7 @@ function renderMultiples() {
       col: colors[p.id] || "#4b5563",
       unit: p.unit,
       maxFull,
-      segs: [{ prim: p, evs, segEnd: p.endYr || 2026.5 }],
+      segs: [{ prim: p, evs, segEnd: p.endYr || 2027.05 }],
       lastPrim: p,
       lastEv,
       gapTxt: fmtRemain(p, lastEv),
@@ -1519,9 +1504,13 @@ function renderMultiples() {
       const cPts = evs.map(e => [e.yr, valY(e.full, e.full), yfn(valY(e.full, e.full)), e]);
       cPts.push([segEnd, cPts[cPts.length - 1][1], cPts[cPts.length - 1][2], evs[evs.length - 1]]);
 
-      // Draw crimson attack line across the full segment lifetime (sitting cleanly at 0 when no attack yet, matching live margins.html)
+      // Draw crimson attack line across the full segment lifetime (running max so best reach never dips; sits at 0 before first attack)
       const atkEvs = evs.filter(e => e.broken > 0);
-      const aPts = evs.map(e => [e.yr, valY(e.broken, e.full), yfn(valY(e.broken, e.full)), e]);
+      let runMax = 0;
+      const aPts = evs.map(e => {
+        runMax = Math.max(runMax, e.broken);
+        return [e.yr, valY(runMax, e.full), yfn(valY(runMax, e.full)), e];
+      });
       if (aPts.length) {
         const lastA = aPts[aPts.length - 1];
         if (lastA[0] < segEnd) aPts.push([segEnd, lastA[1], lastA[2], lastA[3]]);
@@ -1772,11 +1761,15 @@ function renderMain() {
     sg.dataset.id = prim.id;
 
     const atkEvs = evs.filter(e => e.broken > 0);
-    const endYr = prim.endYr || 2026.4;
-    const lastEv = evs[evs.length - 1];
+    const endYr = prim.endYr || 2027.05;
+    const lastEv = currentEvent(prim);
 
     if (atkEvs.length) {
-      const pts = atkEvs.map(e => ({ yr: e.yr, pct: brokenPct(e), ev: e }));
+      let runMaxPct = 0;
+      const pts = atkEvs.map(e => {
+        runMaxPct = Math.max(runMaxPct, brokenPct(e));
+        return { yr: e.yr, pct: runMaxPct, ev: e };
+      });
       if (pts[pts.length - 1].yr < endYr && lastEv.status !== "broken") {
         pts.push({ yr: endYr, pct: pts[pts.length - 1].pct, ev: lastEv, synthetic: true });
       }
@@ -2065,7 +2058,7 @@ function renderLedger() {
     const badgeCls = e.status === "preprint" ? "b-pre" : (e.status === "broken" ? "b-brk" : (e.status === "design" ? "b-des" : "b-rev"));
     const badgeTxt = e.status === "preprint" ? "2026 Preprint" : (e.status === "broken" ? "Broken" : (e.status === "design" ? "Design" : "Reviewed"));
     tr.innerHTML = `
-      <td class="num">${Math.floor(e.yr)}</td>
+      <td class="num">${fmtDate(e)}</td>
       <td><strong style="color:${colors[p.id] || "#111827"}">${p.name}</strong></td>
       <td>${e.label}</td>
       <td class="num">${e.broken} / ${e.full} ${p.unit}</td>
