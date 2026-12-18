@@ -1544,12 +1544,13 @@ function renderSmallMultiples() {
     const segs = buildLineageSegments(visChain);
     const leadP = visChain.length ? byId[visChain[visChain.length - 1]] : p;
     const curEv = bestEvent(leadP);
-    // Calibrate the card's 1x unit from the latest calibrated (attacked) unbroken member in visChain
-    // so turning on a 0-attack descendant (e.g. MiniSHAKE128) NEVER flattens or alters earlier history!
+    // Calibrate the card's 1x unit from the lead primitive if attacked; otherwise inherit from the
+    // full lineage's latest calibrated unbroken member (e.g. BLAKE3 U=4 for BLAKE2s, SHA3 U=7 for MiniSHAKE)
+    // so toggling a 0-attack member or turning off BLAKE3 NEVER jumps or clips the rest of the card!
     let calibU = minUnbroken(curEv);
     if (!calibU) {
-      for (let i = visChain.length - 1; i >= 0; i--) {
-        const cand = byId[visChain[i]];
+      for (let i = fullChain.length - 1; i >= 0; i--) {
+        const cand = byId[fullChain[i]];
         if (!isBrokenPrim(cand)) {
           const u = minUnbroken(bestEvent(cand));
           if (u && !u.broken) { calibU = u; break; }
