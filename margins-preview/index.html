@@ -588,7 +588,7 @@
   <div class="sec-h">A. Ceiling vs. Valid Attack Reach (1× = Smallest Unbroken Round Count)</div>
   <div class="sec-p">
     Every card shares one Y-axis (<code>0×</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that primitive’s smallest unbroken round count today
-    (<code>4</code> rounds BLAKE3, <code>7</code> rounds SHA3-256, <code>40</code> steps SHA-256/SHA-512, <code>4</code> double-rounds ChaCha20).
+    (<code>4</code> rounds BLAKE3, <code>7</code> rounds SHA3, <code>40</code> steps SHA-256/SHA-512, <code>4</code> double-rounds ChaCha20).
     Broken primitives sit at <code>1×</code> with <code>0% unbroken</code> and a 💥 explosion mark. Ancestor lineages (including <code>Salsa20 → ChaCha20</code> and <code>Panama 💥 → RadioGatún</code>) stay stapled automatically; hover any name, line, or dot to highlight its counterpart, or click any name above a graph to toggle it on/off for that graph only.
   </div>
   <div class="sm-grid" id="sm-grid"></div>
@@ -774,7 +774,7 @@
     <strong>Inclusion rules (Constructive 2D AT &lt; brute force):</strong>
     Counts only standard-IV hash collisions/preimages and single-key cipher key-recovery attacks on the reduced-round primitive itself whose <strong>Constructive 2D Area × Time (AT)</strong> hardware price-performance — including precomputation (<code>W<sub>total</sub> = W<sub>pre</sub> + W<sub>on</sub></code>) and normalized by success probability <code>p</code> (<code>AT / p</code>) — beats generic memoryless parallel brute force / distinguished-point Pollard rho (<code>2<sup>n/2</sup></code> collisions, <code>2<sup>n</sup></code> preimages, <code>2<sup>k</sup></code> key recovery; see Bernstein &amp; Lange, ePrint <code>2012/318</code>). Semi-free-start collisions, internal permutation distinguishers, and related-key attacks are tracked in the Excluded Attacks table above.<br><br>
     <strong>Y-Axis Normalization &amp; Rationale (1× = smallest unbroken round count today):</strong>
-    Raw round counts cannot be compared across families (one BLAKE3 round performs 8 full ARX quarter-rounds; one SHA-256 step updates only two of eight state words). Normalizing each unbroken primitive so <strong><code>1× = ⌊best attack⌋ + 1</code></strong> (the smallest unbroken round count today: <code>4</code> rounds for BLAKE3, <code>7</code> rounds for SHA3-256, <code>40</code> steps for SHA-256/SHA-512, <code>4</code> double-rounds for ChaCha20) puts every primitive on one shared linear scale without any <code>1/x</code> distortion or invented fudge factors. Broken primitives (<code>MD2</code>, <code>MD4</code>, <code>RIPEMD</code>, <code>MD5</code>, <code>HAVAL-128</code>, <code>SHA-0</code>, <code>GOST R 34.11-94</code>, <code>SHA-1</code>, <code>Panama</code>) sit at that exact same <code>1×</code> threshold in Section A and drop from <code>1×</code> to <code>0×</code> (💥) in Section B. In Section B, every curve starts at its <strong>publication year</strong> and plots remaining unbroken headroom <code>(full − best attack) / U</code>.<br><br>
+    Raw round counts cannot be compared across families (one BLAKE3 round performs 8 full ARX quarter-rounds; one SHA-256 step updates only two of eight state words). Normalizing each unbroken primitive so <strong><code>1× = ⌊best attack⌋ + 1</code></strong> (the smallest unbroken round count today: <code>4</code> rounds for BLAKE3, <code>7</code> rounds for SHA3, <code>40</code> steps for SHA-256/SHA-512, <code>4</code> double-rounds for ChaCha20) puts every primitive on one shared linear scale without any <code>1/x</code> distortion or invented fudge factors. Broken primitives (<code>MD2</code>, <code>MD4</code>, <code>RIPEMD</code>, <code>MD5</code>, <code>HAVAL-128</code>, <code>SHA-0</code>, <code>GOST R 34.11-94</code>, <code>SHA-1</code>, <code>Panama</code>) sit at that exact same <code>1×</code> threshold in Section A and drop from <code>1×</code> to <code>0×</code> (💥) in Section B. In Section B, every curve starts at its <strong>publication year</strong> and plots remaining unbroken headroom <code>(full − best attack) / U</code>.<br><br>
     <strong>Intra-year date plotting:</strong>
     When multiple qualifying attacks land in the same calendar year (especially 2026), each paper is plotted at its verified primary-source publication/submission date (ePrint/arXiv/commit timestamp) rather than stacked on a single integer year.<br><br>
     <strong>Sources:</strong> Primary peer-reviewed papers (CRYPTO, EUROCRYPT, ASIACRYPT, FSE, SAC, INDOCRYPT, JoC) plus 2026 preprints/posts marked with hollow circles.
@@ -868,7 +868,7 @@ const PRIMITIVES = [
 
   // ---- KECCAK / SPONGE LINEAGE ----
   {
-    id: "sha3", name: "SHA3-256", role: "hash", lineage: "keccak", unit: "R", full: 24, pub: 2008, defaultOn: true,
+    id: "sha3", name: "SHA3", role: "hash", lineage: "keccak", unit: "R", full: 24, pub: 2008, defaultOn: true,
     lineageLabel: "← RadioGatún",
     events: [
       { yr: 2008, broken: 0, full: 18, label: "Keccak SHA-3 Round 1 (18 R)", comp: "—", status: "design", note: "Descended from RadioGatún; initial Keccak-f[1600] submission used 18 rounds." },
@@ -1042,7 +1042,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "gost94", name: "GOST R 34.11-94", role: "fallen", unit: "R", full: 32, pub: 1994, defaultOn: true,
+    id: "gost94", name: "GOST R 34.11-94", role: "fallen", unit: "R", full: 32, pub: 1994, defaultOn: false,
     events: [
       { yr: 1994, broken: 0, full: 32, label: "Published (GOST R 34.11-94)", comp: "—", status: "design", note: "32-round GOST-cipher-based 256-bit hash function (Russian standard)." },
       { yr: 2008.15, dateLabel: "Feb 2008", broken: 32, full: 32, label: "Mendel, Pramstaller & Rechberger (FSE 2008)", comp: "Preimage & 2nd preimage: W = 2^225, M = 2^38 B (2D AT = 2^244 < 2^256)", status: "broken", note: "Full 32-round standard-IV preimage and second preimage on GOST R 34.11-94 using Quisquater–Delescaille memoryless MitM; beats 2^256 under Constructive 2D AT by 2^12 (LNCS 5086, pp. 224–234)." },
@@ -1142,7 +1142,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "ripemd", name: "RIPEMD", role: "fallen", lineage: "mdsha", lineageLabel: "← MD4", unit: "st", full: 48, pub: 1990, endYr: 2004.5, dash: "4,3", defaultOn: true, refDenom: 39, stepWeight: 0.55,
+    id: "ripemd", name: "RIPEMD", role: "fallen", lineage: "mdsha", lineageLabel: "← MD4", unit: "st", full: 48, pub: 1990, endYr: 2004.5, dash: "4,3", defaultOn: false, refDenom: 39, stepWeight: 0.55,
     events: [
       { yr: 1990, broken: 0, full: 48, label: "Published (RIPE consortium, 1990)", comp: "—", status: "design", note: "48 steps (dual MD4 branch, 128-bit)." },
       { yr: 2004.5, broken: 48, full: 48, label: "Wang et al. (ePrint 2004/199; EUROCRYPT 2005)", comp: "Practical (~2^18)", status: "broken", note: "Full 48-step practical collision." }
@@ -1156,7 +1156,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "md4", name: "MD4", role: "fallen", lineage: "mdsha", unit: "st", full: 48, pub: 1990, endYr: 1995, dash: "4,3", defaultOn: true, refDenom: 39, stepWeight: 0.45,
+    id: "md4", name: "MD4", role: "fallen", lineage: "mdsha", unit: "st", full: 48, pub: 1990, endYr: 1995, dash: "4,3", defaultOn: false, refDenom: 39, stepWeight: 0.45,
     events: [
       { yr: 1990, broken: 0, full: 48, label: "Published (Rivest, 1990)", comp: "—", status: "design", note: "48 compression steps (approx. 0.45× SHA-2 step weight)." },
       { yr: 1991, broken: 32, full: 48, label: "den Boer & Bosselaers (CRYPTO 1991)", comp: "Practical (last 2 rounds: steps 17–48)", status: "reviewed", note: "Practical collision on the last two rounds (32 of 48 steps, with round 1 stripped)." },
@@ -1171,14 +1171,14 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "sha0", name: "SHA-0", role: "fallen", lineage: "mdsha", lineageLabel: "← MD4", unit: "st", full: 80, pub: 1993, endYr: 1998, dash: "4,3", defaultOn: true, refDenom: 39, stepWeight: 0.65,
+    id: "sha0", name: "SHA-0", role: "fallen", lineage: "mdsha", lineageLabel: "← MD4", unit: "st", full: 80, pub: 1993, endYr: 1998, dash: "4,3", defaultOn: false, refDenom: 39, stepWeight: 0.65,
     events: [
       { yr: 1993, broken: 0, full: 80, label: "Published (FIPS 180)", comp: "—", status: "design", note: "80 steps, withdrawn for SHA-1 (approx. 0.65× SHA-2 step weight)." },
       { yr: 1998, broken: 80, full: 80, label: "Chabaud & Joux (CRYPTO 1998)", comp: "T ≈ 2^61 (1998); executed 2004 at 2^51 (Biham–Chen–Joux et al.); 2^39 in 2005 (Wang–Yu–Yin)", status: "broken", note: "Full 80-step theoretical collision (1998); four-block collision executed in 2004 at 2^51 (EUROCRYPT 2005); improved to 2^39 in 2005 (CRYPTO 2005)." }
     ]
   },
   {
-    id: "haval", name: "HAVAL-128 (3-pass)", role: "fallen", unit: "st", full: 96, pub: 1992, endYr: 2004.2, dash: "4,3", defaultOn: true, refDenom: 39, stepWeight: 0.40,
+    id: "haval", name: "HAVAL-128 (3-pass)", role: "fallen", unit: "st", full: 96, pub: 1992, endYr: 2004.2, dash: "4,3", defaultOn: false, refDenom: 39, stepWeight: 0.40,
     events: [
       { yr: 1992, broken: 0, full: 96, label: "Published (Zheng, Pieprzyk, Seberry)", comp: "—", status: "design", note: "96 steps, 3-pass 128-bit variant (approx. 0.40× SHA-2 step weight)." },
       { yr: 2004.2, broken: 96, full: 96, label: "Wang, Feng, Lai & Yu (ePrint 2004/199)", comp: "Practical (~2^6)", status: "broken", note: "Full 96-step practical collision on 3-pass HAVAL-128." }
@@ -1255,7 +1255,7 @@ const LINEAGE_ROWS = [
 const SHORT_NAME = {
   salsa20: "Salsa20", chacha20: "ChaCha20", blake256: "BLAKE-256", blake2s: "BLAKE2s",
   blake3: "BLAKE3", blake2b: "BLAKE2b", panama: "Panama", radiogatun: "RadioGatún",
-  sha3: "SHA3-256", shake128: "SHAKE128", k12: "K12", turboshake128: "TurboSHAKE",
+  sha3: "SHA3", shake128: "SHAKE128", k12: "K12", turboshake128: "TurboSHAKE",
   minishake128: "MiniSHAKE", haval: "HAVAL-128", gost94: "GOST-94", gost89: "GOST-89",
   ripemd160: "RIPEMD-160", cast5: "CAST5", aes128: "AES-128", serpent: "Serpent",
   twofish: "Twofish", ascon: "Ascon", skein: "Skein-256", groestl: "Grøstl-256",
@@ -1403,9 +1403,16 @@ function togglePrim(id) {
   highlightPrim(null);
   if (state.checked.has(id)) {
     state.checked.delete(id);
+    // Turning a lineage successor OFF in the top/Section B bar also hides it on its merged card
+    if (["sha3", "turboshake128", "minishake128"].includes(id) && state.cardHidden["lineage:sponge"]) {
+      state.cardHidden["lineage:sponge"].add(id);
+    }
+    if (id === "blake3" && state.cardHidden["lineage:blake"]) {
+      state.cardHidden["lineage:blake"].add(id);
+    }
   } else {
     state.checked.add(id);
-    // Turning an algorithm ON in the top bar ensures it is visible in its lineage card too
+    // Turning an algorithm ON in the top/Section B bar ensures it is visible in its lineage card too
     for (const hset of Object.values(state.cardHidden)) hset.delete(id);
   }
   renderAll();
@@ -1851,15 +1858,26 @@ function renderMainChart() {
     seriesMap[prim.id] = { prim, isAncOnly, brk, U, endYr, pts };
   }
 
+  function stepValAt(series, yr) {
+    let v = series.pts[0].v;
+    for (const pt of series.pts) {
+      if (pt.yr <= yr + 0.01) v = pt.v;
+      else break;
+    }
+    return v;
+  }
+
   for (const id of allShownIds) {
     const pid = STAPLE_PARENT[id];
     if (!pid || !seriesMap[pid] || !seriesMap[id]) continue;
     const ps = seriesMap[pid], cs = seriesMap[id];
     if (!ps.pts.length || !cs.pts.length) continue;
-    const pLast = ps.pts[ps.pts.length - 1];
     const cFirst = cs.pts[0];
+    const anchorYr = Math.min(ps.endYr, cFirst.yr);
+    const pVal = stepValAt(ps, anchorYr);
     svg.appendChild(svgEl("line", {
-      x1: xfn(ps.endYr).toFixed(1), y1: yfn(pLast.v).toFixed(1),
+      class: "lineage-conn",
+      x1: xfn(anchorYr).toFixed(1), y1: yfn(pVal).toFixed(1),
       x2: xfn(cFirst.yr).toFixed(1), y2: yfn(cFirst.v).toFixed(1),
       stroke: "#9ca3af", "stroke-width": 1.15, "stroke-dasharray": "3,3", opacity: 0.72,
       style: "pointer-events:none"
