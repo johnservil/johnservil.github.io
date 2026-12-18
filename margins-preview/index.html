@@ -476,7 +476,7 @@
   .b-brk { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
   .b-des { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
   #tooltip {
-    position: fixed; display: none; z-index: 9999; pointer-events: none;
+    position: fixed; display: none; opacity: 1 !important; z-index: 9999; pointer-events: none;
     background: #111827; color: #f9fafb; border-radius: 6px; padding: 9px 11px;
     font-size: 11.5px; line-height: 1.4; max-width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
   }
@@ -872,7 +872,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "turboshake128", name: "TurboSHAKE128", role: "hash", lineage: "keccak", unit: "R", full: 12, pub: 2023, defaultOn: true,
+    id: "turboshake128", name: "TurboSHAKE128", role: "hash", lineage: "keccak", unit: "R", full: 12, pub: 2023, defaultOn: false,
     lineageLabel: "← SHA3-256",
     events: [
       { yr: 2023, broken: 5, full: 12, label: "Published (Bertoni et al., ePrint 2023/342; RFC 9861 in 2025)", comp: "5 R reduced-Keccak benchmark", status: "design", note: "12-round Keccak-p[1600,12] XOF; 5-round Keccak[r=1344,c=256] collision shown as reference benchmark (6 R SHAKE128 trail not published for Keccak-p indexing)." }
@@ -1331,6 +1331,7 @@ function showTT(evt, prim, ev) {
   html += `<div class="tt-tag ${tagClass}">${tagTxt}</div>`;
   tt.innerHTML = html;
   tt.style.display = "block";
+  tt.style.opacity = "1";
   moveTT(evt);
 }
 function moveTT(evt) {
