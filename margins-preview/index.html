@@ -828,7 +828,7 @@ const PRIMITIVES = [
     id: "blake2s", name: "BLAKE2s", role: "hash", lineage: "arx", unit: "R", full: 10, pub: 2012, endYr: 2020, nextId: "blake3", defaultOn: false, genAge: 1,
     lineageGroup: "arx-hash", lineageLabel: "← BLAKE",
     events: [
-      { yr: 2012, broken: 0, full: 10, label: "Published (Aumasson et al., 2012: 14 → 10 R)", comp: "No published direct hash attack", status: "design", note: "10 rounds; no published standard-IV collision or preimage directly on BLAKE2s (Espitau et al., CRYPTO 2015). Parent BLAKE-256 reached 1.5 R coll. / 2.5 R pre." }
+      { yr: 2012, broken: 2.5, full: 10, label: "Published (Aumasson et al., ACNS 2013: 14 → 10 R; 2.5 R adapted from BLAKE)", comp: "Preimage 2.5 R (~2^241, trivial M) / std-IV coll. 1.5 R (~2^96) adapted from BLAKE-256 (BLAKE2 §4.1)", status: "design", note: "10 rounds; BLAKE2 designers explicitly expect Li & Xu's 2.5-round BLAKE-256 preimage (2^241, trivial M) and 1.5-round collision (2^96) to adapt to 2.5-round BLAKE2s with minor rotation-constant changes (blake2.pdf §4.1, p. 16). Espitau et al. (CRYPTO 2015) also give a 6.75 R compression-function pseudo-preimage (excluded as non-std-IV)." }
     ]
   },
   {
@@ -844,7 +844,7 @@ const PRIMITIVES = [
     id: "blake2b", name: "BLAKE2b", role: "hash", lineage: "arx", unit: "R", full: 12, pub: 2012, defaultOn: false, genAge: 0,
     lineageLabel: "← BLAKE",
     events: [
-      { yr: 2012, broken: 0, full: 12, label: "Published (64-bit, 12 R)", comp: "No qualifying direct hash attack (2.75 R pre. at 2^511 is marginal)", status: "design", note: "64-bit sibling of BLAKE2s; 12 rounds. 2.75-round preimage at 2^511 (CRYPTO 2015) is < 1 bit below 2^512 (marginal / hardware-constant parity in 2D AT)." }
+      { yr: 2012, broken: 2.5, full: 12, label: "Published (64-bit, 12 R; 2.5 R adapted from BLAKE-512)", comp: "Preimage 2.5 R (~2^481, trivial M) adapted from BLAKE-512 (BLAKE2 §4.1); 2.75 R at 2^511 is marginal", status: "design", note: "64-bit sibling of BLAKE2s; 12 rounds. BLAKE2 §4.1 expects Li & Xu's 2.5-round BLAKE-512 preimage (2^481, trivial M; 2D AT ≪ 2^512) to adapt to BLAKE2b. Espitau et al.'s direct 2.75-round BLAKE2b preimage (CRYPTO 2015, W = 2^511, M ≈ 2^6.9) exceeds 2^512 under 2D AT." }
     ]
   },
   {
