@@ -1477,7 +1477,8 @@ function buildLineageSegments(chainIds) {
   for (let i = 0; i < chainIds.length; i++) {
     const p = byId[chainIds[i]];
     const nextP = i + 1 < chainIds.length ? byId[chainIds[i + 1]] : null;
-    const handoffYr = nextP ? nextP.pub : (p.endYr || 2027.05);
+    // When a successor is shown, hand off at its pub year; otherwise any unbroken primitive extends to the current day!
+    const handoffYr = nextP ? nextP.pub : 2027.05;
     const evs = [];
     for (const e of p.events) {
       if (!nextP || e.yr <= handoffYr + 0.01) evs.push(e);
@@ -1828,7 +1829,8 @@ function renderMainChart() {
     const isAncOnly = ancOnlySet.has(prim.id);
     const U = denomU(prim, isAncOnly);
     const brk = isBrokenPrim(prim);
-    let endYr = prim.endYr || 2027.05;
+    // Checked unbroken primitives always extend to the current day; only unchecked ancestors clip at their child's pub year.
+    let endYr = 2027.05;
     if (isAncOnly) {
       const children = [...allShownIds].filter(cid => STAPLE_PARENT[cid] === prim.id);
       if (children.length) endYr = Math.min(...children.map(cid => byId[cid].pub));
@@ -1924,7 +1926,7 @@ function renderMainChart() {
       sg.appendChild(hit);
     }
 
-    if (!brk && !isAncOnly && !prim.endYr) {
+    if (!brk && !isAncOnly) {
       const cur = bestEvent(prim);
       rightLabels.push({ prim, col, yRaw: yfn(lastPt.v), yPos: yfn(lastPt.v), valTxt: U ? fmtUnbrokenLabel(cur) : "100% (0 attacks)" });
     }
