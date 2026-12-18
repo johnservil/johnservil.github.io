@@ -449,18 +449,19 @@
 <div class="wrap">
   <h1>Safety margins of unstructured primitives, <span id="chart-year-span">1990–2026</span></h1>
   <p class="dek">
-    <strong>Design ceiling</strong> (solid top line) vs. <strong>best valid attack reach</strong> (crimson line below), plotted in <strong>actual rounds</strong> so shallow reduced-round attacks never look scarier than deep multi-round breaks. Attacks begin at the first published break (never jumping artificially from zero).
+    <strong>Design ceiling</strong> (solid top line) vs. <strong>best valid attack reach</strong> (crimson line below), normalized across every card so <strong><code>1×</code> = the smallest unbroken round count today</strong> (equating each unbroken primitive's least-rounds unbroken version to the same height).
   </p>
 
   <div class="sec-row" style="margin-top:14px;">
-    <div class="sec-head" id="panel-a-title">A. Ceiling vs. Valid Attack Reach (Actual Rounds per Lineage)</div>
+    <div class="sec-head" id="panel-a-title">A. Ceiling vs. Valid Attack Reach (Normalized: 1× = Smallest Unbroken Round Count)</div>
     <div class="view-seg" id="view-a-seg">
-      <button data-val="rounds" class="active" type="button">Actual rounds</button>
+      <button data-val="norm" class="active" type="button">Normalized (1× = unbroken)</button>
+      <button data-val="rounds" type="button">Actual rounds</button>
       <button data-val="pct" type="button">% of full design</button>
     </div>
   </div>
   <p class="sec-sub" id="panel-a-sub">
-    Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break. Shaded region = remaining unbroken rounds. Hover or tap any dot or line for details.
+    Every card shares one Y-axis (<code>0</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that lineage's smallest unbroken round count today (e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/512, 4 DR = 8 SR for ChaCha20). Crimson line sits at <code>0</code> until the first published qualifying attack. Broken primitives sit at <code>1×</code> with zero sky above the line.
   </p>
   <div class="multiples" id="multiples-grid"></div>
 
@@ -1108,7 +1109,7 @@ const state = {
   checked: new Set(PRIMITIVES.filter(p => p.defaultOn).map(p => p.id)),
   query: "",
   sortBy: "year",
-  scaleA: "rounds",
+  scaleA: "norm",
   hoverId: null,
   hoverLineage: null
 };
@@ -1303,13 +1304,25 @@ function renderMultiples() {
   const bMinYr = getMinYr(checkedPrims);
   document.getElementById("chart-year-span").textContent = `${bMinYr}–2026`;
 
+  const isNorm = state.scaleA === "norm";
   const isPct = state.scaleA === "pct";
-  document.getElementById("panel-a-title").textContent = isPct
-    ? "A. Ceiling vs. Valid Attack Reach (% of Full Design)"
-    : "A. Ceiling vs. Valid Attack Reach (Actual Rounds per Lineage)";
-  document.getElementById("panel-a-sub").innerHTML = isPct
-    ? "Every card normalizes full rounds designed to <code>100%</code> (top ceiling) and plots valid attack reach as <code>%</code> of full rounds starting from the first published attack (no jump from zero). Shaded region = remaining unbroken fraction."
-    : "Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break. Shaded region = remaining unbroken rounds.";
+  document.getElementById("panel-a-title").textContent = isNorm
+    ? "A. Ceiling vs. Valid Attack Reach (Normalized: 1× = Smallest Unbroken Round Count)"
+    : (isPct
+      ? "A. Ceiling vs. Valid Attack Reach (% of Full Design)"
+      : "A. Ceiling vs. Valid Attack Reach (Actual Rounds per Lineage)");
+  document.getElementById("panel-a-sub").innerHTML = isNorm
+    ? "Every card shares one Y-axis (<code>0</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that lineage's smallest unbroken round count today (e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/512, 4 DR = 8 SR for ChaCha20). Crimson line sits at <code>0</code> until the first published qualifying attack. Broken primitives sit at <code>1×</code> with zero sky above the line."
+    : (isPct
+      ? "Every card normalizes full rounds designed to <code>100%</code> (top ceiling) and plots valid attack reach as <code>%</code> of full rounds (crimson sits at <code>0%</code> until the first published attack). Shaded region = remaining unbroken fraction."
+      : "Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach (at <code>0</code> until the first published break). Shaded region = remaining unbroken rounds.");
+
+  function minUnbroken(ev) {
+    if (!ev) return null;
+    if (ev.status === "broken" || ev.broken >= ev.full) return { u: ev.full, broken: true };
+    if (ev.broken <= 0) return null;
+    return { u: Math.floor(ev.broken) + 1, broken: false };
+  }
 
   const W = 312, H = 162, x0 = 40, x1 = W - 12, y0 = 18, y1 = H - 22;
   const xfn = yr => x0 + ((yr - bMinYr) / (2026.9 - bMinYr)) * (x1 - x0);
@@ -1432,29 +1445,46 @@ function renderMultiples() {
   cards.forEach(cardObj => {
     const card = document.createElement("div");
     card.className = "sm-card";
-    card.innerHTML = `<div class="sm-title" style="color:${cardObj.col}">${cardObj.title}</div><div class="sm-sub">${cardObj.sub}</div>`;
+    const uInfo = minUnbroken(cardObj.lastEv);
+    const normSub = (isNorm && uInfo)
+      ? (uInfo.broken
+        ? `Broken (${cardObj.lastEv.full}/${cardObj.lastEv.full} ${cardObj.lastPrim.unit}); plotted at 1.00× threshold`
+        : `1× = ${uInfo.u} ${cardObj.lastPrim.unit} (smallest unbroken) · ceiling ${(cardObj.lastEv.full / uInfo.u).toFixed(2)}× · attack ${cardObj.lastEv.broken}/${cardObj.lastEv.full} ${cardObj.lastPrim.unit}`)
+      : (isNorm ? `0 qualifying attacks (uncalibrated against 1× unbroken)` : cardObj.sub);
+    card.innerHTML = `<div class="sm-title" style="color:${cardObj.col}">${cardObj.title}</div><div class="sm-sub">${normSub}</div>`;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
 
-    const yMax = isPct ? 100 : cardObj.maxFull * 1.12;
-    const valY = (rounds, full) => isPct ? (full > 0 ? (rounds / full) * 100 : 0) : rounds;
+    const yMax = isNorm ? 4.5 : (isPct ? 100 : cardObj.maxFull * 1.12);
+    const valY = (rounds, full) => {
+      if (isNorm) {
+        if (!uInfo) return rounds > 0 ? yMax : 0;
+        return rounds / uInfo.u;
+      }
+      return isPct ? (full > 0 ? (rounds / full) * 100 : 0) : rounds;
+    };
     const yfn = v => y1 - (Math.min(Math.max(v, 0), yMax) / yMax) * (y1 - y0);
 
-    // Horizontal gridlines & y-axis labels (clean, no arbitrary "local diffusion" zone)
-    const ticks = isPct ? [0, 25, 50, 75, 100] : niceRoundTicks(cardObj.maxFull);
+    // Horizontal gridlines & y-axis labels
+    const ticks = isNorm ? [0, 1, 2, 3, 4] : (isPct ? [0, 25, 50, 75, 100] : niceRoundTicks(cardObj.maxFull));
     ticks.forEach(tv => {
       const yy = yfn(tv);
-      const isRoof = isPct ? tv === 100 : tv === cardObj.lastEv.full;
+      const isUnit = isNorm && tv === 1;
+      const isRoof = isPct ? tv === 100 : (!isNorm && tv === cardObj.lastEv.full);
       svg.appendChild(svgEl("line", {
         x1: x0, y1: yy.toFixed(1), x2: x1, y2: yy.toFixed(1),
-        stroke: isRoof ? "#e5e7eb" : "#f1f5f9", "stroke-width": 0.85
+        stroke: isUnit ? "#9ca3af" : (isRoof ? "#e5e7eb" : "#f1f5f9"),
+        "stroke-width": isUnit ? 1.0 : 0.85,
+        "stroke-dasharray": isUnit ? "3,3" : "none"
       }));
       svg.appendChild(svgEl("text", {
         x: x0 - 5, y: (yy + 3.2).toFixed(1), "text-anchor": "end",
-        fill: "#6b7280", "font-size": 8.6
-      }, isPct ? `${tv}%` : `${tv}`));
+        fill: isUnit ? "#374151" : "#6b7280", "font-size": 8.6, "font-weight": isUnit ? 600 : 400
+      }, isNorm ? `${tv}×` : (isPct ? `${tv}%` : `${tv}`)));
     });
     svg.appendChild(svgEl("text", { x: x0 + 2, y: 10, fill: "#6b7280", "font-size": 8.2 },
-      isPct ? "% of full design" : `${cardObj.unit} (actual)`));
+      isNorm
+        ? (uInfo ? (uInfo.broken ? "× broken full design" : `× smallest unbroken (${uInfo.u} ${cardObj.lastPrim.unit})`) : "no attack (uncalibrated)")
+        : (isPct ? "% of full design" : `${cardObj.unit} (actual)`)));
 
     // X-axis & year ticks
     svg.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#9ca3af", "stroke-width": 0.9 }));
@@ -1489,8 +1519,9 @@ function renderMultiples() {
       const cPts = evs.map(e => [e.yr, valY(e.full, e.full), yfn(valY(e.full, e.full)), e]);
       cPts.push([segEnd, cPts[cPts.length - 1][1], cPts[cPts.length - 1][2], evs[evs.length - 1]]);
 
+      // Draw crimson attack line across the full segment lifetime (sitting cleanly at 0 when no attack yet, matching live margins.html)
       const atkEvs = evs.filter(e => e.broken > 0);
-      const aPts = atkEvs.map(e => [e.yr, valY(e.broken, e.full), yfn(valY(e.broken, e.full)), e]);
+      const aPts = evs.map(e => [e.yr, valY(e.broken, e.full), yfn(valY(e.broken, e.full)), e]);
       if (aPts.length) {
         const lastA = aPts[aPts.length - 1];
         if (lastA[0] < segEnd) aPts.push([segEnd, lastA[1], lastA[2], lastA[3]]);
@@ -1502,19 +1533,9 @@ function renderMultiples() {
         topPoly.push([cPts[i][0], cPts[i][2]]);
       }
       const botPoly = [];
-      if (aPts.length) {
-        const firstAtkYr = aPts[0][0];
-        if (firstAtkYr > cPts[0][0]) {
-          botPoly.push([cPts[0][0], y1]);
-          botPoly.push([firstAtkYr, y1]);
-        }
-        for (let i = 0; i < aPts.length; i++) {
-          if (i > 0) botPoly.push([aPts[i][0], aPts[i - 1][2]]);
-          botPoly.push([aPts[i][0], aPts[i][2]]);
-        }
-      } else {
-        botPoly.push([cPts[0][0], y1]);
-        botPoly.push([segEnd, y1]);
+      for (let i = 0; i < aPts.length; i++) {
+        if (i > 0) botPoly.push([aPts[i][0], aPts[i - 1][2]]);
+        botPoly.push([aPts[i][0], aPts[i][2]]);
       }
       botPoly.reverse();
       const polyPts = [...topPoly, ...botPoly].map(pt => `${xfn(pt[0]).toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
@@ -1599,11 +1620,14 @@ function renderMultiples() {
     const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(valY(cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
     const gapPx = lastAtkY - lastCeilY;
     const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
+    const calloutTxt = isNorm && uInfo && !uInfo.broken
+      ? `${(cardObj.lastEv.full / uInfo.u).toFixed(2)}× (${cardObj.gapTxt.replace(/ \(.*\)/, "")})`
+      : cardObj.gapTxt;
     svg.appendChild(svgEl("text", {
       x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
       "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
-      "font-size": 9.8, "font-weight": 700
-    }, cardObj.gapTxt));
+      "font-size": 9.4, "font-weight": 700
+    }, calloutTxt));
 
     card.appendChild(svg);
     grid.appendChild(card);
