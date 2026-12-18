@@ -1369,8 +1369,13 @@ function highlightPrim(targetId, scopeEl = null) {
 
 function togglePrim(id) {
   highlightPrim(null);
-  if (state.checked.has(id)) state.checked.delete(id);
-  else state.checked.add(id);
+  if (state.checked.has(id)) {
+    state.checked.delete(id);
+  } else {
+    state.checked.add(id);
+    // Turning an algorithm ON in the top bar ensures it is visible in its lineage card too
+    for (const hset of Object.values(state.cardHidden)) hset.delete(id);
+  }
   renderAll();
 }
 
@@ -1499,13 +1504,26 @@ function renderSmallMultiples() {
     const segs = buildLineageSegments(visChain);
     const leadP = visChain.length ? byId[visChain[visChain.length - 1]] : p;
     const curEv = bestEvent(leadP);
-    cards.push({ cardKey, defaultHidden, id: leadP.id, chainIds: fullChain, visSet: new Set(visChain), col: primColor(leadP), lastPrim: leadP, lastEv: curEv, gapTxt: visChain.length ? fmtUnbrokenLabel(curEv) : "All hidden", segs });
+    // Calibrate the card's 1x unit from the latest calibrated (attacked) unbroken member in visChain
+    // so turning on a 0-attack descendant (e.g. MiniSHAKE128) NEVER flattens or alters earlier history!
+    let calibU = minUnbroken(curEv);
+    if (!calibU) {
+      for (let i = visChain.length - 1; i >= 0; i--) {
+        const cand = byId[visChain[i]];
+        if (!isBrokenPrim(cand)) {
+          const u = minUnbroken(bestEvent(cand));
+          if (u && !u.broken) { calibU = u; break; }
+        }
+      }
+    }
+    cards.push({ cardKey, defaultHidden, id: leadP.id, chainIds: fullChain, visSet: new Set(visChain), col: primColor(leadP), lastPrim: leadP, lastEv: curEv, calibU, gapTxt: visChain.length ? fmtUnbrokenLabel(curEv) : "All hidden", segs });
   }
 
   for (const cardObj of cards) {
     const card = document.createElement("div");
     card.className = "sm-card";
-    const uInfo = minUnbroken(cardObj.lastEv);
+    const uInfo = cardObj.calibU;
+    const ownU = minUnbroken(cardObj.lastEv);
     const uw = unitWord(cardObj.lastPrim.unit);
 
     const titleDiv = document.createElement("div");
@@ -1534,11 +1552,13 @@ function renderSmallMultiples() {
 
     const subDiv = document.createElement("div");
     subDiv.className = "sm-sub";
-    subDiv.textContent = uInfo
-      ? (uInfo.broken
+    subDiv.textContent = ownU
+      ? (ownU.broken
         ? `Fully broken (${cardObj.lastEv.full} of ${cardObj.lastEv.full} ${uw})`
-        : `1× = ${uInfo.u} unbroken ${uw} · ${cardObj.lastEv.broken} of ${cardObj.lastEv.full} ${uw} attacked`)
-      : `0 qualifying attacks (${cardObj.lastEv.full} ${uw}, uncalibrated)`;
+        : `1× = ${ownU.u} unbroken ${uw} · ${cardObj.lastEv.broken} of ${cardObj.lastEv.full} ${uw} attacked`)
+      : (uInfo && !uInfo.broken
+        ? `1× = ${uInfo.u} unbroken ${uw} (from lineage) · 0 direct attacks on ${cardObj.lastPrim.name} (${cardObj.lastEv.full} ${uw})`
+        : `0 qualifying attacks (${cardObj.lastEv.full} ${uw}, uncalibrated)`);
     card.appendChild(subDiv);
 
     const W = 340, H = 176;
@@ -1663,7 +1683,9 @@ function renderSmallMultiples() {
       const lastCeilY = yfn(segValY(lastSeg, cardObj.lastEv.full, cardObj.lastEv.full));
       const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(segValY(lastSeg, cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
       const gapPx = lastAtkY - lastCeilY;
-      const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
+      const yLbl = cardObj.lastEv.broken === 0
+        ? Math.min(y1 - 18, lastCeilY + 15)
+        : (gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6));
       svg.appendChild(svgEl("text", {
         x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
         "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
@@ -1757,7 +1779,7 @@ function renderMainChart() {
       if (prim.id === "radiogatun" && (activeSet.has("sha3") || activeSet.has("turboshake128"))) return denomU(byId["sha3"], false);
     }
     if (cur.broken > 0) return Math.floor(cur.broken) + 1;
-    const descMap = { blake2s: "blake3", blake256: "blake3", radiogatun: "sha3", blake2b: "chacha20" };
+    const descMap = { blake2s: "blake3", blake256: "blake3", radiogatun: "sha3", blake2b: "chacha20", minishake128: "sha3", shake128: "sha3", k12: "sha3" };
     if (descMap[prim.id]) return denomU(byId[descMap[prim.id]], false);
     return null;
   }
