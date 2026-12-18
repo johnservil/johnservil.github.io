@@ -593,22 +593,26 @@
   </div>
   <div class="sm-grid" id="sm-grid"></div>
 
-  <div class="sec-h">B. Shared Overview: Publication Year &amp; Unbroken Margin (1989–2026)</div>
+  <div class="sec-h">B. Shared Overview: Publication Year &amp; Unbroken Margin (1977–2026)</div>
   <div class="sec-p">
     Every shown primitive on the exact same normalized Y-axis — plotting <strong>remaining unbroken margin</strong> <code>(full − best attack) / U</code> from its <strong>publication year (hollow dot)</strong> forward, down to <code>0×</code> (broken, 💥).
   </div>
   <div class="lineage-bar" id="lineage-bar-b" style="margin:8px 0 12px;">
     <div class="lb-head">
       <div>
-        <span class="lb-title">Toggle Algorithms on Overview</span>
-        <span class="lb-hint">Click any name to enable/disable · Hover to highlight</span>
+        <span class="lb-title">Overview Mode:</span>
+        <span style="display:inline-flex;gap:3px;margin:0 8px 0 4px;">
+          <button class="lb-btn" id="btn-b-overlay" style="background:#111827;color:#fff;border-color:#111827;">Ceiling vs. Attack Overlay (Type A)</button>
+          <button class="lb-btn" id="btn-b-margin">Remaining Margin (Type B)</button>
+        </span>
+        <span class="lb-hint">Independent of Section A · Click any name to enable/disable · Hover to highlight</span>
       </div>
       <div class="lb-presets">
-        <button class="lb-btn js-preset" data-preset="default">Default</button>
-        <button class="lb-btn js-preset" data-preset="hashes">All Hashes</button>
-        <button class="lb-btn js-preset" data-preset="unbroken">Unbroken Hashes</button>
-        <button class="lb-btn js-preset" data-preset="broken">Broken Cohort</button>
-        <button class="lb-btn js-preset" data-preset="all">All</button>
+        <button class="lb-btn js-preset-b" data-preset="default">Default</button>
+        <button class="lb-btn js-preset-b" data-preset="hashes">All Hashes</button>
+        <button class="lb-btn js-preset-b" data-preset="unbroken">Unbroken Hashes</button>
+        <button class="lb-btn js-preset-b" data-preset="broken">Broken Cohort</button>
+        <button class="lb-btn js-preset-b" data-preset="all">All</button>
       </div>
     </div>
     <div id="lineage-rows-b"></div>
@@ -1263,9 +1267,11 @@ const SHORT_NAME = {
 };
 function shortName(id) { return SHORT_NAME[id] || (byId[id] ? byId[id].name : id); }
 
-const DEFAULT_IDS = PRIMITIVES.filter(p => p.defaultOn).map(p => p.id);
+const DEFAULT_IDS_A = PRIMITIVES.filter(p => p.defaultOn).map(p => p.id);
+const DEFAULT_IDS_B = ["salsa20", "chacha20", "blake2s", "blake3", "panama", "sha3", "md5", "sha1", "sha256", "sha512", "gost94", "des", "rc4"];
+// Separate checked sets for Section A (6 iconic cards) and Section B (13-algorithm overview);
 // cardHidden maps cardKey -> Set of primitive IDs hidden ONLY on that specific Section A card.
-const state = { checked: new Set(DEFAULT_IDS), cardHidden: {} };
+const state = { checkedA: new Set(DEFAULT_IDS_A), checkedB: new Set(DEFAULT_IDS_B), cardHidden: {}, bMode: "overlay" };
 function hiddenForCard(cardKey, defaultHidden = []) {
   if (!state.cardHidden[cardKey]) state.cardHidden[cardKey] = new Set(defaultHidden);
   return state.cardHidden[cardKey];
@@ -1399,11 +1405,10 @@ function highlightPrim(targetId, scopeEl = null) {
   }
 }
 
-function togglePrim(id) {
+function togglePrimA(id) {
   highlightPrim(null);
-  if (state.checked.has(id)) {
-    state.checked.delete(id);
-    // Turning a lineage successor OFF in the top/Section B bar also hides it on its merged card
+  if (state.checkedA.has(id)) {
+    state.checkedA.delete(id);
     if (["sha3", "turboshake128", "minishake128"].includes(id) && state.cardHidden["lineage:sponge"]) {
       state.cardHidden["lineage:sponge"].add(id);
     }
@@ -1411,11 +1416,21 @@ function togglePrim(id) {
       state.cardHidden["lineage:blake"].add(id);
     }
   } else {
-    state.checked.add(id);
-    // Turning an algorithm ON in the top/Section B bar ensures it is visible in its lineage card too
+    state.checkedA.add(id);
     for (const hset of Object.values(state.cardHidden)) hset.delete(id);
   }
-  renderAll();
+  renderLineageBarInto("lineage-rows", state.checkedA, togglePrimA);
+  renderSmallMultiples();
+  renderLedger();
+}
+
+function togglePrimB(id) {
+  highlightPrim(null);
+  if (state.checkedB.has(id)) state.checkedB.delete(id);
+  else state.checkedB.add(id);
+  renderLineageBarInto("lineage-rows-b", state.checkedB, togglePrimB);
+  renderMainChart();
+  renderLedger();
 }
 
 function toggleCardLegend(cardKey, cid, defaultHidden) {
@@ -1427,7 +1442,7 @@ function toggleCardLegend(cardKey, cid, defaultHidden) {
   renderSmallMultiples();
 }
 
-function renderLineageBarInto(containerId) {
+function renderLineageBarInto(containerId, checkedSet, onToggle) {
   const wrap = document.getElementById(containerId);
   if (!wrap) return;
   wrap.innerHTML = "";
@@ -1455,7 +1470,7 @@ function renderLineageBarInto(containerId) {
           arr.textContent = "→";
           rdiv.appendChild(arr);
         }
-        const on = state.checked.has(id);
+        const on = checkedSet.has(id);
         const col = primColor(p);
         const btn = document.createElement("button");
         btn.className = "pill" + (on ? " on" : "");
@@ -1464,7 +1479,7 @@ function renderLineageBarInto(containerId) {
         btn.title = `${p.name} (${p.pub}) — click to ${on ? "hide" : "show"}`;
         const brk = isBrokenPrim(p) ? '<span class="boom">💥</span>' : '';
         btn.innerHTML = `<span class="dot" style="background:${col}"></span><span>${shortName(id)}</span>${brk}`;
-        btn.addEventListener("click", () => togglePrim(id));
+        btn.addEventListener("click", () => onToggle(id));
         btn.addEventListener("mouseenter", () => highlightPrim(id, null));
         btn.addEventListener("mouseleave", () => highlightPrim(null, null));
         rdiv.appendChild(btn);
@@ -1475,8 +1490,8 @@ function renderLineageBarInto(containerId) {
 }
 
 function renderLineageBar() {
-  renderLineageBarInto("lineage-rows");
-  renderLineageBarInto("lineage-rows-b");
+  renderLineageBarInto("lineage-rows", state.checkedA, togglePrimA);
+  renderLineageBarInto("lineage-rows-b", state.checkedB, togglePrimB);
 }
 
 function buildLineageSegments(chainIds) {
@@ -1504,18 +1519,18 @@ function renderSmallMultiples() {
   const absorbed = new Set();
   // ONE Sponge/Keccak lineage card (never duplicates even when Panama/RadioGatun/SHA3/TurboSHAKE/MiniSHAKE are all checked)
   const SPONGE_CHAIN = ["panama", "radiogatun", "sha3", "turboshake128", "minishake128"];
-  const spongeActive = SPONGE_CHAIN.filter(id => state.checked.has(id));
+  const spongeActive = SPONGE_CHAIN.filter(id => state.checkedA.has(id));
   const spongeLead = spongeActive.length ? spongeActive[spongeActive.length - 1] : null;
   for (const id of spongeActive) { if (id !== spongeLead) absorbed.add(id); }
 
   // ONE ARX/BLAKE hash lineage card (never duplicates even when BLAKE-256/BLAKE2s/BLAKE3 are all checked)
   const BLAKE_CHAIN = ["blake256", "blake2s", "blake3"];
-  const blakeActive = BLAKE_CHAIN.filter(id => state.checked.has(id));
+  const blakeActive = BLAKE_CHAIN.filter(id => state.checkedA.has(id));
   const blakeLead = blakeActive.length ? blakeActive[blakeActive.length - 1] : null;
   for (const id of blakeActive) { if (id !== blakeLead) absorbed.add(id); }
 
   // ONE Salsa20/ChaCha20 standalone cipher card when either is checked in the top bar
-  if (state.checked.has("salsa20") && state.checked.has("chacha20")) absorbed.add("salsa20");
+  if (state.checkedA.has("salsa20") && state.checkedA.has("chacha20")) absorbed.add("salsa20");
 
   const ORDER_PRIORITY = [
     "blake3", "blake2s", "blake256", "blake2b", "chacha20", "salsa20",
@@ -1523,7 +1538,7 @@ function renderSmallMultiples() {
     "sha512", "sha256", "ripemd160", "whirlpool", "tiger", "sm3", "skein", "jh", "groestl", "ascon",
     "sha1", "gost94", "sha0", "md5", "haval", "ripemd", "md4", "md2", "snefru2",
   ];
-  const checkedList = PRIMITIVES.filter(p => state.checked.has(p.id) && !absorbed.has(p.id));
+  const checkedList = PRIMITIVES.filter(p => state.checkedA.has(p.id) && !absorbed.has(p.id));
   checkedList.sort((a, b) => {
     const ia = ORDER_PRIORITY.indexOf(a.id), ib = ORDER_PRIORITY.indexOf(b.id);
     if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
@@ -1535,12 +1550,11 @@ function renderSmallMultiples() {
     if (p.id === spongeLead) {
       cardKey = "lineage:sponge";
       fullChain = SPONGE_CHAIN;
-      // Default hidden on Sponge card: any successor not checked in the top bar (e.g., MiniSHAKE by default)
-      defaultHidden = ["sha3", "turboshake128", "minishake128"].filter(id => !state.checked.has(id));
+      defaultHidden = ["sha3", "turboshake128", "minishake128"].filter(id => !state.checkedA.has(id));
     } else if (p.id === blakeLead) {
       cardKey = "lineage:blake";
       fullChain = ["salsa20", "chacha20", "blake256", "blake2s", "blake3"];
-      defaultHidden = ["blake3"].filter(id => !state.checked.has(id));
+      defaultHidden = ["blake3"].filter(id => !state.checkedA.has(id));
     } else {
       cardKey = "prim:" + p.id;
       fullChain = ancestorChain(p.id);
@@ -1763,13 +1777,251 @@ function renderSmallMultiples() {
 // ============================================================================
 // SECTION B: SHARED OVERVIEW — NORMALIZED UNBROKEN HEADROOM + BIRTHDAYS + TWO FLOCKS
 // ============================================================================
+function renderMainChartOverlay() {
+  const svg = document.getElementById("main-chart");
+  svg.innerHTML = "";
+  const W = 1120, H = 470;
+  const x0 = 64, x1 = 918, y0 = 32, y1 = H - 36;
+
+  const activeSet = new Set(state.checkedB);
+  const ancOnlySet = new Set();
+  for (const id of activeSet) {
+    for (const aid of ancestorChain(id)) {
+      if (!activeSet.has(aid)) ancOnlySet.add(aid);
+    }
+  }
+  const allShownIds = new Set([...activeSet, ...ancOnlySet]);
+  const shown = PRIMITIVES.filter(p => allShownIds.has(p.id));
+
+  const minYr = Math.min(1989, ...shown.map(p => p.pub)) - 0.6;
+  const maxYr = 2027.3;
+  const maxY = 4.2;
+  const xfn = yr => x0 + ((yr - minYr) / (maxYr - minYr)) * (x1 - x0);
+  const yfn = v => y1 - (Math.min(maxY, Math.max(0, v)) / maxY) * (y1 - y0);
+
+  // Subtle shading below 1x (attack reach zone) vs clean white sky above 1x (unbroken design ceiling zone)
+  svg.appendChild(svgEl("rect", {
+    x: x0, y: yfn(1), width: x1 - x0, height: y1 - yfn(1),
+    fill: "#fef2f2", opacity: 0.45
+  }));
+
+  for (const v of [0, 1, 2, 3, 4]) {
+    const yy = yfn(v);
+    svg.appendChild(svgEl("line", {
+      x1: x0, y1: yy, x2: x1, y2: yy,
+      stroke: v === 1 ? "#991b1b" : (v === 0 ? "#d1d5db" : "#f1f5f9"),
+      "stroke-width": v === 1 ? 1.8 : 1,
+      "stroke-dasharray": v === 1 ? "5,3" : ""
+    }));
+    svg.appendChild(svgEl("text", {
+      x: x0 - 8, y: yy + 3.5, "text-anchor": "end",
+      fill: v === 1 ? "#991b1b" : "#6b7280",
+      "font-size": 10.2, "font-weight": v === 1 ? 700 : 400
+    }, v === 1 ? "1× threshold" : `${v}×`));
+  }
+  svg.appendChild(svgEl("text", { x: x0 + 6, y: y0 + 11, fill: "#4b5563", "font-size": 9.8, "font-weight": 600 }, "↑ Design ceilings (solid, above 1×)"));
+  svg.appendChild(svgEl("text", { x: x0 + 6, y: yfn(1) + 14, fill: "#991b1b", "font-size": 9.8, "font-weight": 600 }, "↓ Valid attack reach (climbing from 0× toward 1× 💥)"));
+
+  const firstTick = Math.ceil(minYr / 5) * 5;
+  for (let yr = firstTick; yr <= 2025; yr += 5) {
+    const xx = xfn(yr);
+    svg.appendChild(svgEl("line", { x1: xx, y1: y0, x2: xx, y2: y1, stroke: "#f8fafc", "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", { x: xx, y: y1 + 16, "text-anchor": "middle", fill: "#6b7280", "font-size": 10.5 }, String(yr)));
+  }
+  svg.appendChild(svgEl("text", { x: xfn(2026.9), y: y1 + 16, "text-anchor": "middle", fill: "#374151", "font-size": 10.5, "font-weight": 600 }, "2026"));
+  svg.appendChild(svgEl("text", { x: W - 6, y: y0 - 6, "text-anchor": "end", fill: "#6b7280", "font-size": 10.2, "font-weight": 600 }, "% unbroken"));
+
+  function denomU(prim, isAncOnly) {
+    const cur = bestEvent(prim);
+    if (isBrokenPrim(prim)) return cur.full;
+    if (isAncOnly) {
+      if (["salsa20", "chacha20", "blake256", "blake2s"].includes(prim.id) && activeSet.has("blake3")) return denomU(byId["blake3"], false);
+      if (prim.id === "radiogatun" && (activeSet.has("sha3") || activeSet.has("turboshake128"))) return denomU(byId["sha3"], false);
+    }
+    if (cur.broken > 0) return Math.floor(cur.broken) + 1;
+    const descMap = { blake2s: "blake3", blake256: "blake3", radiogatun: "sha3", blake2b: "chacha20", minishake128: "sha3" };
+    if (descMap[prim.id]) return denomU(byId[descMap[prim.id]], false);
+    return null;
+  }
+
+  const rightLabels = [], birthLabels = [], boomLabels = [];
+  const labelStyle = "pointer-events:none;paint-order:stroke;stroke:#fffffe;stroke-width:3.2px;stroke-linejoin:round;";
+  const brokenOrdered = shown.filter(p => isBrokenPrim(p)).sort((a, b) => a.pub - b.pub || a.id.localeCompare(b.id));
+  const brokenOffset = {};
+  brokenOrdered.forEach((p, idx) => {
+    brokenOffset[p.id] = brokenOrdered.length > 1 ? ((idx / (brokenOrdered.length - 1)) - 0.5) * 0.14 : 0;
+  });
+
+  for (const prim of shown) {
+    const isAncOnly = ancOnlySet.has(prim.id);
+    const U = denomU(prim, isAncOnly);
+    const brk = isBrokenPrim(prim);
+    const col = primColor(prim);
+    let endYr = 2027.05;
+    if (isAncOnly) {
+      const children = [...allShownIds].filter(cid => STAPLE_PARENT[cid] === prim.id);
+      if (children.length) endYr = Math.min(...children.map(cid => byId[cid].pub));
+    }
+    const firstBrokenEv = prim.events.find(e => e.status === "broken");
+    if (brk && firstBrokenEv) endYr = Math.min(endYr, firstBrokenEv.yr);
+
+    const evs = prim.events.filter(e => e.yr <= endYr + 0.01);
+    if (!evs.length) continue;
+
+    function valY(r, full) {
+      if (brk) return full > 0 ? r / full : 0;
+      if (U) return r / U;
+      return full > 0 ? (r / full) * 2.0 : 0;
+    }
+
+    const sg = svgEl("g", { "data-id": prim.id });
+    const off = brk ? (brokenOffset[prim.id] || 0) : 0;
+
+    // Ceiling step path (above 1x for unbroken, right around 1x for broken)
+    let ceilPts = [], prevFull = evs[0].full;
+    ceilPts.push([evs[0].yr, valY(prevFull, prevFull) + off]);
+    for (let i = 1; i < evs.length; i++) {
+      if (evs[i].full !== prevFull) {
+        ceilPts.push([evs[i].yr, valY(prevFull, prevFull) + off]);
+        ceilPts.push([evs[i].yr, valY(evs[i].full, evs[i].full) + off]);
+        prevFull = evs[i].full;
+      }
+    }
+    ceilPts.push([endYr, valY(prevFull, prevFull) + off]);
+
+    // Attack step path (below 1x, climbing from 0x toward 1x!)
+    let runMax = evs[0].broken || 0;
+    let atkPts = [[evs[0].yr, valY(runMax, evs[0].full)]];
+    for (let i = 1; i < evs.length; i++) {
+      const e = evs[i];
+      const nextMax = Math.max(runMax, e.broken);
+      if (nextMax > runMax) {
+        atkPts.push([e.yr, valY(runMax, e.full)]);
+        atkPts.push([e.yr, valY(nextMax, e.full)]);
+        runMax = nextMax;
+      }
+    }
+    atkPts.push([endYr, valY(runMax, prevFull)]);
+
+    // Sky polygon: invisible by default (opacity 0), lights up smoothly on hover (.hl-active polygon.sky)!
+    const polyPts = [
+      ...ceilPts.map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`),
+      ...atkPts.slice().reverse().map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`)
+    ].join(" ");
+    sg.appendChild(svgEl("polygon", { class: "sky", points: polyPts, fill: col, opacity: 0, style: "pointer-events:none" }));
+
+    // Ceiling line (solid)
+    const cD = ceilPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
+    sg.appendChild(svgEl("path", {
+      d: cD, fill: "none", stroke: col, "stroke-width": isAncOnly ? 1.4 : (brk ? 1.5 : 2.2),
+      "stroke-dasharray": isAncOnly ? "3,2" : "", opacity: isAncOnly ? 0.5 : (brk ? 0.78 : 0.95), style: "pointer-events:none"
+    }));
+    const cHit = svgEl("path", { d: cD, fill: "none", stroke: "transparent", "stroke-width": 11, style: "cursor:pointer" });
+    cHit.addEventListener("mouseenter", () => highlightPrim(prim.id, null));
+    cHit.addEventListener("mouseleave", () => highlightPrim(null, null));
+    sg.appendChild(cHit);
+
+    // Attack line (colored dotted/solid below 1x so you can tell which attack belongs to which ceiling!)
+    const aD = atkPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
+    sg.appendChild(svgEl("path", {
+      d: aD, fill: "none", stroke: col, "stroke-width": isAncOnly ? 1.2 : 1.75,
+      "stroke-dasharray": brk ? "3,2" : "5,2", opacity: isAncOnly ? 0.45 : 0.85, style: "pointer-events:none"
+    }));
+    const aHit = svgEl("path", { d: aD, fill: "none", stroke: "transparent", "stroke-width": 11, style: "cursor:pointer" });
+    aHit.addEventListener("mouseenter", () => highlightPrim(prim.id, null));
+    aHit.addEventListener("mouseleave", () => highlightPrim(null, null));
+    sg.appendChild(aHit);
+
+    // Birthday hollow dot on ceiling + attack dots / explosions below/at 1x
+    const bx = xfn(evs[0].yr), by = yfn(valY(evs[0].full, evs[0].full) + off);
+    sg.appendChild(svgEl("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 3.3, fill: "#fffffe", stroke: col, "stroke-width": 1.6, style: "pointer-events:none" }));
+    const bHit = svgEl("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 8, fill: "transparent", style: "cursor:pointer" });
+    bHit.addEventListener("mouseenter", ev => { highlightPrim(prim.id, null); showTT(ev, prim, evs[0]); });
+    bHit.addEventListener("mousemove", moveTT);
+    bHit.addEventListener("mouseleave", () => { highlightPrim(null, null); hideTT(); });
+    sg.appendChild(bHit);
+    if (brk) birthLabels.push({ id: prim.id, col, x: bx, y: by, txt: `${shortName(prim.id)} '${String(prim.pub).slice(-2)}` });
+
+    for (const e of evs) {
+      if (e.broken > 0) {
+        const cx = xfn(e.yr), cy = yfn(valY(e.broken, e.full));
+        if (e.status === "broken") {
+          sg.appendChild(starburst(cx, cy, 6.5));
+          boomLabels.push({ id: prim.id, x: cx, y: cy, yr: Math.floor(e.yr) });
+        } else {
+          const isPre = e.status === "preprint";
+          sg.appendChild(svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: isPre ? 3.3 : 2.5, fill: isPre ? "#fffffe" : col, stroke: col, "stroke-width": isPre ? 1.5 : 0.8, style: "pointer-events:none" }));
+        }
+        const hit = svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 8, fill: "transparent", style: "cursor:pointer" });
+        hit.addEventListener("mouseenter", ev => { highlightPrim(prim.id, null); showTT(ev, prim, e); });
+        hit.addEventListener("mousemove", moveTT);
+        hit.addEventListener("mouseleave", () => { highlightPrim(null, null); hideTT(); });
+        sg.appendChild(hit);
+      }
+    }
+
+    if (!brk && !isAncOnly) {
+      const cur = bestEvent(prim);
+      rightLabels.push({ prim, col, yRaw: yfn(valY(prevFull, prevFull)), yPos: yfn(valY(prevFull, prevFull)), valTxt: fmtUnbrokenLabel(cur) });
+    }
+    svg.appendChild(sg);
+  }
+
+  function overlaps(box, arr) { return arr.some(p => !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2)); }
+  birthLabels.sort((a, b) => a.x - b.x || a.y - b.y);
+  const placedB = [];
+  for (const bl of birthLabels) {
+    const w = bl.txt.length * 5.6 + 8, h = 12;
+    let cx = Math.max(x0 + w / 2 + 2, bl.x), cy = bl.y - 12, tries = 0;
+    let box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+    while (overlaps(box, placedB) && tries < 12) { cy -= 13; box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 }; tries++; }
+    placedB.push(box);
+    if (bl.y - cy > 14) svg.appendChild(svgEl("line", { x1: bl.x.toFixed(1), y1: (bl.y - 4).toFixed(1), x2: cx.toFixed(1), y2: (cy + 2).toFixed(1), stroke: bl.col, "stroke-width": 0.75, opacity: 0.45 }));
+    svg.appendChild(svgEl("text", { x: cx.toFixed(1), y: cy.toFixed(1), "text-anchor": "middle", fill: bl.col, "font-size": 9.1, "font-weight": 700, style: labelStyle }, bl.txt));
+  }
+
+  const boomByYr = new Map();
+  for (const bm of boomLabels) {
+    if (!boomByYr.has(bm.yr)) boomByYr.set(bm.yr, { x: bm.x, yr: bm.yr, names: [] });
+    boomByYr.get(bm.yr).names.push(shortName(bm.id));
+  }
+  const placedM = [];
+  for (const bm of [...boomByYr.values()].sort((a, b) => a.x - b.x)) {
+    const txt = `${bm.names.join(" / ")} (${bm.yr})`;
+    const w = txt.length * 5.5 + 8, h = 12;
+    let cx = Math.max(x0 + w / 2 + 2, bm.x), cy = yfn(1) - 16, tries = 0;
+    let box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+    while ((overlaps(box, placedM) || overlaps(box, placedB)) && tries < 10) { cy -= 13; box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 }; tries++; }
+    placedM.push(box);
+    svg.appendChild(svgEl("line", { x1: bm.x.toFixed(1), y1: (yfn(1) - 7).toFixed(1), x2: cx.toFixed(1), y2: (cy + 2).toFixed(1), stroke: "#991b1b", "stroke-width": 0.75, opacity: 0.45 }));
+    svg.appendChild(svgEl("text", { x: cx.toFixed(1), y: cy.toFixed(1), "text-anchor": "middle", fill: "#991b1b", "font-size": 9.0, "font-weight": 700, style: labelStyle }, txt));
+  }
+
+  rightLabels.sort((a, b) => a.yRaw - b.yRaw);
+  const minGap = 17;
+  for (let i = 1; i < rightLabels.length; i++) if (rightLabels[i].yPos - rightLabels[i - 1].yPos < minGap) rightLabels[i].yPos = rightLabels[i - 1].yPos + minGap;
+  for (let i = rightLabels.length - 1; i >= 0; i--) {
+    if (rightLabels[i].yPos > yfn(1) - 6) rightLabels[i].yPos = yfn(1) - 6;
+    if (i > 0 && rightLabels[i].yPos - rightLabels[i - 1].yPos < minGap) rightLabels[i - 1].yPos = rightLabels[i].yPos - minGap;
+  }
+  for (const rl of rightLabels) {
+    svg.appendChild(svgEl("line", { x1: x1 + 3, y1: rl.yRaw.toFixed(1), x2: x1 + 14, y2: rl.yPos.toFixed(1), stroke: rl.col, "stroke-width": 1, opacity: 0.45 }));
+    svg.appendChild(svgEl("text", { x: x1 + 18, y: (rl.yPos + 3.5).toFixed(1), fill: rl.col, "font-size": 11.2, "font-weight": 700 }, rl.prim.name));
+    svg.appendChild(svgEl("text", { x: W - 6, y: (rl.yPos + 3.5).toFixed(1), "text-anchor": "end", fill: "#4b5563", "font-size": 10.3 }, rl.valTxt));
+  }
+}
+
 function renderMainChart() {
+  if (state.bMode === "overlay") return renderMainChartOverlay();
+  return renderMainChartMargin();
+}
+function renderMainChartMargin() {
   const svg = document.getElementById("main-chart");
   svg.innerHTML = "";
   const W = 1120, H = 470;
   const x0 = 64, x1 = 918, y0 = 36, y1 = H - 36;
 
-  const activeSet = new Set(state.checked);
+  const activeSet = new Set(state.checkedB);
   const ancOnlySet = new Set();
   for (const id of activeSet) {
     for (const aid of ancestorChain(id)) {
@@ -2042,7 +2294,7 @@ function renderLedger() {
   tbody.innerHTML = "";
   const rows = [];
   for (const p of PRIMITIVES) {
-    if (!state.checked.has(p.id)) continue;
+    if (!state.checkedA.has(p.id) && !state.checkedB.has(p.id)) continue;
     for (const e of p.events) rows.push({ p, e });
   }
   rows.sort((a, b) => a.e.yr - b.e.yr || a.p.name.localeCompare(b.p.name));
@@ -2070,24 +2322,48 @@ function renderAll() {
   renderLedger();
 }
 
-function applyPreset(name) {
-  if (name === "default") state.checked = new Set(DEFAULT_IDS);
-  else if (name === "hashes") state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id));
-  else if (name === "unbroken") state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash").map(p => p.id));
-  else if (name === "broken") state.checked = new Set(PRIMITIVES.filter(p => isBrokenPrim(p)).map(p => p.id));
-  else if (name === "all") state.checked = new Set(PRIMITIVES.map(p => p.id));
-  state.cardHidden = {};
-  renderAll();
+function presetIds(name, fallbackDefault) {
+  if (name === "default") return fallbackDefault;
+  if (name === "hashes") return PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id);
+  if (name === "unbroken") return PRIMITIVES.filter(p => p.role === "hash").map(p => p.id);
+  if (name === "broken") return PRIMITIVES.filter(p => isBrokenPrim(p)).map(p => p.id);
+  if (name === "all") return PRIMITIVES.map(p => p.id);
+  return fallbackDefault;
 }
-document.getElementById("btn-default").addEventListener("click", () => applyPreset("default"));
-document.getElementById("btn-hashes").addEventListener("click", () => applyPreset("hashes"));
-document.getElementById("btn-unbroken").addEventListener("click", () => applyPreset("unbroken"));
-document.getElementById("btn-broken").addEventListener("click", () => applyPreset("broken"));
-document.getElementById("btn-all").addEventListener("click", () => applyPreset("all"));
-for (const b of document.querySelectorAll(".js-preset")) {
-  b.addEventListener("click", () => applyPreset(b.getAttribute("data-preset")));
+function applyPresetA(name) {
+  state.checkedA = new Set(presetIds(name, DEFAULT_IDS_A));
+  state.cardHidden = {};
+  renderLineageBarInto("lineage-rows", state.checkedA, togglePrimA);
+  renderSmallMultiples();
+  renderLedger();
+}
+function applyPresetB(name) {
+  state.checkedB = new Set(presetIds(name, DEFAULT_IDS_B));
+  renderLineageBarInto("lineage-rows-b", state.checkedB, togglePrimB);
+  renderMainChart();
+  renderLedger();
+}
+document.getElementById("btn-default").addEventListener("click", () => applyPresetA("default"));
+document.getElementById("btn-hashes").addEventListener("click", () => applyPresetA("hashes"));
+document.getElementById("btn-unbroken").addEventListener("click", () => applyPresetA("unbroken"));
+document.getElementById("btn-broken").addEventListener("click", () => applyPresetA("broken"));
+document.getElementById("btn-all").addEventListener("click", () => applyPresetA("all"));
+for (const b of document.querySelectorAll(".js-preset-b")) {
+  b.addEventListener("click", () => applyPresetB(b.getAttribute("data-preset")));
 }
 
+function setBMode(m) {
+  state.bMode = m;
+  const bo = document.getElementById("btn-b-overlay"), bm = document.getElementById("btn-b-margin");
+  for (const [el, on] of [[bo, m === "overlay"], [bm, m === "margin"]]) {
+    el.style.background = on ? "#111827" : "#fff";
+    el.style.color = on ? "#fff" : "#374151";
+    el.style.borderColor = on ? "#111827" : "#d1d5db";
+  }
+  renderMainChart();
+}
+document.getElementById("btn-b-overlay").addEventListener("click", () => setBMode("overlay"));
+document.getElementById("btn-b-margin").addEventListener("click", () => setBMode("margin"));
 renderAll();
 
 </script>
