@@ -443,85 +443,174 @@
   }
   .foot a { color: var(--teal); text-decoration: none; }
   .foot a:hover { text-decoration: underline; }
+
+  .sub { font-size: 14px; color: #4b5563; margin: 0 0 14px; max-width: 960px; }
+  .sub strong { color: #111827; font-weight: 600; }
+  .sec-h {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px; font-weight: 700; color: #111827;
+    margin: 22px 0 4px; padding-top: 14px; border-top: 1px solid #e5e7eb;
+  }
+  .sec-p { font-size: 12.6px; color: #4b5563; margin: 0 0 12px; max-width: 1040px; }
+  .sec-p code { background: #f3f4f6; padding: 0 4px; border-radius: 3px; font-size: 11.6px; }
+  .sm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; }
+  @media (max-width: 920px) { .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .sm-grid { grid-template-columns: 1fr; } }
+  .sm-card { border-top: 1px solid #e5e7eb; padding-top: 8px; }
+  .sm-title { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .sm-sub { font-size: 11px; color: #6b7280; margin: 2px 0 4px; }
+  .sm-card svg { display: block; width: 100%; height: auto; }
+  .chart-wrap { border-top: 1px solid #e5e7eb; padding-top: 8px; }
+  #main-chart { display: block; width: 100%; height: auto; }
+  .legend-note {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px;
+    font-size: 11px; color: #6b7280; margin-top: 6px;
+  }
+  .ledger-wrap { overflow-x: auto; border-top: 1px solid #e5e7eb; }
+  table.ledger { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.ledger th { text-align: left; font-size: 11px; color: #6b7280; font-weight: 600; padding: 7px 8px; border-bottom: 1px solid #d1d5db; }
+  table.ledger td { padding: 6px 8px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 3px; }
+  .b-rev { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .b-pre { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  .b-brk { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .b-des { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+  #tooltip {
+    position: fixed; display: none; z-index: 9999; pointer-events: none;
+    background: #111827; color: #f9fafb; border-radius: 6px; padding: 9px 11px;
+    font-size: 11.5px; line-height: 1.4; max-width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .tt-h { font-weight: 700; font-size: 12px; margin-bottom: 3px; color: #fff; }
+  .tt-r { margin: 2px 0; }
+  .tt-r code { background: rgba(255,255,255,0.12); padding: 0 4px; border-radius: 3px; font-size: 10.8px; }
+  .tt-tag { display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; }
+  .tt-rev { background: #065f46; color: #ecfdf5; }
+  .tt-pre { background: #92400e; color: #fffbeb; }
+  .tt-brk { background: #991b1b; color: #fef2f2; }
+  .lineage-bar {
+    background: #faf9f6; border: 1px solid #e5e7eb; border-radius: 7px;
+    padding: 12px 14px 10px; margin: 14px 0 18px;
+  }
+  .lb-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 9px;
+  }
+  .lb-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px; font-weight: 700; color: #1f2937; letter-spacing: 0.01em;
+  }
+  .lb-hint {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; color: #6b7280; font-weight: 400; margin-left: 6px;
+  }
+  .lb-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+  .lb-btn {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10.8px; font-weight: 600; color: #374151; background: #fff;
+    border: 1px solid #d1d5db; border-radius: 4px; padding: 2px 8px; cursor: pointer;
+  }
+  .lb-btn:hover { background: #f3f4f6; border-color: #9ca3af; }
+  .lb-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px;
+    margin: 5px 0; line-height: 1.4;
+  }
+  .lb-fam {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10.5px; font-weight: 700; color: #6b7280; text-transform: uppercase;
+    letter-spacing: 0.04em; width: 78px; flex-shrink: 0;
+  }
+  .lb-arrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; color: #9ca3af; user-select: none; margin: 0 1px;
+  }
+  .lb-sep { color: #d1d5db; margin: 0 4px; user-select: none; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 11px;
+    border: 1px solid #d1d5db; background: #fff; color: #6b7280;
+    cursor: pointer; transition: all 0.1s ease; user-select: none;
+  }
+  .pill:hover { border-color: #6b7280; color: #111827; }
+  .pill.on {
+    color: #111827; background: #fff; border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.45; }
+  .pill.on .dot { opacity: 1; }
+  .pill .boom { font-size: 10px; line-height: 1; }
+  .sm-title .anc-btn { cursor: pointer; border-bottom: 1px dotted transparent; transition: border-color 0.1s; }
+  .sm-title .anc-btn:hover { border-bottom-color: currentColor; }
+  .sm-title .anc-btn.off { opacity: 0.58; font-weight: 500; }
+  .sm-title .anc-arrow { color: #9ca3af; font-weight: 400; margin: 0 2px; }
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Safety margins of unstructured primitives, <span id="chart-year-span">1990–2026</span></h1>
-  <p class="dek">
-    <strong>Design ceiling</strong> (solid top line) vs. <strong>best valid attack reach</strong> (crimson line below), normalized across every card so <strong><code>1×</code> = the smallest unbroken round count today</strong> (equating each unbroken primitive's least-rounds unbroken version to the same height).
-  </p>
-
-  <div class="sec-row" style="margin-top:14px;">
-    <div class="sec-head" id="panel-a-title">A. Ceiling vs. Valid Attack Reach (Normalized: 1× = Smallest Unbroken Round Count)</div>
-    <div class="view-seg" id="view-a-seg">
-      <button data-val="norm" class="active" type="button">Normalized (1× = unbroken)</button>
-      <button data-val="rounds" type="button">Actual rounds</button>
-      <button data-val="pct" type="button">% of full design</button>
-    </div>
+<div class="w  <h1>Safety margins of unstructured primitives, 1990–2026</h1>
+  <div class="sub">
+    <strong>Design ceiling</strong> vs. <strong>valid attack reach</strong>, normalized so <strong>1× = the smallest unbroken round count today</strong>
+    (broken primitives sit at that same 1× threshold). Click any algorithm name in the lineage bar below to toggle its standalone graph; ancestors stay stapled onto descendants automatically.
   </div>
-  <p class="sec-sub" id="panel-a-sub">
-    Every card shares one Y-axis (<code>0</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that lineage's smallest unbroken round count today (e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/512, 4 DR = 8 SR for ChaCha20). Crimson line sits at <code>0</code> until the first published qualifying attack. Broken primitives sit at <code>1×</code> with zero sky above the line.
-  </p>
-  <div class="multiples" id="multiples-grid"></div>
 
-  <div class="dir-section" style="margin-top:22px;">
-    <div class="dir-bar">
-      <input type="text" id="dir-search" class="dir-search" placeholder="Filter algorithms, roles, or lineages…" aria-label="Filter algorithms">
-      <div class="dir-meta">
-        <span id="dir-count">0 of 0 shown</span>
-        <span>·</span>
-        <button id="btn-default" type="button">Default</button>
-        <button id="btn-live-hashes" type="button">Live hashes</button>
-        <button id="btn-all-hashes" type="button">All hashes</button>
-        <button id="btn-ciphers" type="button">Ciphers</button>
-        <button id="btn-broken" type="button">Broken</button>
-        <button id="btn-all" type="button">All</button>
-        <button id="btn-none" type="button">None</button>
+  <div class="lineage-bar" id="lineage-bar">
+    <div class="lb-head">
+      <div>
+        <span class="lb-title">Ancestry &amp; Lineages</span>
+        <span class="lb-hint">Click any name to toggle its own graph (ancestors stay stapled to checked descendants · 💥 = full design broken)</span>
       </div>
-      <div class="dir-sort">
-        <span>Sort:</span>
-        <button data-sort="year" class="active" type="button">Newest</button>
-        <button data-sort="margin" type="button">% Unbroken</button>
-        <button data-sort="name" type="button">Name</button>
+      <div class="lb-presets">
+        <button class="lb-btn" id="btn-default">Default</button>
+        <button class="lb-btn" id="btn-hashes">All Hashes</button>
+        <button class="lb-btn" id="btn-unbroken">Unbroken Hashes</button>
+        <button class="lb-btn" id="btn-broken">Broken Cohort</button>
+        <button class="lb-btn" id="btn-all">All</button>
       </div>
     </div>
-    <div class="lineage-bar" id="lineage-bar"></div>
-    <div class="dir-grid" id="dir-grid"></div>
+    <div id="lineage-rows"></div>
   </div>
 
-  <div class="sec-row">
-    <div class="sec-head" id="panel-b-title">B. Shared Overview: Attack Reach as % of Full Design (0% → 100% Broken)</div>
+  <div class="sec-h">A. Ceiling vs. Valid Attack Reach (1× = Smallest Unbroken Round Count)</div>
+  <div class="sec-p">
+    Every card shares one Y-axis (<code>0×</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that primitive’s smallest unbroken round count today
+    (<code>4</code> rounds BLAKE3, <code>6</code> rounds SHA-3/TurboSHAKE, <code>40</code> steps SHA-256/SHA-512, <code>4</code> double-rounds ChaCha20).
+    Broken primitives sit at <code>1×</code> with <code>0% unbroken</code> and a 💥 explosion mark. Ancestor lineages (including <code>Salsa20 → ChaCha20</code> and <code>Panama 💥 → RadioGatún</code>) stay stapled automatically; click any ancestor name in a card header or above to toggle its own card.
   </div>
-  <p class="sec-sub">
-    All shown primitives on one shared linear scale from <code>0%</code> (no qualifying attack) to <code>100%</code> (full design broken). Lower = larger untouched fraction of full rounds. Each curve starts at its first published qualifying attack — no artificial jump from zero. Dotted grey connectors trace design lineages (including <code>Salsa20 → ChaCha20 → BLAKE-256 → BLAKE2s → BLAKE3</code>).
-  </p>
-  <div class="chart-section">
-    <svg id="main-chart" class="main-svg" viewBox="0 0 1040 430" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="chart-foot">
-      <span>Hollow circles = 2026 preprints/posts · Dotted grey = lineage descent · Lower = larger untouched fraction of full rounds</span>
-      <span>Hover or tap any line or dot for details · Toggle primitives in the directory above</span>
+  <div class="sm-grid" id="sm-grid"></div>
+
+  <div class="sec-h">B. Shared Overview: Birthdays &amp; Unbroken Margin (Two Flocks, 1989–2026)</div>
+  <div class="sec-p">
+    Every shown primitive on the exact same normalized Y-axis — plotting <strong>remaining unbroken margin</strong> <code>(full − best attack) / U</code> from its <strong>publication year (birthday, hollow dot)</strong> forward, where <code>0×</code> at the bottom is the broken wall (💥).
+    Watch the two cohorts separate: <strong>every hash published 1989–1995 (plus Panama, 1998) flies into the <code>0×</code> wall</strong>, while <strong>no hash published after 1998 has ever been broken</strong>.
+  </div>
+  <div class="chart-wrap">
+    <svg id="main-chart" viewBox="0 0 1120 470"></svg>
+    <div class="legend-note">
+      <span>Hollow dot at left = publication year (birthday) · Hollow dot in 2026 = preprint/post · Dotted = lineage handoff · 💥 = full design broken</span>
+      <span>Hover or tap any line or dot for details</span>
     </div>
   </div>
 
-  <div class="sec-head">C. Audited Milestone Ledger (Shown Primitives)</div>
-  <p class="sec-sub">
-    Every plotted milestone for currently checked primitives, with complexity and review status.
-  </p>
-  <table class="data-tbl" id="ledger-table">
-    <thead>
-      <tr>
-        <th>Year</th>
-        <th>Primitive</th>
-        <th>Milestone / Authors</th>
-        <th class="num">Broken / Full</th>
-        <th class="num">Unbroken</th>
-        <th>Complexity (W, M, 2D AT)</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+  <div class="sec-h">C. Audited Milestone Ledger (Shown Primitives)</div>
+  <div class="sec-p">Every plotted milestone for currently active primitives, with complexity and review status.</div>
+  <div class="ledger-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th style="width:94px;">Date</th>
+          <th style="width:136px;">Primitive</th>
+          <th>Milestone / Authors</th>
+          <th style="width:104px;text-align:right;">Attacked / Full</th>
+          <th style="width:74px;text-align:right;">Unbroken</th>
+          <th style="width:240px;">Complexity (W, M, 2D AT)</th>
+          <th style="width:82px;">Status</th>
+        </tr>
+      </thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+  </div>
+
+ble>
 
   <details>
     <summary>Excluded &amp; borderline attacks audit: distinguishers, SFS/free-start, mode-level &amp; Constructive 2D AT ≥ Generic (19 examples)</summary>
@@ -638,10 +727,10 @@
           <td>Generic mode-level CBC/CTR plaintext-recovery attack (2<sup>32</sup> blocks); recovers no key and attacks no reduced-round cipher primitive.</td>
         </tr>
         <tr>
-          <td><strong>GOST R 34.11-94</strong></td>
-          <td>Mendel, Pramstaller, Rechberger, Kontak &amp; Szmidt (CRYPTO 2008)</td>
-          <td>Full 32 rounds</td>
-          <td>Full-round collision at W ≈ 2<sup>105</sup> and preimage at W ≈ 2<sup>192</sup>; excluded here because its memory requirement (multicollision / meet-in-the-middle lists) is not verified below 2<sup>46</sup> to satisfy 2D AT ≈ W · √M &lt; 2<sup>128</sup>.</td>
+          <td><strong>GOST R 34.11-94 (collision only)</strong></td>
+          <td>Mendel, Pramstaller, Rechberger, Kontak &amp; Szmidt (CRYPTO 2008, §4.2)</td>
+          <td>Full 32 rounds (collision)</td>
+          <td>Full-round collision at W ≈ 2<sup>105</sup> uses M = 2<sup>70</sup> bytes ⇒ 2D AT = 2<sup>140</sup> &gt; 2<sup>128</sup> (excluded). However, both full-round <strong>preimage / 2nd-preimage</strong> attacks — FSE 2008 (W = 2<sup>225</sup>, M = 2<sup>38</sup> B ⇒ 2D AT = 2<sup>244</sup> &lt; 2<sup>256</sup>) and CRYPTO 2008 §5.2 (W = 2<sup>192</sup>, M = 2<sup>70</sup> B ⇒ 2D AT = 2<sup>227</sup> ≪ 2<sup>256</sup>) — qualify and mark GOST R 34.11-94 <strong>broken in 2008</strong> above.</td>
         </tr>
         <tr>
           <td><strong>SHA-256 / SHA-512 (SFS)</strong></td>
@@ -654,17 +743,14 @@
   </details>
 
   <div class="foot">
-    <strong>Methodology (Constructive 2D AT, <a href="https://eprint.iacr.org/2012/318">Bernstein &amp; Lange, ePrint 2012/318</a>):</strong>
-    Counts only standard-IV hash collisions/preimages and single-key cipher key-recovery attacks on the reduced-round primitive itself whose <strong>Constructive 2D Area × Time (AT)</strong> hardware price-performance — including precomputation (<code>W<sub>total</sub> = W<sub>pre</sub> + W<sub>on</sub></code>) and normalized by success probability <code>p</code> (<code>AT / p</code>) — beats generic memoryless parallel brute force / distinguished-point Pollard rho (<code>2<sup>n/2</sup></code> AT for collisions per <code>2012/318</code> App.&nbsp;B.4, <code>2<sup>n</sup></code> AT for preimages, <code>2<sup>k</sup></code> AT for key recovery) by a non-marginal margin.
-    Following <code>2012/318</code> (App.&nbsp;A.3, B.3–B.4, Q.9, Q.28–Q.29), batch-parallel attacks over memory area <code>A = A<sub>core</sub> + A<sub>mem</sub></code> scale on a 2D mesh as <code>AT<sub>batch</sub> ≈ W<sub>total</sub> · √M<sub>eff</sub></code> (avoiding raw <code>T<sub>RAM</sub> × M</code>’s false ban on parallelism across memory), while strictly serial dependent lookups into huge memory scale as <code>W<sub>on</sub> · M<sub>eff</sub><sup>1.5</sup></code>; tiny memory (<code>M ≪ A<sub>core</sub></code>) adds negligible area, and theoretical RAM speedups within &lt; 2 bits of brute force (bicliques, 2<sup>254.5</sup> MitM preimages, 2<sup>511</sup> BLAKE2b preimage) are excluded as marginal / within hardware-constant parity of brute-force silicon.
-    Excludes non-predictive distinguishers (boomerang, zero-sum, impossible-differential, and rebound <em>distinguishers</em> — whereas rebound <em>collision</em> attacks on standard-IV hashes do count), free-start / semi-free-start / pseudo / near-collision attacks, related-key attacks, and mode-level block-birthday attacks (e.g. Sweet32).
-    For attacks that stream <code>D</code> plaintext/keystream pairs sequentially without random-access storage (e.g., systolic PNB rings on Salsa20/ChaCha20 with <code>O(1)</code> local wire length, small streaming parity counters on Serpent-128, or on-the-fly filtering on DES), data streaming still incurs its sequential work floor (<code>AT ≈ max(c · W, c<sub>D</sub> · D)</code>) rather than random-access <code>W · √D</code>; random-access lookup/distillation tables of size <code>M</code> pay <code>W · √M</code> (so hidden large tables such as Salsa20/8.5’s <code>M = 2<sup>102</sup></code> and ChaCha7.5’s <code>M = 2<sup>234</sup></code> remain decisively excluded).
-    Primitives with zero qualifying attacks have unbounded headroom (<code>∞</code>, plotted at the top ceiling).
-    Salsa20 and ChaCha20 are measured in double-rounds (10 DR = 20 single-rounds); SHA-2, SM3, RIPEMD-160, and MD/SHA-1 are measured in compression steps.
-    <br><strong>Y-Axis Normalization &amp; Rationale:</strong> Different primitives define rounds of different size (7 rounds of BLAKE3 vs. 24 rounds of SHA-3 vs. 64 steps of SHA-256), and scaling each card to its own largest ancestor distorts cross-algorithm comparisons (making a 7-round descendant look shorter solely because an ancestor had 14 rounds). In <strong>Normalized mode</strong> (default), every card shares one Y-axis where <code>1×</code> equals that lineage’s <strong>smallest unbroken round count today</strong> (<code>⌊best attack⌋ + 1</code>, e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/SHA-512, 4 DR = 8 SR for ChaCha20) — equating each unbroken algorithm’s least-rounds unbroken version to the same height without <code>1/x</code> distortion or hand-tuned per-step weights. For fully <strong>broken</strong> primitives (where no unbroken round count exists), the full broken design sits on that same <code>1×</code> threshold line with zero remaining margin above it. <strong>Intra-year timing:</strong> when multiple novel attacks occur within a single year (especially 2026), each milestone is plotted at its verified ePrint/arXiv/publication month (fractional year) so chronological progression stays visible; the step curve tracks the running best round count while individual dots mark each published advance.
-    Related: <a href="https://servil-software-factory.github.io/blincs-paper/">BLINCS Portal</a> ·
-    <a href="https://eprint.iacr.org/2012/318">Bernstein &amp; Lange (2012/318)</a> ·
-    <a href="https://servil-software-factory.github.io/symmetric-cryptography-survey/">Symmetric Cryptography Survey</a>.
+    <strong>Inclusion rules (Constructive 2D AT &lt; brute force):</strong>
+    Counts only standard-IV hash collisions/preimages and single-key cipher key-recovery attacks on the reduced-round primitive itself whose <strong>Constructive 2D Area × Time (AT)</strong> hardware price-performance — including precomputation (<code>W<sub>total</sub> = W<sub>pre</sub> + W<sub>on</sub></code>) and normalized by success probability <code>p</code> (<code>AT / p</code>) — beats generic memoryless parallel brute force / distinguished-point Pollard rho (<code>2<sup>n/2</sup></code> collisions, <code>2<sup>n</sup></code> preimages, <code>2<sup>k</sup></code> key recovery; see Bernstein &amp; Lange, ePrint <code>2012/318</code>). Semi-free-start collisions, internal permutation distinguishers, and related-key attacks are tracked in the Excluded Attacks table above.<br><br>
+    <strong>Y-Axis Normalization &amp; Rationale (1× = smallest unbroken round count today):</strong>
+    Raw round counts cannot be compared across families (one BLAKE3 round performs 8 full ARX quarter-rounds; one SHA-256 step updates only two of eight state words). Normalizing each unbroken primitive so <strong><code>1× = ⌊best attack⌋ + 1</code></strong> (the smallest unbroken round count today: <code>4</code> rounds for BLAKE3, <code>6</code> rounds for SHA-3/TurboSHAKE, <code>40</code> steps for SHA-256/SHA-512, <code>4</code> double-rounds for ChaCha20) puts every primitive on one shared linear scale without any <code>1/x</code> distortion or invented fudge factors. Broken primitives (<code>MD2</code>, <code>MD4</code>, <code>RIPEMD</code>, <code>MD5</code>, <code>HAVAL-128</code>, <code>SHA-0</code>, <code>GOST R 34.11-94</code>, <code>SHA-1</code>, <code>Panama</code>) sit at that exact same <code>1×</code> threshold in Section A and plunge from <code>1×</code> to <code>0×</code> (💥) in Section B. In Section B, every curve starts at its <strong>publication year (birthday)</strong> and plots remaining unbroken headroom <code>(full − best attack) / U</code>, revealing the sharp separation between the 1989–1998 flock (crashing into <code>0×</code>) and the post-1998 flock (zero full breaks).<br><br>
+    <strong>Intra-year date plotting:</strong>
+    When multiple qualifying attacks land in the same calendar year (especially 2026), each paper is plotted at its verified primary-source publication/submission date (ePrint/arXiv/commit timestamp) rather than stacked on a single integer year.<br><br>
+    <strong>Sources:</strong> Primary peer-reviewed papers (CRYPTO, EUROCRYPT, ASIACRYPT, FSE, SAC, INDOCRYPT, JoC) plus 2026 preprints/posts marked with hollow circles.
+    <a href="https://servil-software-factory.github.io/blincs-paper/">BLINCS Portal</a> · <a href="https://github.com/servil-software-factory/blincs-paper">Repository</a>
   </div>
 </div>
 
@@ -706,19 +792,19 @@ const PRIMITIVES = [
     lineageGroup: "arx-hash", lineageLabel: "← BLAKE2s",
     events: [
       { yr: 2020, broken: 0, full: 7, label: "Published (10 → 7 R)", comp: "No attack (spec §4.4 gives 2 R trail bounds)", status: "design", note: "Derived from BLAKE2s; 7 rounds. Spec Table 5 lists differential trail probabilities, not a collision or preimage attack." },
-      { yr: 2026.75, dateLabel: "Oct 2026", broken: 2.0, full: 7, label: "HashSmash blake3-r2 (exploratory, Oct 2026)", comp: "Claimed W ≈ 2^62.62 (+2^54 precomp), M ≈ 36 MiB, p = 0.39 (AT/p ≪ 2^128)", status: "preprint", note: "Exploratory heuristic 2-round candidate (Layr-Labs/hash-smash, first committed Oct 2, 2026; @ 0350ee27 Oct 23, 2026); no full 2-round collision exhibited." },
-      { yr: 2026.96, dateLabel: "Dec 2026", broken: 3.0, full: 7, label: "Goldzweig (@omergoldz, Dec 17, 2026 — 3 rounds executed)", comp: "Practical (exhibited 129 B / 3-block std-IV pair; full 512-bit state collision on Block 1; exact runtime unreported)", status: "preprint", note: "Actual colliding message pair published at x.com/omergoldz/status/2133592917159629282 and independently verified (64 B chosen-CV prefix + 64 B flags=0 colliding block via 4-word modular-XOR local collision on m[2,3,11,13] + 1 B 0x00; does not collide at 4–7 rounds)." }
+      { yr: 2026.75, dateLabel: "Oct 2026", broken: 2, full: 7, label: "HashSmash blake3-r2 (Oct 2026, commit 0350ee27)", comp: "W ≈ 2^62.62, M ≈ 36 MiB (unexhibited candidate)", status: "preprint", note: "2-round exploratory multi-chunk counter collision candidate on BLAKE3 (repo created Oct 2, 2026; commit 0350ee27 Oct 23, 2026; unexhibited, unreviewed)." },
+      { yr: 2026.96, dateLabel: "Dec 17, 2026", broken: 3, full: 7, label: "Omer Goldzweig (Dec 17, 2026 — 3 R exhibited)", comp: "Practical (exhibited 129 B, 3-block std-IV pair)", status: "preprint", note: "Exhibited 3-round standard-IV collision on BLAKE3 (64 B chosen-CV prefix + 64 B flags=0 colliding block + 1 B 0x00; independently verified). Does not collide at 4–7 rounds; 4 of 7 rounds (57%) remain unbroken." }
     ]
   },
   {
-    id: "blake2s", name: "BLAKE2s", role: "hash", lineage: "arx", unit: "R", full: 10, pub: 2012, endYr: 2020, nextId: "blake3", defaultOn: true, genAge: 1,
+    id: "blake2s", name: "BLAKE2s", role: "hash", lineage: "arx", unit: "R", full: 10, pub: 2012, endYr: 2020, nextId: "blake3", defaultOn: false, genAge: 1,
     lineageGroup: "arx-hash", lineageLabel: "← BLAKE",
     events: [
       { yr: 2012, broken: 0, full: 10, label: "Published (Aumasson et al., 2012: 14 → 10 R)", comp: "No published direct hash attack", status: "design", note: "10 rounds; no published standard-IV collision or preimage directly on BLAKE2s (Espitau et al., CRYPTO 2015). Parent BLAKE-256 reached 1.5 R coll. / 2.5 R pre." }
     ]
   },
   {
-    id: "blake256", name: "BLAKE-256", role: "hash", lineage: "arx", unit: "R", full: 14, pub: 2008.8, endYr: 2012, nextId: "blake2s", defaultOn: true, genAge: 2,
+    id: "blake256", name: "BLAKE-256", role: "hash", lineage: "arx", unit: "R", full: 14, pub: 2008.8, endYr: 2012, nextId: "blake2s", defaultOn: false, genAge: 2,
     lineageGroup: "arx-hash", lineageLabel: "← ChaCha20",
     events: [
       { yr: 2008.8, broken: 0, full: 10, label: "SHA-3 Round 1 (Oct 2008: 10 R)", comp: "—", status: "design", note: "Derived from ChaCha20's ARX quarter-round; originally 10 rounds." },
@@ -734,7 +820,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "chacha20", name: "ChaCha20", role: "cipher", lineage: "arx", unit: "DR", full: 10, pub: 2008.05, defaultOn: true, genAge: 0,
+    id: "chacha20", name: "ChaCha20", role: "cipher", lineage: "arx", unit: "DR", full: 10, pub: 2008.05, defaultOn: false, genAge: 0,
     lineageLabel: "← Salsa20",
     events: [
       { yr: 2008.05, broken: 0, full: 10, label: "Published (Bernstein, Jan 2008)", comp: "—", status: "design", note: "Descended from Salsa20; 10 double-rounds (20 single-rounds) ARX stream cipher." },
@@ -742,7 +828,7 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "salsa20", name: "Salsa20", role: "cipher", lineage: "arx", unit: "DR", full: 10, pub: 2005.25, nextId: "chacha20", defaultOn: true, genAge: 1,
+    id: "salsa20", name: "Salsa20", role: "cipher", lineage: "arx", unit: "DR", full: 10, pub: 2005.25, nextId: "chacha20", defaultOn: false, genAge: 1,
     events: [
       { yr: 2005.25, broken: 0, full: 10, label: "Published (Bernstein, eSTREAM Apr 2005)", comp: "—", status: "design", note: "10 double-rounds (20 single-rounds) ARX stream cipher; ancestor of ChaCha20 and the BLAKE/BLAKE2/BLAKE3 hash family." },
       { yr: 2005.85, broken: 2.5, full: 10, label: "Crowley (ePrint 2005/375; SASC 2006: 5 SR = 2.5 DR)", comp: "T ≈ 2^165, D = 2^6", status: "reviewed", note: "5 single-rounds key recovery." },
@@ -926,9 +1012,11 @@ const PRIMITIVES = [
     ]
   },
   {
-    id: "gost94", name: "GOST R 34.11-94", role: "hash", unit: "R", full: 32, pub: 1994, defaultOn: false,
+    id: "gost94", name: "GOST R 34.11-94", role: "fallen", unit: "R", full: 32, pub: 1994, defaultOn: true,
     events: [
-      { yr: 1994, broken: 0, full: 32, label: "Published (GOST R 34.11-94)", comp: "No qualifying 2D AT < 2^128 attack verified", status: "design", note: "32-round cipher-based 256-bit hash. Mendel et al. (CRYPTO 2008) give a full-round collision at W ≈ 2^105 and preimage at 2^192, excluded here because memory is not verified below 2^46 to satisfy 2D AT < 2^128." }
+      { yr: 1994, broken: 0, full: 32, label: "Published (GOST R 34.11-94)", comp: "—", status: "design", note: "32-round GOST-cipher-based 256-bit hash function (Russian standard)." },
+      { yr: 2008.15, dateLabel: "Feb 2008", broken: 32, full: 32, label: "Mendel, Pramstaller & Rechberger (FSE 2008)", comp: "Preimage & 2nd preimage: W = 2^225, M = 2^38 B (2D AT = 2^244 < 2^256)", status: "broken", note: "Full 32-round standard-IV preimage and second preimage on GOST R 34.11-94 using Quisquater–Delescaille memoryless MitM; beats 2^256 under Constructive 2D AT by 2^12 (LNCS 5086, pp. 224–234)." },
+      { yr: 2008.62, dateLabel: "Aug 2008", broken: 32, full: 32, label: "Mendel, Pramstaller, Rechberger, Kontak & Szmidt (CRYPTO 2008)", comp: "Preimage & 2nd preimage: W = 2^192, M = 2^70 B (2D AT = 2^227 ≪ 2^256)", status: "broken", note: "Improved full 32-round standard-IV preimage and second preimage beating 2^256 by 2^29 under Constructive 2D AT (LNCS 5157, §5.2 p. 176). Also gives a full-round collision at W = 2^105, M = 2^70 B (2D AT = 2^140 > 2^128)." }
     ]
   },
   {
@@ -936,9 +1024,9 @@ const PRIMITIVES = [
     events: [
       { yr: 2001, broken: 0, full: 64, label: "Published (FIPS 180-2)", comp: "—", status: "design", note: "64 compression steps." },
       { yr: 2006, broken: 18, full: 64, label: "Mendel et al. (FSE 2006)", comp: "Practical, tiny M", status: "reviewed", note: "18-step practical std-IV collision." },
-      { yr: 2008.11, dateLabel: "Feb 2008", broken: 21, full: 64, label: "Nikolić & Biryukov (FSE 2008)", comp: "Practical (~2^19)", status: "reviewed", note: "21-step practical standard-IV collision." },
-      { yr: 2008.23, dateLabel: "Mar 2008", broken: 24, full: 64, label: "Indesteege, Mendel, Preneel & Rechberger (SAC 2008, ePrint 2008/131)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "First 23- and 24-step standard-IV collisions on SHA-256 (submitted Mar 25, 2008)." },
-      { yr: 2008.46, dateLabel: "Jun 2008", broken: 24, full: 64, label: "Sanadhya & Sarkar (INDOCRYPT 2008, ePrint 2008/270)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "24-step practical standard-IV collision (submitted Jun 18, 2008)." },
+      { yr: 2008.11, dateLabel: "Feb 2008", broken: 21, full: 64, label: "Nikolić & Biryukov (FSE 2008)", comp: "Practical (~2^19)", status: "reviewed", note: "21-step practical standard-IV collision on SHA-256 (FSE 2008, Feb 2008)." },
+      { yr: 2008.23, dateLabel: "Mar 25, 2008", broken: 24, full: 64, label: "Indesteege, Mendel, Preneel & Rechberger (SAC 2008, ePrint 2008/131)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "First 23- and 24-step standard-IV collisions on SHA-256 (ePrint 2008/131, Mar 25, 2008)." },
+      { yr: 2008.46, dateLabel: "Jun 18, 2008", broken: 24, full: 64, label: "Sanadhya & Sarkar (INDOCRYPT 2008, ePrint 2008/270)", comp: "T ≈ 2^28.5, practical", status: "reviewed", note: "24-step practical standard-IV collision (ePrint 2008/270, Jun 18, 2008)." },
       { yr: 2011, broken: 27, full: 64, label: "Mendel, Nad & Schläffer (ASIACRYPT 2011)", comp: "Practical, tiny M", status: "reviewed", note: "27-step practical std-IV collision." },
       { yr: 2013, broken: 31, full: 64, label: "Mendel, Nad & Schläffer (EUROCRYPT 2013)", comp: "W ≈ 2^65.5, M ≈ 2^34 (2D AT ≈ 2^82.5 ≪ 2^128; 31s prac. ASIACRYPT 2024)", status: "reviewed", note: "31-step std-IV collision (executed practically by Li–Liu–Wang at ASIACRYPT 2024)." },
       { yr: 2026.12, dateLabel: "Feb 2026", broken: 37, full: 64, label: "Zhang, Li, Gao & Wang (EUROCRYPT 2026, ePrint 2026/232)", comp: "Theoretical (37 st)", status: "reviewed", note: "First 37-step collision attack on SHA-256 (submitted Feb 12, 2026; first step-count advance in 12 years)." },
@@ -1076,1035 +1164,753 @@ const PRIMITIVES = [
   }
 ];
 
-const state = {
-  preprints: true,
-  checked: new Set(PRIMITIVES.filter(p => p.defaultOn).map(p => p.id)),
-  query: "",
-  sortBy: "year",
-  scaleA: "norm",
-  hoverId: null,
-  hoverLineage: null
+// STATE & HELPERS
+// ============================================================================
+const COLORS = {
+  blake3: "#0f766e", blake2s: "#0d9488", blake256: "#14b8a6", blake2b: "#0e7490",
+  chacha20: "#4338ca", salsa20: "#4f46e5",
+  sha3: "#7e22ce", turboshake128: "#9333ea", shake128: "#6d28d9", k12: "#a21caf", minishake128: "#c026d3",
+  radiogatun: "#6b21a8", panama: "#991b1b",
+  sha256: "#c2410c", sha512: "#be185d", sm3: "#b45309",
+  ripemd160: "#9a3412", whirlpool: "#0369a1", tiger: "#15803d",
+  skein: "#0284c7", jh: "#047857", groestl: "#1d4ed8", ascon: "#0f766e",
+  sha1: "#991b1b", sha0: "#7f1d1d", md5: "#991b1b", haval: "#92400e",
+  ripemd: "#b45309", md4: "#475569", md2: "#64748b", gost94: "#881337", snefru2: "#6b21a8",
+  des: "#991b1b", "3des": "#b45309", rc4: "#991b1b", a51: "#991b1b",
+  aes128: "#0369a1", serpent: "#15803d", twofish: "#1d4ed8",
+};
+const byId = Object.fromEntries(PRIMITIVES.map(p => [p.id, p]));
+
+const STAPLE_PARENT = {
+  chacha20: "salsa20",
+  blake256: "chacha20",
+  blake2s: "blake256",
+  blake3: "blake2s",
+  blake2b: "chacha20",
+  radiogatun: "panama",
+  sha3: "radiogatun",
+  shake128: "sha3",
+  k12: "sha3",
+  turboshake128: "sha3",
+  minishake128: "turboshake128",
+  "3des": "des",
+  merkle_cbcdes: "rabin_des",
+  merkle_dmdes: "merkle_cbcdes",
 };
 
-function getEvents(prim) {
-  return prim.events.filter(e => state.preprints || e.status !== "preprint");
+const LINEAGE_ROWS = [
+  { fam: "ARX", groups: [
+      ["salsa20", "chacha20", "blake256", "blake2s", "blake3"],
+      ["blake2b"],
+  ]},
+  { fam: "Sponge", groups: [
+      ["panama", "radiogatun", "sha3", "turboshake128", "minishake128"],
+      ["shake128"], ["k12"],
+  ]},
+  { fam: "MD / SHA", groups: [
+      ["md2"], ["md4", "md5"], ["haval"], ["ripemd", "ripemd160"],
+      ["sha0", "sha1", "sha256"], ["sha512"], ["sm3"],
+  ]},
+  { fam: "Other Hash", groups: [
+      ["gost94"], ["snefru2"], ["tiger"], ["whirlpool"],
+      ["skein"], ["jh"], ["groestl"], ["ascon"],
+      ["rabin_des", "merkle_cbcdes", "merkle_dmdes"],
+  ]},
+  { fam: "Ciphers", groups: [
+      ["des", "3des"], ["rc4"], ["a51"], ["gost89"], ["idea"],
+      ["blowfish"], ["cast5"], ["aes128"], ["serpent"], ["twofish"],
+  ]},
+];
+
+const SHORT_NAME = {
+  salsa20: "Salsa20", chacha20: "ChaCha20", blake256: "BLAKE-256", blake2s: "BLAKE2s",
+  blake3: "BLAKE3", blake2b: "BLAKE2b", panama: "Panama", radiogatun: "RadioGatún",
+  sha3: "SHA3-256", shake128: "SHAKE128", k12: "K12", turboshake128: "TurboSHAKE",
+  minishake128: "MiniSHAKE", haval: "HAVAL-128", gost94: "GOST-94", gost89: "GOST-89",
+  ripemd160: "RIPEMD-160", cast5: "CAST5", aes128: "AES-128", serpent: "Serpent",
+  twofish: "Twofish", ascon: "Ascon", skein: "Skein-256", groestl: "Grøstl-256",
+  merkle_dmdes: "Merkle-DM", merkle_cbcdes: "Merkle-CBC", rabin_des: "Rabin-DES",
+};
+function shortName(id) { return SHORT_NAME[id] || (byId[id] ? byId[id].name : id); }
+
+const DEFAULT_IDS = PRIMITIVES.filter(p => p.defaultOn).map(p => p.id);
+const state = { checked: new Set(DEFAULT_IDS) };
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== null) el.textContent = text;
+  return el;
 }
-function currentEvent(prim) {
-  const evs = getEvents(prim);
-  if (!evs.length) return null;
-  let best = evs[evs.length - 1];
-  const maxBroken = Math.max(...evs.map(e => e.broken));
-  if (best.broken < maxBroken) {
-    best = { ...best, broken: maxBroken };
+
+function unbrokenPct(ev) {
+  if (!ev || ev.full <= 0) return 100;
+  return Math.max(0, ((ev.full - ev.broken) / ev.full) * 100);
+}
+function bestEvent(prim) {
+  let maxB = 0, last = prim.events[prim.events.length - 1], broken = false;
+  for (const e of prim.events) {
+    if (e.broken > maxB) maxB = e.broken;
+    if (e.status === "broken") broken = true;
   }
-  return best;
+  return { full: last.full, broken: maxB, status: broken ? "broken" : last.status, yr: last.yr };
+}
+function isBrokenPrim(prim) {
+  return prim.role === "fallen" || prim.events.some(e => e.status === "broken");
+}
+function minUnbroken(curEv) {
+  if (!curEv || curEv.broken <= 0) return null;
+  if (curEv.status === "broken" || curEv.broken >= curEv.full) return { u: curEv.full, broken: true };
+  return { u: Math.floor(curEv.broken) + 1, broken: false };
+}
+function fmtUnbrokenLabel(curEv) {
+  if (!curEv) return "100% unbroken";
+  const pct = Math.round(unbrokenPct(curEv));
+  return pct <= 0 ? "0% unbroken" : `${pct}% unbroken`;
 }
 function fmtDate(ev) {
-  return ev.dateLabel || String(Math.floor(ev.yr));
-}
-function brokenPct(ev) {
-  return ev.full > 0 ? Math.min(100, (ev.broken / ev.full) * 100) : 0;
-}
-function unbrokenPct(ev) {
-  return Math.max(0, 100 - brokenPct(ev));
-}
-function currentUnbrokenPct(prim) {
-  const ev = currentEvent(prim);
-  return ev ? unbrokenPct(ev) : 100;
-}
-function fmtPct(v) {
-  return `${Math.round(v)}%`;
-}
-function fmtUnbrokenLabel(ev) {
-  if (!ev) return "100% unbroken";
-  const pct = Math.round(unbrokenPct(ev));
-  return pct <= 0 ? "0% unbroken" : `${pct}% unbroken`;
+  if (ev.dateLabel) return ev.dateLabel;
+  return Number.isInteger(ev.yr) ? String(ev.yr) : String(Math.floor(ev.yr));
 }
 function unitWord(unit) {
   if (unit === "DR") return "double-rounds";
   if (unit === "st") return "steps";
   return "rounds";
 }
-
-const STABLE_COLORS = {};
-(function initColors() {
-  const fallenCols = ["#78716c", "#a16207", "#9f1239", "#64748b", "#57534e"];
-  const activeCols = PALETTE.filter(c => c !== "#0f766e" && c !== "#4338ca");
-  const keccakCols = ["#7e22ce", "#9333ea", "#6d28d9", "#a21caf", "#86198f", "#a855f7", "#6b21a8"];
-  const desCols = ["#92400e", "#b45309", "#d97706", "#a16207", "#78350f"];
-  let aIdx = 0, fIdx = 0, kIdx = 0, dIdx = 0;
-  PRIMITIVES.forEach(p => {
-    if (p.lineage === "keccak") STABLE_COLORS[p.id] = keccakCols[kIdx++ % keccakCols.length];
-    else if (p.lineage === "des") STABLE_COLORS[p.id] = desCols[dIdx++ % desCols.length];
-    else if (p.lineageGroup === "arx-hash") STABLE_COLORS[p.id] = "#0f766e";
-    else if (p.id === "chacha20" || p.id === "salsa20") STABLE_COLORS[p.id] = "#4338ca";
-    else if (p.id === "sha256") STABLE_COLORS[p.id] = "#c2410c";
-    else if (p.id === "aes128") STABLE_COLORS[p.id] = "#0369a1";
-    else if (p.role === "fallen") STABLE_COLORS[p.id] = fallenCols[fIdx++ % fallenCols.length];
-    else STABLE_COLORS[p.id] = activeCols[aIdx++ % activeCols.length];
+function primColor(prim) {
+  if (COLORS[prim.id]) return COLORS[prim.id];
+  if (prim.role === "fallen") return "#7f1d1d";
+  if (prim.role === "cipher") return "#475569";
+  return "#374151";
+}
+function ancestorChain(id) {
+  const out = [];
+  let cur = id;
+  const seen = new Set();
+  while (cur && byId[cur] && !seen.has(cur)) {
+    seen.add(cur);
+    out.unshift(cur);
+    cur = STAPLE_PARENT[cur];
+  }
+  return out;
+}
+function starburst(cx, cy, r = 6.2) {
+  const pts = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8;
+    const rad = i % 2 === 0 ? r : r * 0.45;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
+  }
+  return svgEl("polygon", {
+    points: pts.join(" "), fill: "#fbbf24", stroke: "#991b1b", "stroke-width": 1.05,
+    style: "pointer-events:none"
   });
-})();
-function colorMap() { return STABLE_COLORS; }
+}
 
 const tt = document.getElementById("tooltip");
 function showTT(evt, prim, ev) {
   const rem = fmtUnbrokenLabel(ev);
-  const tagCls = ev.status === "preprint" ? "pre" : (ev.status === "broken" ? "brk" : (ev.status === "design" ? "des" : "rev"));
-  const tagTxt = ev.status === "preprint" ? "2026 PREPRINT" : (ev.status === "broken" ? "BROKEN" : (ev.status === "design" ? "DESIGN" : "PEER-REVIEWED"));
-  if (ev.papers && ev.papers.length > 1) {
-    const itemsHtml = ev.papers.map((pp, i) => `
-      <div style="margin-top:5px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.14);">
-        <div><strong>${i + 1}. ${pp.label}</strong></div>
-        <div class="tt-meta">Reach: <strong>${pp.broken} / ${ev.full} ${prim.unit} (${Math.round(pp.broken / ev.full * 100)}%)</strong> · ${pp.comp}<br>${pp.note}</div>
-      </div>`).join("");
-    tt.innerHTML = `
-      <div class="tt-head">${prim.name} (${Math.floor(ev.yr)}) <span class="tt-tag ${tagCls}">${ev.papers.length} ATTACKS IN ${Math.floor(ev.yr)}</span></div>
-      <div class="tt-meta">Remaining margin after ${Math.floor(ev.yr)}: <strong>${rem}</strong></div>
-      ${itemsHtml}`;
-  } else {
-    tt.innerHTML = `
-      <div class="tt-head">${prim.name} (${fmtDate(ev)}) <span class="tt-tag ${tagCls}">${tagTxt}</span></div>
-      <div><strong>${ev.label}</strong></div>
-      <div class="tt-meta" style="margin-top:4px;">
-        Reach: <strong>${ev.broken} / ${ev.full} ${prim.unit} (${Math.round(brokenPct(ev))}%)</strong> · Margin: <strong>${rem}</strong><br>
-        Complexity: ${ev.comp}<br>
-        ${ev.note}
-      </div>`;
-  }
-  tt.style.opacity = 1;
-  moveTT(evt);
-}
-function showCustomTT(evt, head, tagCls, tagTxt, subtitle, bodyHtml) {
-  tt.innerHTML = `
-    <div class="tt-head">${head} <span class="tt-tag ${tagCls}">${tagTxt}</span></div>
-    <div><strong>${subtitle}</strong></div>
-    <div class="tt-meta" style="margin-top:4px;">${bodyHtml}</div>`;
-  tt.style.opacity = 1;
+  const tagClass = ev.status === "preprint" ? "tt-pre" : (ev.status === "broken" ? "tt-brk" : "tt-rev");
+  const tagTxt = ev.status === "preprint" ? "2026 preprint/post" : (ev.status === "broken" ? "Full design broken" : (ev.status === "design" ? "Design milestone" : "Peer-reviewed"));
+  let html = `<div class="tt-h">${prim.name} · ${fmtDate(ev)}</div>
+    <div class="tt-r"><strong>${ev.label}</strong></div>
+    <div class="tt-r">Attacked: <strong>${ev.broken} / ${ev.full} ${unitWord(prim.unit)}</strong> · <strong>${rem}</strong></div>`;
+  if (ev.comp && ev.comp !== "—") html += `<div class="tt-r">Cost: <code>${ev.comp}</code></div>`;
+  if (ev.note) html += `<div class="tt-r" style="color:#d1d5db;margin-top:4px;">${ev.note}</div>`;
+  html += `<div class="tt-tag ${tagClass}">${tagTxt}</div>`;
+  tt.innerHTML = html;
+  tt.style.display = "block";
   moveTT(evt);
 }
 function moveTT(evt) {
-  const cx = evt.clientX ?? (evt.touches && evt.touches[0] ? evt.touches[0].clientX : 120);
-  const cy = evt.clientY ?? (evt.touches && evt.touches[0] ? evt.touches[0].clientY : 120);
-  const x = Math.min(window.innerWidth - 355, cx + 14);
-  const y = Math.min(window.innerHeight - 155, cy + 14);
+  const pad = 14, w = tt.offsetWidth || 300, h = tt.offsetHeight || 120;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+  if (y + h > window.innerHeight - 10) y = evt.clientY - h - pad;
   tt.style.left = Math.max(8, x) + "px";
   tt.style.top = Math.max(8, y) + "px";
 }
-function hideTT() { tt.style.opacity = 0; }
-document.addEventListener("click", e => {
-  if (!e.target.closest || !e.target.closest(".tt-target")) hideTT();
-});
+function hideTT() { tt.style.display = "none"; }
 
-function svgEl(tag, attrs = {}, text = null) {
-  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  if (text !== null) el.textContent = text;
-  return el;
+function togglePrim(id) {
+  if (state.checked.has(id)) state.checked.delete(id);
+  else state.checked.add(id);
+  renderAll();
 }
 
-function makeBoom(cx, cy, scale = 0.70) {
-  const g = svgEl("g", { transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${scale})`, style: "cursor:pointer" });
-  const outer = [], inner = [];
-  for (let i = 0; i < 16; i++) {
-    const a = (i * Math.PI) / 8 - Math.PI / 2;
-    const rO = i % 2 === 0 ? 10.5 : 4.8;
-    const rI = i % 2 === 0 ? 6.0 : 2.7;
-    outer.push(`${(Math.cos(a) * rO).toFixed(1)},${(Math.sin(a) * rO).toFixed(1)}`);
-    inner.push(`${(Math.cos(a) * rI).toFixed(1)},${(Math.sin(a) * rI).toFixed(1)}`);
-  }
-  g.appendChild(svgEl("polygon", { points: outer.join(" "), fill: "#ef4444", stroke: "#991b1b", "stroke-width": 1.0 }));
-  g.appendChild(svgEl("polygon", { points: inner.join(" "), fill: "#fde047" }));
-  return g;
-}
+function renderLineageBar() {
+  const wrap = document.getElementById("lineage-rows");
+  wrap.innerHTML = "";
+  for (const row of LINEAGE_ROWS) {
+    const rdiv = document.createElement("div");
+    rdiv.className = "lb-row";
+    const fLbl = document.createElement("span");
+    fLbl.className = "lb-fam";
+    fLbl.textContent = row.fam;
+    rdiv.appendChild(fLbl);
 
-function applyHover() {
-  const id = state.hoverId;
-  const lid = state.hoverLineage;
-  const hasCheckedHover = id && state.checked.has(id);
-
-  document.querySelectorAll("#main-chart .series-group").forEach(g => {
-    const prim = PRIMITIVES.find(p => p.id === g.dataset.id);
-    const isHl = (hasCheckedHover && g.dataset.id === id) || (lid && prim && prim.lineage === lid);
-    g.querySelectorAll("path.series-line").forEach(p => {
-      p.setAttribute("stroke-width", isHl ? "3.2" : (p.dataset.baseWidth || "2.0"));
+    row.groups.forEach((grp, gi) => {
+      if (gi > 0) {
+        const sep = document.createElement("span");
+        sep.className = "lb-sep";
+        sep.textContent = "·";
+        rdiv.appendChild(sep);
+      }
+      grp.forEach((id, idx) => {
+        const p = byId[id];
+        if (!p) return;
+        if (idx > 0) {
+          const arr = document.createElement("span");
+          arr.className = "lb-arrow";
+          arr.textContent = "→";
+          rdiv.appendChild(arr);
+        }
+        const on = state.checked.has(id);
+        const col = primColor(p);
+        const btn = document.createElement("button");
+        btn.className = "pill" + (on ? " on" : "");
+        btn.style.color = on ? col : "#6b7280";
+        btn.title = `${p.name} (${p.pub}) — click to ${on ? "hide" : "show"} standalone graph`;
+        const brk = isBrokenPrim(p) ? '<span class="boom">💥</span>' : '';
+        btn.innerHTML = `<span class="dot" style="background:${col}"></span><span>${shortName(id)}</span>${brk}`;
+        btn.addEventListener("click", () => togglePrim(id));
+        rdiv.appendChild(btn);
+      });
     });
-  });
-
-  document.querySelectorAll("#main-chart .connector-group").forEach(g => {
-    const pA = PRIMITIVES.find(p => p.id === g.dataset.a);
-    const pB = PRIMITIVES.find(p => p.id === g.dataset.b);
-    const isHl = (hasCheckedHover && (g.dataset.a === id || g.dataset.b === id))
-      || (lid && ((pA && pA.lineage === lid) || (pB && pB.lineage === lid)));
-    g.setAttribute("opacity", isHl ? "1" : "0.72");
-  });
-
-  const dirGrid = document.getElementById("dir-grid");
-  if (dirGrid) dirGrid.classList.toggle("lin-hovering", Boolean(lid));
-
-  document.querySelectorAll("#dir-grid tr.alg-row").forEach(tr => {
-    tr.classList.toggle("hl", !lid && tr.dataset.id === id);
-    tr.classList.toggle("lin-hl", Boolean(lid && tr.dataset.lineage === lid));
-  });
-
-  document.querySelectorAll("#lineage-bar .lin-chip").forEach(ch => {
-    ch.classList.toggle("lin-active", Boolean(lid && ch.dataset.lineage === lid));
-  });
-}
-
-function setHover(id) {
-  if (state.hoverId === id) return;
-  state.hoverId = id;
-  applyHover();
-}
-function setHoverLineage(lid) {
-  if (state.hoverLineage === lid) return;
-  state.hoverLineage = lid;
-  applyHover();
-}
-
-function getMinYr(prims) {
-  const minPub = prims.length ? Math.min(...prims.map(p => p.pub)) : 1990;
-  return Math.min(1990, Math.floor(minPub));
-}
-
-function niceRoundTicks(maxV) {
-  if (maxV <= 10) return [0, 2, 4, 6, 8, 10].filter(v => v <= maxV + 0.01);
-  if (maxV <= 16) return [0, 4, 8, 12, 16].filter(v => v <= maxV + 0.01);
-  if (maxV <= 28) return [0, 6, 12, 18, 24].filter(v => v <= maxV + 0.01);
-  if (maxV <= 40) return [0, 10, 20, 30, 40].filter(v => v <= maxV + 0.01);
-  if (maxV <= 64) return [0, 16, 32, 48, 64];
-  if (maxV <= 80) return [0, 20, 40, 60, 80];
-  return [0, 24, 48, 72, 96].filter(v => v <= maxV + 0.01);
-}
-
-// =========================================================================
-// SECTION A (HERO): Ceiling vs. Valid Attack Reach Small Multiples
-// =========================================================================
-function renderMultiples() {
-  const grid = document.getElementById("multiples-grid");
-  grid.innerHTML = "";
-  const colors = colorMap();
-  const checkedPrims = PRIMITIVES.filter(p => state.checked.has(p.id));
-  const bMinYr = getMinYr(checkedPrims);
-  document.getElementById("chart-year-span").textContent = `${bMinYr}–2026`;
-
-  const isNorm = state.scaleA === "norm";
-  const isPct = state.scaleA === "pct";
-  document.getElementById("panel-a-title").textContent = isNorm
-    ? "A. Ceiling vs. Valid Attack Reach (Normalized: 1× = Smallest Unbroken Round Count)"
-    : (isPct
-      ? "A. Ceiling vs. Valid Attack Reach (% of Full Design)"
-      : "A. Ceiling vs. Valid Attack Reach (Actual Rounds per Lineage)");
-  document.getElementById("panel-a-sub").innerHTML = isNorm
-    ? "Every card shares one Y-axis (<code>0</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that lineage's smallest unbroken round count today (e.g., 4 R for BLAKE3, 6 R for SHA-3/TurboSHAKE, 40 st for SHA-256/512, 4 DR = 8 SR for ChaCha20). Crimson line sits at <code>0</code> until the first published qualifying attack. Broken primitives sit at <code>1×</code> with zero sky above the line."
-    : (isPct
-      ? "Every card normalizes full rounds designed to <code>100%</code> (top ceiling) and plots valid attack reach as <code>%</code> of full rounds (crimson sits at <code>0%</code> until the first published attack). Shaded region = remaining unbroken fraction."
-      : "Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach (at <code>0</code> until the first published break). Shaded region = remaining unbroken rounds.");
-
-  function minUnbroken(ev) {
-    if (!ev) return null;
-    if (ev.status === "broken" || ev.broken >= ev.full) return { u: ev.full, broken: true };
-    if (ev.broken <= 0) return null;
-    return { u: Math.floor(ev.broken) + 1, broken: false };
+    wrap.appendChild(rdiv);
   }
+}
 
-  const W = 312, H = 162, x0 = 40, x1 = W - 12, y0 = 18, y1 = H - 22;
-  const xfn = yr => x0 + ((yr - bMinYr) / (2027.25 - bMinYr)) * (x1 - x0);
-  const mkStep = pts => {
-    let d = `M ${xfn(pts[0][0]).toFixed(1)} ${pts[0][2].toFixed(1)}`;
-    for (let i = 1; i < pts.length; i++) {
-      d += ` L ${xfn(pts[i][0]).toFixed(1)} ${pts[i - 1][2].toFixed(1)} L ${xfn(pts[i][0]).toFixed(1)} ${pts[i][2].toFixed(1)}`;
+function buildLineageSegments(chainIds) {
+  const segs = [];
+  for (let i = 0; i < chainIds.length; i++) {
+    const p = byId[chainIds[i]];
+    const nextP = i + 1 < chainIds.length ? byId[chainIds[i + 1]] : null;
+    const handoffYr = nextP ? nextP.pub : (p.endYr || 2027.05);
+    const evs = [];
+    for (const e of p.events) {
+      if (!nextP || e.yr <= handoffYr + 0.01) evs.push(e);
     }
-    return d;
-  };
+    if (!evs.length && p.events.length) evs.push(p.events[0]);
+    segs.push({ prim: p, evs, endYr: handoffYr, isAncestor: Boolean(nextP) });
+  }
+  return segs;
+}
 
+function renderSmallMultiples() {
+  const grid = document.getElementById("sm-grid");
+  grid.innerHTML = "";
   const cards = [];
 
-  function buildLineageCard(ids, titleFn, subFn, col, unitOverride = null) {
-    const segs = [];
-    ids.forEach((id, i) => {
-      const pr = PRIMITIVES.find(x => x.id === id);
-      if (!pr) return;
-      const nextPr = i + 1 < ids.length ? PRIMITIVES.find(x => x.id === ids[i + 1]) : null;
-      const cutoff = nextPr ? nextPr.pub : (pr.endYr || 2027.05);
-      const evs = getEvents(pr).filter(e => i === ids.length - 1 || e.yr <= cutoff + 0.01);
-      if (!evs.length) return;
-      segs.push({ prim: pr, evs, segEnd: cutoff });
-    });
-    if (!segs.length) return;
-    const lastSeg = segs[segs.length - 1];
-    const maxB = Math.max(...lastSeg.evs.map(e => e.broken));
-    const rawLast = lastSeg.evs[lastSeg.evs.length - 1];
-    const lastEv = rawLast.broken < maxB ? { ...rawLast, broken: maxB } : rawLast;
-    const maxFull = Math.max(...segs.flatMap(s => s.evs.map(e => e.full)));
-    const unit = unitOverride || lastSeg.prim.unit;
-    cards.push({
-      title: titleFn(segs, lastSeg, lastEv),
-      sub: subFn(segs, lastSeg, lastEv),
-      col, unit, maxFull, segs,
-      lastPrim: lastSeg.prim,
-      lastEv,
-      gapTxt: fmtUnbrokenLabel(lastEv),
-      brokenPt: lastEv.status === "broken" ? [lastEv.yr, lastEv.broken, lastEv.full] : null
-    });
-  }
+  const absorbed = new Set();
+  if (state.checked.has("sha3") && state.checked.has("turboshake128")) absorbed.add("sha3");
+  if (state.checked.has("salsa20") && state.checked.has("chacha20")) absorbed.add("salsa20");
 
-  // 1. Full ARX lineage (Salsa20 -> ChaCha20 -> BLAKE -> BLAKE2s -> BLAKE3), matching live margins.html
-  const arxIds = ["salsa20", "chacha20", "blake256", "blake2s", "blake3"].filter(id => state.checked.has(id));
-  if (arxIds.length > 1 && state.checked.has("blake3")) {
-    buildLineageCard(
-      arxIds,
-      segs => segs.map(s => s.prim.name.replace("BLAKE-256", "BLAKE").replace("BLAKE2s", "2s").replace("BLAKE3", "3")).join(" → "),
-      (segs, lastSeg, lastEv) => {
-        const atkTxt = lastEv.broken > 0
-          ? `BLAKE3 reach ${lastEv.broken}/${lastEv.full} R (${Math.round(brokenPct(lastEv))}%)`
-          : `0/${lastEv.full} R broken`;
-        return `1 DR = 1 BLAKE R; ceiling 10 → 14 → 10 → 7 R; ${atkTxt}`;
-      },
-      "#0f766e",
-      "R / DR"
-    );
-  }
-
-  // 2. Salsa20 -> ChaCha20 cipher lineage card (kept standalone alongside full ARX hash lineage, as on live margins.html)
-  const hasSalsaChaCha = state.checked.has("salsa20") && state.checked.has("chacha20");
-  if (hasSalsaChaCha) {
-    buildLineageCard(
-      ["salsa20", "chacha20"],
-      () => "Salsa20 → ChaCha20",
-      (segs, lastSeg, lastEv) => `10 DR (20 SR); best key recovery flat at ${lastEv.broken}/${lastEv.full} DR (${Math.round(brokenPct(lastEv))}%) since 2008`,
-      "#4338ca"
-    );
-  }
-
-  // 3. Keccak / SHA-3 -> TurboSHAKE128 lineage
-  const keccakChainIds = ["panama", "radiogatun", "sha3", "turboshake128"].filter(id => state.checked.has(id));
-  const hasKeccakCombo = keccakChainIds.length >= 2 && state.checked.has("sha3") && state.checked.has("turboshake128");
-  if (hasKeccakCombo) {
-    buildLineageCard(
-      keccakChainIds,
-      segs => segs.map(s => s.prim.name.replace("TurboSHAKE128", "TurboSHAKE")).join(" → "),
-      (segs, lastSeg, lastEv) => {
-        const s3Seg = segs.find(s => s.prim.id === "sha3");
-        const s3Ev = s3Seg.evs[s3Seg.evs.length - 1];
-        return `Designer cut 24 → 12 R (2023); best attack ${lastEv.broken} R (${Math.round(brokenPct(s3Ev))}% of SHA-3, ${Math.round(brokenPct(lastEv))}% of TurboSHAKE)`;
-      },
-      "#7e22ce"
-    );
-  }
-
-  const usedInCombo = new Set([
-    ...(arxIds.length > 1 && state.checked.has("blake3") ? arxIds : []),
-    ...(hasSalsaChaCha ? ["salsa20", "chacha20"] : []),
-    ...(hasKeccakCombo ? keccakChainIds : [])
-  ]);
-
-  const roleOrd = { hash: 0, cipher: 1, fallen: 2 };
-  const standalones = checkedPrims
-    .filter(p => !usedInCombo.has(p.id))
-    .sort((a, b) => (roleOrd[a.role] ?? 9) - (roleOrd[b.role] ?? 9) || b.pub - a.pub);
-
-  standalones.forEach(p => {
-    const evs = getEvents(p);
-    if (!evs.length) return;
-    const maxB = Math.max(...evs.map(e => e.broken));
-    const rawLast = evs[evs.length - 1];
-    const lastEv = rawLast.broken < maxB ? { ...rawLast, broken: maxB } : rawLast;
-    const brkEv = evs.find(e => e.status === "broken");
-    const maxFull = Math.max(...evs.map(e => e.full));
-    const linPre = p.lineageLabel ? `${p.lineageLabel.replace(/^←\s*/, "")} lineage · ` : "";
-    const atkDesc = lastEv.broken > 0
-      ? `Best valid attack ${lastEv.broken}/${lastEv.full} ${p.unit} (${Math.round(brokenPct(lastEv))}%)`
-      : `0/${lastEv.full} ${p.unit} broken (no qualifying attack)`;
-    cards.push({
-      title: p.name,
-      sub: `${linPre}${atkDesc}`,
-      col: colors[p.id] || "#4b5563",
-      unit: p.unit,
-      maxFull,
-      segs: [{ prim: p, evs, segEnd: p.endYr || 2027.05 }],
-      lastPrim: p,
-      lastEv,
-      gapTxt: fmtUnbrokenLabel(lastEv),
-      brokenPt: brkEv ? [brkEv.yr, brkEv.broken, brkEv.full] : null
-    });
+  const ORDER_PRIORITY = [
+    "blake3", "blake2b", "chacha20", "salsa20",
+    "turboshake128", "sha3", "minishake128", "shake128", "k12",
+    "sha512", "sha256", "ripemd160", "whirlpool", "tiger", "sm3", "skein", "jh", "groestl", "ascon",
+    "sha1", "gost94", "sha0", "md5", "haval", "ripemd", "md4", "md2", "panama", "snefru2",
+  ];
+  const checkedList = PRIMITIVES.filter(p => state.checked.has(p.id) && !absorbed.has(p.id));
+  checkedList.sort((a, b) => {
+    const ia = ORDER_PRIORITY.indexOf(a.id), ib = ORDER_PRIORITY.indexOf(b.id);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    return b.pub - a.pub;
   });
 
-  cards.forEach(cardObj => {
+  for (const p of checkedList) {
+    const chain = ancestorChain(p.id);
+    const segs = buildLineageSegments(chain);
+    const curEv = bestEvent(p);
+    cards.push({ id: p.id, chainIds: chain, col: primColor(p), lastPrim: p, lastEv: curEv, gapTxt: fmtUnbrokenLabel(curEv), segs });
+  }
+
+  for (const cardObj of cards) {
     const card = document.createElement("div");
     card.className = "sm-card";
     const uInfo = minUnbroken(cardObj.lastEv);
     const uw = unitWord(cardObj.lastPrim.unit);
-    const normSub = (isNorm && uInfo)
+
+    const titleDiv = document.createElement("div");
+    titleDiv.className = "sm-title";
+    titleDiv.style.color = cardObj.col;
+    cardObj.chainIds.forEach((cid, idx) => {
+      if (idx > 0) {
+        const arr = document.createElement("span");
+        arr.className = "anc-arrow";
+        arr.textContent = "→";
+        titleDiv.appendChild(arr);
+      }
+      const sp = document.createElement("span");
+      const isOn = state.checked.has(cid);
+      sp.className = "anc-btn" + (isOn ? "" : " off");
+      sp.textContent = (cardObj.chainIds.length === 1 ? byId[cid].name : shortName(cid)) + (isBrokenPrim(byId[cid]) && cid !== cardObj.id ? " 💥" : "");
+      sp.title = `Click to ${isOn ? "hide" : "show"} ${byId[cid].name}'s standalone graph`;
+      sp.addEventListener("click", () => togglePrim(cid));
+      titleDiv.appendChild(sp);
+    });
+    card.appendChild(titleDiv);
+
+    const subDiv = document.createElement("div");
+    subDiv.className = "sm-sub";
+    subDiv.textContent = uInfo
       ? (uInfo.broken
         ? `Fully broken (${cardObj.lastEv.full} of ${cardObj.lastEv.full} ${uw})`
         : `1× = ${uInfo.u} unbroken ${uw} · ${cardObj.lastEv.broken} of ${cardObj.lastEv.full} ${uw} attacked`)
-      : (isNorm ? `0 qualifying attacks (uncalibrated)` : cardObj.sub);
-    card.innerHTML = `<div class="sm-title" style="color:${cardObj.col}">${cardObj.title}</div><div class="sm-sub">${normSub}</div>`;
+      : `0 qualifying attacks (${cardObj.lastEv.full} ${uw}, uncalibrated)`;
+    card.appendChild(subDiv);
+
+    const W = 340, H = 176;
+    const x0 = 36, x1 = W - 12, y0 = 18, y1 = H - 24;
+    const minYr = Math.min(1990, ...cardObj.segs.map(s => s.prim.pub));
+    const maxYr = 2027.25;
+    const xfn = yr => x0 + ((yr - minYr) / (maxYr - minYr)) * (x1 - x0);
+    const maxY = 4.5;
+    const yfn = v => y1 - (Math.min(maxY, Math.max(0, v)) / maxY) * (y1 - y0);
+
+    function segValY(seg, r, full) {
+      if (isBrokenPrim(seg.prim)) return full > 0 ? r / full : 0;
+      if (uInfo) return r / uInfo.u;
+      return full > 0 ? (r / full) * 2.0 : 0;
+    }
+
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-
-    const yMax = isNorm ? 4.5 : (isPct ? 100 : cardObj.maxFull * 1.12);
-    const valY = (rounds, full) => {
-      if (isNorm) {
-        if (!uInfo) return rounds > 0 ? yMax : 0;
-        return rounds / uInfo.u;
-      }
-      return isPct ? (full > 0 ? (rounds / full) * 100 : 0) : rounds;
-    };
-    const yfn = v => y1 - (Math.min(Math.max(v, 0), yMax) / yMax) * (y1 - y0);
-
-    // Horizontal gridlines & y-axis labels
-    const ticks = isNorm ? [0, 1, 2, 3, 4] : (isPct ? [0, 25, 50, 75, 100] : niceRoundTicks(cardObj.maxFull));
-    ticks.forEach(tv => {
-      const yy = yfn(tv);
-      const isUnit = isNorm && tv === 1;
-      const isRoof = isPct ? tv === 100 : (!isNorm && tv === cardObj.lastEv.full);
+    for (const v of [0, 1, 2, 3, 4]) {
+      const yy = yfn(v);
       svg.appendChild(svgEl("line", {
-        x1: x0, y1: yy.toFixed(1), x2: x1, y2: yy.toFixed(1),
-        stroke: isUnit ? "#9ca3af" : (isRoof ? "#e5e7eb" : "#f1f5f9"),
-        "stroke-width": isUnit ? 1.0 : 0.85,
-        "stroke-dasharray": isUnit ? "3,3" : "none"
+        x1: x0, y1: yy, x2: x1, y2: yy,
+        stroke: v === 0 ? "#d1d5db" : (v === 1 ? "#9ca3af" : "#f3f4f6"),
+        "stroke-width": v === 1 ? 1.15 : 1, "stroke-dasharray": v === 1 ? "3,2" : ""
       }));
       svg.appendChild(svgEl("text", {
-        x: x0 - 5, y: (yy + 3.2).toFixed(1), "text-anchor": "end",
-        fill: isUnit ? "#374151" : "#6b7280", "font-size": 8.6, "font-weight": isUnit ? 600 : 400
-      }, isNorm ? `${tv}×` : (isPct ? `${tv}%` : `${tv}`)));
-    });
-    svg.appendChild(svgEl("text", { x: x0 + 2, y: 10, fill: "#6b7280", "font-size": 8.2 },
-      isNorm
-        ? (uInfo ? (uInfo.broken ? "× full design" : "× smallest unbroken") : "uncalibrated")
-        : (isPct ? "% of full design" : `${uw} (actual)`)));
-
-    // X-axis & year ticks
-    svg.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#9ca3af", "stroke-width": 0.9 }));
-    const bTicks = [bMinYr];
-    [1990, 2000, 2010, 2020, 2026].forEach(yr => {
-      if (yr > bMinYr && xfn(yr) - xfn(bMinYr) >= 34) bTicks.push(yr);
-    });
-    bTicks.forEach(yr => {
-      const xx = xfn(yr);
-      svg.appendChild(svgEl("line", { x1: xx.toFixed(1), y1: y1, x2: xx.toFixed(1), y2: y1 + 3, stroke: "#9ca3af", "stroke-width": 0.9 }));
-      svg.appendChild(svgEl("text", { x: xx.toFixed(1), y: y1 + 13, "text-anchor": "middle", fill: "#6b7280", "font-size": 8.8 }, String(yr)));
-    });
-
-    function addHitLine(xA, yA, xB, yB, handler) {
-      const h = svgEl("line", {
-        x1: xA, y1: yA, x2: xB, y2: yB,
-        stroke: "transparent", "stroke-width": 12, "pointer-events": "stroke",
-        class: "tt-target", style: "cursor:pointer"
-      });
-      h.addEventListener("mouseenter", handler);
-      h.addEventListener("mousemove", moveTT);
-      h.addEventListener("mouseleave", hideTT);
-      h.addEventListener("click", handler);
-      svg.appendChild(h);
+        x: x0 - 4, y: yy + 3, "text-anchor": "end",
+        fill: v === 1 ? "#374151" : "#6b7280", "font-size": 8.6, "font-weight": v === 1 ? 700 : 400
+      }, `${v}×`));
+    }
+    for (const yr of (minYr < 1990 ? [1980, 1990, 2000, 2010, 2026] : [1990, 2000, 2010, 2026])) {
+      svg.appendChild(svgEl("text", { x: xfn(yr), y: H - 8, "text-anchor": "middle", fill: "#6b7280", "font-size": 8.6 }, String(yr)));
     }
 
-    let prevCeilEnd = null;
-    cardObj.segs.forEach((seg, sIdx) => {
-      const { prim, evs, segEnd } = seg;
-      const segCol = colors[prim.id] || cardObj.col;
+    cardObj.segs.forEach((seg, si) => {
+      const evs = seg.evs;
+      if (!evs.length) return;
+      const segCol = primColor(seg.prim);
+      const isAnc = seg.isAncestor;
+      const endYr = seg.endYr;
 
-      const cPts = evs.map(e => [e.yr, valY(e.full, e.full), yfn(valY(e.full, e.full)), e]);
-      cPts.push([segEnd, cPts[cPts.length - 1][1], cPts[cPts.length - 1][2], evs[evs.length - 1]]);
-
-      // Draw crimson attack line across the full segment lifetime (running max so best reach never dips; sits at 0 before first attack)
-      const atkEvs = evs.filter(e => e.broken > 0);
-      let runMax = 0;
-      const aPts = evs.map(e => {
-        runMax = Math.max(runMax, e.broken);
-        return [e.yr, valY(runMax, e.full), yfn(valY(runMax, e.full)), e];
-      });
-      if (aPts.length) {
-        const lastA = aPts[aPts.length - 1];
-        if (lastA[0] < segEnd) aPts.push([segEnd, lastA[1], lastA[2], lastA[3]]);
+      let ceilPts = [], prevFull = evs[0].full;
+      ceilPts.push([evs[0].yr, segValY(seg, prevFull, prevFull)]);
+      for (let i = 1; i < evs.length; i++) {
+        if (evs[i].full !== prevFull) {
+          ceilPts.push([evs[i].yr, segValY(seg, prevFull, prevFull)]);
+          ceilPts.push([evs[i].yr, segValY(seg, evs[i].full, evs[i].full)]);
+          prevFull = evs[i].full;
+        }
       }
+      ceilPts.push([endYr, segValY(seg, prevFull, prevFull)]);
 
-      const topPoly = [];
-      for (let i = 0; i < cPts.length; i++) {
-        if (i > 0) topPoly.push([cPts[i][0], cPts[i - 1][2]]);
-        topPoly.push([cPts[i][0], cPts[i][2]]);
+      let runMax = evs[0].broken || 0, atkPts = [[evs[0].yr, segValY(seg, runMax, evs[0].full)]];
+      for (let i = 1; i < evs.length; i++) {
+        const e = evs[i];
+        const nextMax = Math.max(runMax, e.broken);
+        if (nextMax > runMax) {
+          atkPts.push([e.yr, segValY(seg, runMax, e.full)]);
+          atkPts.push([e.yr, segValY(seg, nextMax, e.full)]);
+          runMax = nextMax;
+        }
       }
-      const botPoly = [];
-      for (let i = 0; i < aPts.length; i++) {
-        if (i > 0) botPoly.push([aPts[i][0], aPts[i - 1][2]]);
-        botPoly.push([aPts[i][0], aPts[i][2]]);
-      }
-      botPoly.reverse();
-      const polyPts = [...topPoly, ...botPoly].map(pt => `${xfn(pt[0]).toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
-      svg.appendChild(svgEl("polygon", { points: polyPts, fill: segCol, opacity: 0.10, style: "pointer-events:none" }));
+      atkPts.push([endYr, segValY(seg, runMax, prevFull)]);
 
-      if (prevCeilEnd) {
-        const x1c = xfn(prevCeilEnd[0]).toFixed(1), y1c = prevCeilEnd[2].toFixed(1);
-        const x2c = xfn(cPts[0][0]).toFixed(1), y2c = cPts[0][2].toFixed(1);
+      const polyPts = [
+        ...ceilPts.map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`),
+        ...atkPts.slice().reverse().map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`)
+      ].join(" ");
+      svg.appendChild(svgEl("polygon", { points: polyPts, fill: segCol, opacity: isAnc ? 0.08 : 0.14, style: "pointer-events:none" }));
+
+      const cD = ceilPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
+      svg.appendChild(svgEl("path", { d: cD, fill: "none", stroke: segCol, "stroke-width": isAnc ? 1.5 : 2.1, opacity: isAnc ? 0.72 : 1, style: "pointer-events:none" }));
+
+      if (si > 0) {
+        const prevSeg = cardObj.segs[si - 1];
+        const prevLast = prevSeg.evs[prevSeg.evs.length - 1];
         svg.appendChild(svgEl("line", {
-          x1: x1c, y1: y1c, x2: x2c, y2: y2c,
-          stroke: "#9ca3af", "stroke-width": 1.2, "stroke-dasharray": "2,2", style: "pointer-events:none"
+          x1: xfn(prevSeg.endYr).toFixed(1), y1: yfn(segValY(prevSeg, prevLast.full, prevLast.full)).toFixed(1),
+          x2: xfn(evs[0].yr).toFixed(1), y2: yfn(segValY(seg, evs[0].full, evs[0].full)).toFixed(1),
+          stroke: "#9ca3af", "stroke-width": 1, "stroke-dasharray": "2,2", style: "pointer-events:none"
         }));
-        const prevPrim = cardObj.segs[sIdx - 1].prim;
-        const prevFull = prevCeilEnd[3].full;
-        const nextFull = evs[0].full;
-        const isCut = nextFull < prevFull;
-        addHitLine(x1c, y1c, x2c, y2c, e => {
-          e.stopPropagation();
-          showCustomTT(
-            e,
-            `${prevPrim.name} → ${prim.name} (${Math.floor(prim.pub)})`,
-            "des",
-            isCut ? "DESIGNER ROUND CUT" : "LINEAGE HAND-OFF",
-            `${prevPrim.name} (${prevFull} ${prevPrim.unit}) → ${prim.name} (${nextFull} ${prim.unit})`,
-            isCut
-              ? `Ceiling stepped down because designers chose fewer rounds for ${prim.name}, not because of a new attack.`
-              : `${prim.name} descends directly from ${prevPrim.name}'s ARX quarter-round design (1 double-round = 1 BLAKE round).`
-          );
-        });
-      }
-      prevCeilEnd = cPts[cPts.length - 1];
-
-      svg.appendChild(svgEl("path", { d: mkStep(cPts), fill: "none", stroke: segCol, "stroke-width": 2.1, style: "pointer-events:none" }));
-      for (let i = 1; i < cPts.length; i++) {
-        addHitLine(xfn(cPts[i - 1][0]).toFixed(1), cPts[i - 1][2].toFixed(1), xfn(cPts[i][0]).toFixed(1), cPts[i - 1][2].toFixed(1),
-          e => { e.stopPropagation(); showTT(e, prim, cPts[i - 1][3]); });
       }
 
-      const pubDotX = xfn(cPts[0][0]).toFixed(1), pubDotY = cPts[0][2].toFixed(1);
-      svg.appendChild(svgEl("circle", {
-        cx: pubDotX, cy: pubDotY, r: 2.5, fill: "#fffffe", stroke: segCol, "stroke-width": 1.3, style: "pointer-events:none"
-      }));
+      const aD = atkPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
+      svg.appendChild(svgEl("path", { d: aD, fill: "none", stroke: "#b91c1c", "stroke-width": isAnc ? 1.45 : 1.9, opacity: isAnc ? 0.75 : 0.95, style: "pointer-events:none" }));
 
-      if (aPts.length >= 2) {
-        svg.appendChild(svgEl("path", { d: mkStep(aPts), fill: "none", stroke: "#dc2626", "stroke-width": 1.9, style: "pointer-events:none" }));
-        for (let i = 1; i < aPts.length; i++) {
-          const xA = xfn(aPts[i - 1][0]).toFixed(1), xB = xfn(aPts[i][0]).toFixed(1);
-          const yA = aPts[i - 1][2].toFixed(1), yB = aPts[i][2].toFixed(1);
-          addHitLine(xA, yA, xB, yA, e => { e.stopPropagation(); showTT(e, prim, aPts[i - 1][3]); });
-          if (Math.abs(aPts[i][2] - aPts[i - 1][2]) > 0.5) {
-            addHitLine(xB, yA, xB, yB, e => { e.stopPropagation(); showTT(e, prim, aPts[i][3]); });
+      for (const e of evs) {
+        const cx = xfn(e.yr);
+        if (e.status === "design") {
+          const cy = yfn(segValY(seg, e.full, e.full));
+          svg.appendChild(svgEl("circle", { cx, cy, r: 2.8, fill: "#fff", stroke: segCol, "stroke-width": 1.35, style: "pointer-events:none" }));
+          const hit = svgEl("circle", { cx, cy, r: 8, fill: "transparent", style: "cursor:pointer" });
+          hit.addEventListener("mouseenter", ev => showTT(ev, seg.prim, e));
+          hit.addEventListener("mousemove", moveTT);
+          hit.addEventListener("mouseleave", hideTT);
+          svg.appendChild(hit);
+        }
+        if (e.broken > 0) {
+          const cy = yfn(segValY(seg, e.broken, e.full));
+          if (e.status === "broken") {
+            svg.appendChild(starburst(cx, cy, isAnc ? 5.6 : 6.4));
+          } else {
+            const isPre = e.status === "preprint";
+            svg.appendChild(svgEl("circle", {
+              cx, cy, r: isPre ? 3.2 : 2.5,
+              fill: isPre ? "#fff" : "#b91c1c", stroke: "#b91c1c", "stroke-width": isPre ? 1.45 : 0.8,
+              style: "pointer-events:none"
+            }));
           }
+          const hit = svgEl("circle", { cx, cy, r: 8, fill: "transparent", style: "cursor:pointer" });
+          hit.addEventListener("mouseenter", ev => showTT(ev, seg.prim, e));
+          hit.addEventListener("mousemove", moveTT);
+          hit.addEventListener("mouseleave", hideTT);
+          svg.appendChild(hit);
         }
       }
-
-      atkEvs.forEach(ev => {
-        const cx = xfn(ev.yr).toFixed(1);
-        const cy = yfn(valY(ev.broken, ev.full)).toFixed(1);
-        const hit = svgEl("circle", { cx, cy, r: 7.5, fill: "transparent", "pointer-events": "all", class: "tt-target", style: "cursor:pointer" });
-        hit.addEventListener("mouseenter", e => { e.stopPropagation(); showTT(e, prim, ev); });
-        hit.addEventListener("mousemove", moveTT);
-        hit.addEventListener("mouseleave", hideTT);
-        hit.addEventListener("click", e => { e.stopPropagation(); showTT(e, prim, ev); });
-        svg.appendChild(hit);
-        if (ev.status !== "broken") {
-          const isPre = ev.status === "preprint";
-          svg.appendChild(svgEl("circle", {
-            cx, cy, r: isPre ? 3.2 : 2.6,
-            fill: isPre ? "#fffffe" : "#dc2626",
-            stroke: isPre ? "#dc2626" : "#fffffe",
-            "stroke-width": isPre ? 1.5 : 0.9, style: "pointer-events:none"
-          }));
-        }
-      });
     });
 
-    if (cardObj.brokenPt) {
-      svg.appendChild(makeBoom(xfn(cardObj.brokenPt[0]), yfn(valY(cardObj.brokenPt[1], cardObj.brokenPt[2])), 0.62));
-    }
-
-    const lastCeilY = yfn(valY(cardObj.lastEv.full, cardObj.lastEv.full));
-    const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(valY(cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
+    const lastSeg = cardObj.segs[cardObj.segs.length - 1];
+    const lastCeilY = yfn(segValY(lastSeg, cardObj.lastEv.full, cardObj.lastEv.full));
+    const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(segValY(lastSeg, cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
     const gapPx = lastAtkY - lastCeilY;
     const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
     svg.appendChild(svgEl("text", {
       x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
       "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
-      "font-size": 9.8, "font-weight": 700
+      "font-size": 10.2, "font-weight": 700
     }, cardObj.gapTxt));
 
     card.appendChild(svg);
     grid.appendChild(card);
-  });
+  }
 }
 
-// =========================================================================
-// SECTION B (OVERVIEW): Shared Linear % of Full Design Broken (0% -> 100%)
-// =========================================================================
-function renderMain() {
+// ============================================================================
+// SECTION B: SHARED OVERVIEW — NORMALIZED UNBROKEN HEADROOM + BIRTHDAYS + TWO FLOCKS
+// ============================================================================
+function renderMainChart() {
   const svg = document.getElementById("main-chart");
   svg.innerHTML = "";
-  const colors = colorMap();
+  const W = 1120, H = 470;
+  const x0 = 64, x1 = 918, y0 = 36, y1 = H - 36;
 
-  const checkedPrims = PRIMITIVES.filter(p => state.checked.has(p.id));
-  const byId = Object.fromEntries(checkedPrims.map(p => [p.id, p]));
-  const minYr = getMinYr(checkedPrims);
+  const activeSet = new Set(state.checked);
+  const ancOnlySet = new Set();
+  for (const id of activeSet) {
+    for (const aid of ancestorChain(id)) {
+      if (!activeSet.has(aid)) ancOnlySet.add(aid);
+    }
+  }
+  const allShownIds = new Set([...activeSet, ...ancOnlySet]);
+  const shown = PRIMITIVES.filter(p => allShownIds.has(p.id));
 
-  const livePrims = checkedPrims.filter(p => {
-    const ev = currentEvent(p);
-    return ev && ev.status !== "broken" && !p.endYr;
-  });
+  const minYr = Math.min(1989, ...shown.map(p => p.pub)) - 0.6;
+  const maxYr = 2027.3;
+  const maxY = 4.2;
+  const xfn = yr => x0 + ((yr - minYr) / (maxYr - minYr)) * (x1 - x0);
+  const yfn = v => y1 - (Math.min(maxY, Math.max(0, v)) / maxY) * (y1 - y0);
 
-  const rightPitch = livePrims.length > 18 ? 14.0 : 16.5;
-  const plotH = Math.max(330, livePrims.length * rightPitch + 24);
-  const W = 1040;
-  const x0 = 82, x1 = W - 265, y0 = 36, y1 = y0 + plotH;
-  const H = y1 + 48;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x1998 = xfn(1998.5);
+  svg.appendChild(svgEl("rect", {
+    x: x0, y: y0, width: Math.max(0, x1998 - x0), height: y1 - y0,
+    fill: "#fef2f2", opacity: 0.42
+  }));
+  svg.appendChild(svgEl("line", {
+    x1: x1998, y1: y0, x2: x1998, y2: y1,
+    stroke: "#fca5a5", "stroke-width": 1.1, "stroke-dasharray": "4,3"
+  }));
+  svg.appendChild(svgEl("text", {
+    x: (x0 + x1998) / 2, y: y0 - 11, "text-anchor": "middle",
+    fill: "#991b1b", "font-size": 10.3, "font-weight": 700
+  }, "≤ 1998 cohort: older flock crashes into 0× wall 💥"));
+  svg.appendChild(svgEl("text", {
+    x: (x1998 + x1) / 2, y: y0 - 11, "text-anchor": "middle",
+    fill: "#0f766e", "font-size": 10.3, "font-weight": 700
+  }, "Post-1998 cohort: 0 full breaks (1999–2026)"));
 
-  const xfn = yr => x0 + ((yr - minYr) / (2027.4 - minYr)) * (x1 - x0);
-  const yfn = pct => y1 - (Math.min(Math.max(pct, 0), 100) / 100) * (y1 - y0);
-
-  // Top labels
-  svg.appendChild(svgEl("text", { x: x0, y: 14, fill: "#4b5563", "font-size": 10.8, "font-weight": 600 },
-    "Valid attack reach (% of full rounds; 100% = full design broken)"));
-  svg.appendChild(svgEl("text", { x: W - 4, y: 14, "text-anchor": "end", fill: "#6b7280", "font-size": 10.2, "font-weight": 600 },
-    "% unbroken"));
-
-  // Clean horizontal gridlines (0%, 25%, 50%, 75%, 100%) — no arbitrary shaded zone
-  [0, 25, 50, 75, 100].forEach(v => {
+  for (const v of [0, 1, 2, 3, 4]) {
     const yy = yfn(v);
-    const isRoof = v === 100;
     svg.appendChild(svgEl("line", {
-      x1: x0, y1: yy.toFixed(1), x2: x1, y2: yy.toFixed(1),
-      stroke: isRoof ? "#b91c1c" : "#e5e7eb",
-      "stroke-width": isRoof ? 1.25 : 0.85,
-      "stroke-dasharray": isRoof ? "4,3" : "none"
+      x1: x0, y1: yy, x2: x1, y2: yy,
+      stroke: v === 0 ? "#991b1b" : (v === 1 ? "#d1d5db" : "#f1f5f9"),
+      "stroke-width": v === 0 ? 1.8 : 1,
+      "stroke-dasharray": v === 0 ? "5,3" : (v === 1 ? "3,3" : "")
     }));
     svg.appendChild(svgEl("text", {
-      x: x0 - 7, y: (yy + 3.5).toFixed(1), "text-anchor": "end",
-      fill: isRoof ? "#991b1b" : "#4b5563", "font-size": 10.5, "font-weight": isRoof ? 600 : 400
-    }, isRoof ? "100% broken" : `${v}%`));
-  });
-
-  // Year axis
-  svg.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#d1d5db", "stroke-width": 0.9 }));
-  const ticks = [minYr];
-  for (let yr = Math.ceil(minYr / 5) * 5; yr <= 2020; yr += 5) {
-    if (yr > minYr && xfn(yr) - xfn(minYr) >= 34) ticks.push(yr);
+      x: x0 - 8, y: yy + 3.5, "text-anchor": "end",
+      fill: v === 0 ? "#991b1b" : "#6b7280",
+      "font-size": 10.2, "font-weight": v === 0 ? 700 : 400
+    }, v === 0 ? "0× broken" : `${v}×`));
   }
-  ticks.push(2026);
-  ticks.forEach(yr => {
+
+  const firstTick = Math.ceil(minYr / 5) * 5;
+  for (let yr = firstTick; yr <= 2025; yr += 5) {
     const xx = xfn(yr);
-    svg.appendChild(svgEl("line", { x1: xx.toFixed(1), y1: y1, x2: xx.toFixed(1), y2: y1 + 4, stroke: "#9ca3af", "stroke-width": 0.9 }));
-    svg.appendChild(svgEl("text", { x: xx.toFixed(1), y: y1 + 16, "text-anchor": "middle", fill: "#6b7280", "font-size": 10.2 }, String(yr)));
+    svg.appendChild(svgEl("line", { x1: xx, y1: y0, x2: xx, y2: y1, stroke: "#f8fafc", "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", { x: xx, y: y1 + 16, "text-anchor": "middle", fill: "#6b7280", "font-size": 10.5 }, String(yr)));
+  }
+  svg.appendChild(svgEl("text", { x: xfn(2026.9), y: y1 + 16, "text-anchor": "middle", fill: "#374151", "font-size": 10.5, "font-weight": 600 }, "2026"));
+  svg.appendChild(svgEl("text", { x: W - 6, y: y0 - 11, "text-anchor": "end", fill: "#6b7280", "font-size": 10.2, "font-weight": 600 }, "% unbroken"));
+
+  function denomU(prim, isAncOnly) {
+    const cur = bestEvent(prim);
+    if (isBrokenPrim(prim)) return cur.full;
+    // Unchecked ancestors share their active descendant's round unit (matching Section A 1-for-1!)
+    if (isAncOnly) {
+      if (["salsa20", "chacha20", "blake256", "blake2s"].includes(prim.id) && activeSet.has("blake3")) return denomU(byId["blake3"], false);
+      if (prim.id === "radiogatun" && (activeSet.has("sha3") || activeSet.has("turboshake128"))) return denomU(byId["sha3"], false);
+    }
+    if (cur.broken > 0) return Math.floor(cur.broken) + 1;
+    const descMap = { blake2s: "blake3", blake256: "blake3", radiogatun: "sha3", blake2b: "chacha20" };
+    if (descMap[prim.id]) return denomU(byId[descMap[prim.id]], false);
+    return null;
+  }
+
+  const brokenOrdered = shown.filter(p => isBrokenPrim(p)).sort((a, b) => a.pub - b.pub || a.id.localeCompare(b.id));
+  const brokenOffset = {};
+  brokenOrdered.forEach((p, idx) => {
+    const spread = brokenOrdered.length > 1 ? ((idx / (brokenOrdered.length - 1)) - 0.5) * 0.28 : 0;
+    brokenOffset[p.id] = spread;
   });
 
-  function getMainAnchor(prim) {
-    const evs = getEvents(prim);
-    if (!evs.length) return null;
-    const atkEvs = evs.filter(e => e.broken > 0);
-    const endYr = prim.endYr || 2026.4;
-    const lastEv = evs[evs.length - 1];
-    if (atkEvs.length) {
-      const pts = atkEvs.map(e => ({ yr: e.yr, pct: brokenPct(e) }));
-      if (pts[pts.length - 1].yr < endYr && lastEv.status !== "broken") pts.push({ yr: endYr, pct: pts[pts.length - 1].pct });
-      return { pts, startPt: pts[0], endPt: pts[pts.length - 1] };
+  const seriesMap = {};
+  for (const prim of shown) {
+    const isAncOnly = ancOnlySet.has(prim.id);
+    const U = denomU(prim, isAncOnly);
+    const brk = isBrokenPrim(prim);
+    let endYr = prim.endYr || 2027.05;
+    if (isAncOnly) {
+      const children = [...allShownIds].filter(cid => STAPLE_PARENT[cid] === prim.id);
+      if (children.length) endYr = Math.min(...children.map(cid => byId[cid].pub));
     }
-    const pts = [{ yr: evs[0].yr, pct: 0 }, { yr: endYr, pct: 0 }];
-    return { pts, startPt: pts[0], endPt: pts[pts.length - 1] };
-  }
-  function pctAtYr(pts, yr) {
-    let v = pts[0].pct;
-    for (const p of pts) { if (p.yr <= yr) v = p.pct; }
-    return v;
+    const firstBrokenEv = prim.events.find(e => e.status === "broken");
+    if (brk && firstBrokenEv) endYr = Math.min(endYr, firstBrokenEv.yr);
+
+    const pts = [];
+    let runMax = 0;
+    for (const e of prim.events) {
+      if (e.yr > endYr + 0.01) break;
+      runMax = Math.max(runMax, e.broken);
+      let margin = U ? Math.max(0, (e.full - runMax) / U) : 2.0;
+      if (brk && margin > 0.01) margin += (brokenOffset[prim.id] || 0);
+      pts.push({ yr: e.yr, v: margin, ev: e });
+    }
+    seriesMap[prim.id] = { prim, isAncOnly, brk, U, endYr, pts };
   }
 
-  // Dotted lineage hand-off & branch connectors (same lineages as live docs/margins.html)
-  [
-    ["salsa20", "chacha20", "atB"], ["chacha20", "blake256", "atB"], ["blake256", "blake2s", "end"], ["blake2s", "blake3", "end"],
-    ["panama", "radiogatun", "end"], ["radiogatun", "sha3", "end"],
-    ["sha3", "shake128", "atB"], ["sha3", "k12", "atB"], ["sha3", "turboshake128", "atB"], ["sha3", "minishake128", "atB"],
-    ["des", "3des", "atB"], ["des", "rabin_des", "atB"], ["des", "merkle_cbcdes", "atB"], ["des", "merkle_dmdes", "atB"]
-  ].forEach(([aId, bId, mode]) => {
-    if (!byId[aId] || !byId[bId]) return;
-    const pA = getMainAnchor(byId[aId]);
-    const pB = getMainAnchor(byId[bId]);
-    if (!pA || !pB) return;
-    const pObjA = byId[aId], pObjB = byId[bId];
-    const ptB = pB.startPt;
-    const handYr = mode === "end" ? pA.endPt.yr : pObjB.pub;
-    if (Math.abs(ptB.yr - handYr) > 1.5) return;
-    const ptA = mode === "end" ? pA.endPt : { yr: handYr, pct: pctAtYr(pA.pts, handYr) };
-    const cg = svgEl("g", { class: "connector-group", opacity: "0.72" });
-    cg.dataset.a = aId; cg.dataset.b = bId;
-    const x1c = xfn(ptA.yr).toFixed(1), y1c = yfn(ptA.pct).toFixed(1);
-    const x2c = xfn(ptB.yr).toFixed(1), y2c = yfn(ptB.pct).toFixed(1);
-    cg.appendChild(svgEl("line", {
-      x1: x1c, y1: y1c, x2: x2c, y2: y2c,
-      stroke: "#9ca3af", "stroke-width": 1.3, "stroke-dasharray": "3,3", style: "pointer-events:none"
+  for (const id of allShownIds) {
+    const pid = STAPLE_PARENT[id];
+    if (!pid || !seriesMap[pid] || !seriesMap[id]) continue;
+    const ps = seriesMap[pid], cs = seriesMap[id];
+    if (!ps.pts.length || !cs.pts.length) continue;
+    const pLast = ps.pts[ps.pts.length - 1];
+    const cFirst = cs.pts[0];
+    svg.appendChild(svgEl("line", {
+      x1: xfn(ps.endYr).toFixed(1), y1: yfn(pLast.v).toFixed(1),
+      x2: xfn(cFirst.yr).toFixed(1), y2: yfn(cFirst.v).toFixed(1),
+      stroke: "#9ca3af", "stroke-width": 1.15, "stroke-dasharray": "3,3", opacity: 0.72,
+      style: "pointer-events:none"
     }));
-    cg.appendChild(svgEl("circle", {
-      cx: x1c, cy: y1c, r: 2.5, fill: "#fffffe", stroke: colors[aId] || "#6b7280", "stroke-width": 1.2, style: "pointer-events:none"
-    }));
-    const hit = svgEl("line", {
-      x1: x1c, y1: y1c, x2: x2c, y2: y2c,
-      stroke: "transparent", "stroke-width": 10, "pointer-events": "stroke", class: "tt-target", style: "cursor:pointer"
-    });
-    const tipFn = e => {
-      e.stopPropagation();
-      showCustomTT(e, `${pObjA.name} → ${pObjB.name} (${Math.floor(pObjB.pub)})`, "des", "LINEAGE DESCENT",
-        `${pObjB.name} descends from ${pObjA.name}`,
-        `Dotted connector traces design lineage (${pObjA.full} ${pObjA.unit} → ${pObjB.full} ${pObjB.unit}), not an attack.`);
-    };
-    hit.addEventListener("mouseenter", tipFn);
-    hit.addEventListener("mousemove", moveTT);
-    hit.addEventListener("mouseleave", hideTT);
-    hit.addEventListener("click", tipFn);
-    cg.appendChild(hit);
-    svg.appendChild(cg);
-  });
-
-  const rightLabels = [];
-  const brokenLabels = [];
-
-  checkedPrims.forEach(prim => {
-    const evs = getEvents(prim);
-    if (!evs.length) return;
-    const col = colors[prim.id];
-    const sg = svgEl("g", { class: "series-group", opacity: prim.endYr && currentEvent(prim).status !== "broken" ? 0.55 : 0.95 });
-    sg.dataset.id = prim.id;
-
-    const atkEvs = evs.filter(e => e.broken > 0);
-    const endYr = prim.endYr || 2027.05;
-    const lastEv = currentEvent(prim);
-
-    if (atkEvs.length) {
-      let runMaxRounds = 0;
-      const pts = atkEvs.map(e => {
-        runMaxRounds = Math.max(runMaxRounds, e.broken);
-        const pct = e.full > 0 ? Math.min(100, (runMaxRounds / e.full) * 100) : 0;
-        return { yr: e.yr, pct, ev: e };
-      });
-      if (pts[pts.length - 1].yr < endYr && lastEv.status !== "broken") {
-        pts.push({ yr: endYr, pct: pts[pts.length - 1].pct, ev: lastEv, synthetic: true });
-      }
-      if (pts.length >= 2) {
-        let d = `M ${xfn(pts[0].yr).toFixed(1)} ${yfn(pts[0].pct).toFixed(1)}`;
-        for (let i = 1; i < pts.length; i++) {
-          d += ` L ${xfn(pts[i].yr).toFixed(1)} ${yfn(pts[i - 1].pct).toFixed(1)} L ${xfn(pts[i].yr).toFixed(1)} ${yfn(pts[i].pct).toFixed(1)}`;
-        }
-        const hit = svgEl("path", { d, fill: "none", stroke: "transparent", "stroke-width": 12, "pointer-events": "stroke", class: "tt-target", style: "cursor:pointer" });
-        hit.addEventListener("mouseenter", e => { e.stopPropagation(); setHover(prim.id); showTT(e, prim, lastEv); });
-        hit.addEventListener("mousemove", moveTT);
-        hit.addEventListener("mouseleave", () => { hideTT(); setHover(null); });
-        hit.addEventListener("click", e => { e.stopPropagation(); setHover(prim.id); showTT(e, prim, lastEv); });
-        sg.appendChild(hit);
-
-        const path = svgEl("path", {
-          d, fill: "none", stroke: col, "stroke-width": 2.1, class: "series-line",
-          "stroke-dasharray": prim.dash || "none", style: "pointer-events:none"
-        });
-        path.dataset.baseWidth = "2.1";
-        sg.appendChild(path);
-      }
-
-      atkEvs.forEach(ev => {
-        const cx = xfn(ev.yr).toFixed(1), cy = yfn(brokenPct(ev)).toFixed(1);
-        const dotHit = svgEl("circle", { cx, cy, r: 7.5, fill: "transparent", "pointer-events": "all", class: "tt-target", style: "cursor:pointer" });
-        dotHit.addEventListener("mouseenter", e => { e.stopPropagation(); setHover(prim.id); showTT(e, prim, ev); });
-        dotHit.addEventListener("mousemove", moveTT);
-        dotHit.addEventListener("mouseleave", () => { hideTT(); setHover(null); });
-        dotHit.addEventListener("click", e => { e.stopPropagation(); setHover(prim.id); showTT(e, prim, ev); });
-        sg.appendChild(dotHit);
-        if (ev.status === "broken") {
-          sg.appendChild(makeBoom(Number(cx), Number(cy), 0.68));
-          brokenLabels.push({ prim, col, yr: Math.floor(ev.yr), xRaw: Number(cx) });
-        } else {
-          const isPre = ev.status === "preprint";
-          sg.appendChild(svgEl("circle", {
-            cx, cy, r: isPre ? 4.0 : 3.0,
-            fill: isPre ? "#fffffe" : col,
-            stroke: isPre ? col : "#fffffe",
-            "stroke-width": isPre ? 1.8 : 1.0, style: "pointer-events:none"
-          }));
-        }
-      });
-
-      if (lastEv.status !== "broken" && !prim.endYr) {
-        const lastPt = pts[pts.length - 1];
-        const lP = Math.round(100 - lastPt.pct);
-        rightLabels.push({
-          prim, col, lastYr: lastPt.yr, yRaw: yfn(lastPt.pct), yPos: yfn(lastPt.pct),
-          valTxt: `${lP}% unbroken`
-        });
-      }
-    } else {
-      const cx = xfn(evs[0].yr).toFixed(1), cy = yfn(0).toFixed(1);
-      const ex = xfn(endYr).toFixed(1);
-      sg.appendChild(svgEl("line", {
-        x1: cx, y1: cy, x2: ex, y2: cy, stroke: col, "stroke-width": 1.6, "stroke-dasharray": "3,3", opacity: 0.7, style: "pointer-events:none"
-      }));
-      sg.appendChild(svgEl("circle", { cx, cy, r: 3.0, fill: "#fffffe", stroke: col, "stroke-width": 1.4, style: "pointer-events:none" }));
-      if (!prim.endYr) {
-        rightLabels.push({ prim, col, lastYr: endYr, yRaw: yfn(0), yPos: yfn(0), valTxt: `100% unbroken` });
-      }
-    }
-
-    svg.appendChild(sg);
-  });
-
-  rightLabels.sort((a, b) => a.yRaw - b.yRaw || a.prim.name.localeCompare(b.prim.name));
-  const minY = y0 + 10, maxY = y1 - 4;
-  for (let i = 0; i < rightLabels.length; i++) {
-    const lo = i === 0 ? minY : rightLabels[i - 1].yPos + rightPitch;
-    rightLabels[i].yPos = Math.max(rightLabels[i].yRaw, lo);
   }
-  if (rightLabels.length && rightLabels[rightLabels.length - 1].yPos > maxY) {
-    rightLabels[rightLabels.length - 1].yPos = maxY;
-    for (let i = rightLabels.length - 2; i >= 0; i--) {
-      rightLabels[i].yPos = Math.min(rightLabels[i].yPos, rightLabels[i + 1].yPos - rightPitch);
-    }
-  }
-  const lx = x1 + 16;
-  rightLabels.forEach(l => {
-    const g = svgEl("g", { class: "series-group", style: "cursor:pointer" });
-    g.dataset.id = l.prim.id;
-    g.appendChild(svgEl("path", {
-      d: `M ${xfn(l.lastYr) + 4} ${l.yRaw.toFixed(1)} L ${x1 + 7} ${l.yRaw.toFixed(1)} L ${lx - 4} ${l.yPos.toFixed(1)}`,
-      fill: "none", stroke: l.col, "stroke-width": 0.75, opacity: 0.65
-    }));
-    g.appendChild(svgEl("text", { x: lx, y: (l.yPos + 3.5).toFixed(1), fill: l.col, "font-size": 10.8, "font-weight": 600 }, l.prim.name));
-    g.appendChild(svgEl("text", { x: W - 4, y: (l.yPos + 3.5).toFixed(1), "text-anchor": "end", fill: "#4b5563", "font-size": 10.0, "font-variant-numeric": "tabular-nums" }, l.valTxt));
-    g.addEventListener("mouseenter", () => setHover(l.prim.id));
-    g.addEventListener("mouseleave", () => setHover(null));
-    svg.appendChild(g);
-  });
 
-  brokenLabels.sort((a, b) => a.xRaw - b.xRaw);
-  const bItems = brokenLabels.map((bl, idx) => {
-    const shortName = bl.prim.name.replace(" (3-pass)", "");
-    const txt = `${shortName} (${bl.yr})`;
-    return { ...bl, txt, row: idx % 2, halfW: (txt.length * 5.6 + 8) / 2, xPos: bl.xRaw };
-  });
-  [0, 1].forEach(row => {
-    const rowItems = bItems.filter(x => x.row === row);
-    for (let i = 0; i < rowItems.length; i++) {
-      const lo = i === 0 ? (x0 + rowItems[i].halfW) : (rowItems[i - 1].xPos + rowItems[i - 1].halfW + rowItems[i].halfW + 10);
-      rowItems[i].xPos = Math.max(rowItems[i].xPos, lo);
-    }
-    if (rowItems.length && rowItems[rowItems.length - 1].xPos + rowItems[rowItems.length - 1].halfW > x1) {
-      rowItems[rowItems.length - 1].xPos = x1 - rowItems[rowItems.length - 1].halfW;
-      for (let i = rowItems.length - 2; i >= 0; i--) {
-        rowItems[i].xPos = Math.min(rowItems[i].xPos, rowItems[i + 1].xPos - rowItems[i + 1].halfW - rowItems[i].halfW - 10);
-      }
-    }
-    const yTxt = row === 0 ? (y0 - 6) : (y0 + 18);
-    rowItems.forEach(bl => {
-      svg.appendChild(svgEl("text", {
-        x: bl.xPos.toFixed(1), y: yTxt.toFixed(1), "text-anchor": "middle",
-        fill: "#991b1b", "font-size": 9.2, "font-weight": 600
-      }, bl.txt));
-    });
-  });
+  const rightLabels = [], birthLabels = [], boomLabels = [];
+  for (const s of Object.values(seriesMap)) {
+    const { prim, isAncOnly, brk, U, endYr, pts } = s;
+    if (!pts.length) continue;
+    const col = primColor(prim);
+    const sg = svgEl("g", { "data-id": prim.id });
 
-  applyHover();
-}
-
-// =========================================================================
-// DIRECTORY + LINEAGE CHIPS + LEDGER
-// =========================================================================
-function makeSparkline(prim, col, isOn) {
-  const W = 54, H = 14;
-  const sMin = Math.min(1990, Math.floor(prim.pub));
-  const xfn = yr => 1 + (yr - sMin) / (2027 - sMin) * (W - 2);
-  const yfn = pct => (H - 1.5) - (Math.min(pct, 100) / 100) * (H - 3);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-  svg.appendChild(svgEl("line", { x1: 0, y1: 1.5, x2: W, y2: 1.5, stroke: "#fecaca", "stroke-width": 0.7 }));
-  const atkEvs = getEvents(prim).filter(e => e.broken > 0);
-  if (atkEvs.length) {
-    const endYr = prim.endYr || 2026.5;
-    const pts = atkEvs.map(e => [e.yr, brokenPct(e)]);
-    if (pts[pts.length - 1][0] < endYr) pts.push([endYr, pts[pts.length - 1][1]]);
-    let d = `M ${xfn(pts[0][0]).toFixed(1)} ${yfn(pts[0][1]).toFixed(1)}`;
+    let d = `M${xfn(pts[0].yr).toFixed(1)},${yfn(pts[0].v).toFixed(1)}`;
     for (let i = 1; i < pts.length; i++) {
-      d += ` L ${xfn(pts[i][0]).toFixed(1)} ${yfn(pts[i - 1][1]).toFixed(1)} L ${xfn(pts[i][0]).toFixed(1)} ${yfn(pts[i][1]).toFixed(1)}`;
+      d += ` L${xfn(pts[i].yr).toFixed(1)},${yfn(pts[i - 1].v).toFixed(1)} L${xfn(pts[i].yr).toFixed(1)},${yfn(pts[i].v).toFixed(1)}`;
     }
-    svg.appendChild(svgEl("path", { d, fill: "none", stroke: isOn ? "#dc2626" : "#9ca3af", "stroke-width": isOn ? 1.4 : 1.0 }));
+    const lastPt = pts[pts.length - 1];
+    if (!brk && endYr > lastPt.yr) {
+      d += ` L${xfn(endYr).toFixed(1)},${yfn(lastPt.v).toFixed(1)}`;
+    }
+    sg.appendChild(svgEl("path", {
+      d, fill: "none", stroke: col,
+      "stroke-width": isAncOnly ? 1.5 : (brk ? 1.75 : 2.2),
+      "stroke-dasharray": isAncOnly ? "3,2" : (brk ? "" : (prim.dash || (U ? "" : "4,3"))),
+      opacity: isAncOnly ? 0.55 : (brk ? 0.85 : 0.96),
+      style: "pointer-events:none"
+    }));
+
+    const bx = xfn(pts[0].yr), by = yfn(pts[0].v);
+    sg.appendChild(svgEl("circle", {
+      cx: bx.toFixed(1), cy: by.toFixed(1), r: isAncOnly ? 2.6 : 3.4,
+      fill: "#fffffe", stroke: col, "stroke-width": 1.6, style: "pointer-events:none"
+    }));
+    const bHit = svgEl("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 8, fill: "transparent", style: "cursor:pointer" });
+    bHit.addEventListener("mouseenter", ev => showTT(ev, prim, pts[0].ev));
+    bHit.addEventListener("mousemove", moveTT);
+    bHit.addEventListener("mouseleave", hideTT);
+    sg.appendChild(bHit);
+
+    if (brk) birthLabels.push({ id: prim.id, col, x: bx, y: by, txt: `${shortName(prim.id)} '${String(prim.pub).slice(-2)}` });
+
+    for (let i = 1; i < pts.length; i++) {
+      const pt = pts[i];
+      const cx = xfn(pt.yr), cy = yfn(pt.v);
+      if (pt.ev.status === "broken") {
+        sg.appendChild(starburst(cx, cy, isAncOnly ? 5.6 : 6.6));
+        boomLabels.push({ id: prim.id, col: "#991b1b", x: cx, y: cy, yr: Math.floor(pt.yr), txt: `${shortName(prim.id)} (${Math.floor(pt.yr)})` });
+      } else if (pt.ev.broken > 0) {
+        const isPre = pt.ev.status === "preprint";
+        sg.appendChild(svgEl("circle", {
+          cx: cx.toFixed(1), cy: cy.toFixed(1), r: isPre ? 3.4 : 2.6,
+          fill: isPre ? "#fffffe" : col, stroke: col, "stroke-width": isPre ? 1.6 : 0.8,
+          style: "pointer-events:none"
+        }));
+      }
+      const hit = svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 8, fill: "transparent", style: "cursor:pointer" });
+      hit.addEventListener("mouseenter", ev => showTT(ev, prim, pt.ev));
+      hit.addEventListener("mousemove", moveTT);
+      hit.addEventListener("mouseleave", hideTT);
+      sg.appendChild(hit);
+    }
+
+    if (!brk && !isAncOnly && !prim.endYr) {
+      const cur = bestEvent(prim);
+      rightLabels.push({ prim, col, yRaw: yfn(lastPt.v), yPos: yfn(lastPt.v), valTxt: U ? fmtUnbrokenLabel(cur) : "100% (0 attacks)" });
+    }
+    svg.appendChild(sg);
   }
-  return svg;
-}
 
-function renderLineageBar() {
-  const bar = document.getElementById("lineage-bar");
-  bar.innerHTML = "";
-  const lbl = document.createElement("span");
-  lbl.className = "lineage-bar-label";
-  lbl.textContent = "Lineages:";
-  bar.appendChild(lbl);
+  // Bounding-box de-collided birthday labels with hairline leaders + crisp white halo
+  const labelStyle = "pointer-events:none;paint-order:stroke;stroke:#fffffe;stroke-width:3.2px;stroke-linejoin:round;";
+  birthLabels.sort((a, b) => a.x - b.x || a.y - b.y);
+  const placedBirth = [];
+  function overlaps(box, arr) {
+    return arr.some(p => !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2));
+  }
+  for (const bl of birthLabels) {
+    const w = bl.txt.length * 5.6 + 8;
+    const h = 12;
+    let cx = Math.max(x0 + w / 2 + 2, bl.x);
+    let cy = bl.y - 12;
+    let box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+    let tries = 0;
+    while (overlaps(box, placedBirth) && tries < 14) {
+      cy -= 13;
+      box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+      tries++;
+    }
+    placedBirth.push(box);
+    if (bl.y - cy > 14) {
+      svg.appendChild(svgEl("line", {
+        x1: bl.x.toFixed(1), y1: (bl.y - 4).toFixed(1),
+        x2: cx.toFixed(1), y2: (cy + 2).toFixed(1),
+        stroke: bl.col, "stroke-width": 0.75, opacity: 0.45, style: "pointer-events:none"
+      }));
+    }
+    svg.appendChild(svgEl("text", {
+      x: cx.toFixed(1), y: cy.toFixed(1), "text-anchor": "middle",
+      fill: bl.col, "font-size": 9.1, "font-weight": 700, style: labelStyle
+    }, bl.txt));
+  }
 
-  LINEAGES.forEach(lin => {
-    const members = PRIMITIVES.filter(p => p.lineage === lin.id);
-    const onCnt = members.filter(p => state.checked.has(p.id)).length;
-    const allOn = onCnt === members.length && members.length > 0;
-    const partial = onCnt > 0 && !allOn;
-    const chip = document.createElement("span");
-    chip.className = "lin-chip" + (allOn ? " all-on" : (partial ? " partial" : "")) + (state.hoverLineage === lin.id ? " lin-active" : "");
-    chip.dataset.lineage = lin.id;
-    chip.style.setProperty("--lc", lin.color);
-    chip.style.setProperty("--lbg", lin.bg);
-    chip.style.setProperty("--lbd", lin.border);
-    chip.innerHTML = `
-      <button type="button" class="lin-chip-main" title="Toggle all ${members.length} ${lin.label} primitives">
-        <span class="lin-dot"></span><span>${lin.label}</span><span class="lin-cnt">${onCnt}/${members.length}</span>
-      </button>
-      <button type="button" class="lin-chip-only" title="Show only ${lin.label}">only</button>`;
-    chip.querySelector(".lin-chip-main").addEventListener("click", () => {
-      members.forEach(p => allOn ? state.checked.delete(p.id) : state.checked.add(p.id));
-      renderAll();
-    });
-    chip.querySelector(".lin-chip-only").addEventListener("click", () => {
-      state.checked = new Set(members.map(p => p.id));
-      renderAll();
-    });
-    chip.addEventListener("mouseenter", () => setHoverLineage(lin.id));
-    chip.addEventListener("mouseleave", () => setHoverLineage(null));
-    bar.appendChild(chip);
-  });
-}
+  // Group same-year explosions & de-collide with white halo
+  const boomByYr = new Map();
+  for (const bm of boomLabels) {
+    const key = bm.yr;
+    if (!boomByYr.has(key)) boomByYr.set(key, { x: bm.x, yr: bm.yr, names: [] });
+    boomByYr.get(key).names.push(shortName(bm.id));
+  }
+  const mergedBooms = [...boomByYr.values()].sort((a, b) => a.x - b.x);
+  const placedBoom = [];
+  for (const bm of mergedBooms) {
+    const txt = `${bm.names.join(" / ")} (${bm.yr})`;
+    const w = txt.length * 5.5 + 8;
+    const h = 12;
+    let cx = Math.max(x0 + w / 2 + 2, bm.x);
+    let cy = y1 - 14;
+    let box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+    let tries = 0;
+    while (overlaps(box, placedBoom) && tries < 8) {
+      cy -= 13;
+      box = { x1: cx - w / 2, x2: cx + w / 2, y1: cy - h, y2: cy + 2 };
+      tries++;
+    }
+    placedBoom.push(box);
+    if (y1 - cy > 18) {
+      svg.appendChild(svgEl("line", {
+        x1: bm.x.toFixed(1), y1: (y1 - 7).toFixed(1),
+        x2: cx.toFixed(1), y2: (cy + 2).toFixed(1),
+        stroke: "#991b1b", "stroke-width": 0.75, opacity: 0.45, style: "pointer-events:none"
+      }));
+    }
+    svg.appendChild(svgEl("text", {
+      x: cx.toFixed(1), y: cy.toFixed(1), "text-anchor": "middle",
+      fill: "#991b1b", "font-size": 9.1, "font-weight": 700, style: labelStyle
+    }, txt));
+  }
 
-function renderDirectory() {
-  renderLineageBar();
-  const grid = document.getElementById("dir-grid");
-  grid.innerHTML = "";
-  const colors = colorMap();
-  const q = state.query.trim().toLowerCase();
-  document.getElementById("dir-count").textContent = `${state.checked.size} of ${PRIMITIVES.length} shown`;
-
-  const matches = p => {
-    if (!q) return true;
-    const role = ROLES.find(r => r.id === p.role);
-    const lin = p.lineage ? LINEAGE_MAP[p.lineage] : null;
-    return p.name.toLowerCase().includes(q)
-      || (role && role.label.toLowerCase().includes(q))
-      || (lin && (lin.label.toLowerCase().includes(q) || lin.short.toLowerCase().includes(q)))
-      || (p.lineageLabel && p.lineageLabel.toLowerCase().includes(q));
-  };
-
-  ROLES.forEach(role => {
-    const items = PRIMITIVES.filter(p => p.role === role.id && matches(p)).sort((a, b) => {
-      if (state.sortBy === "name") return a.name.localeCompare(b.name);
-      if (state.sortBy === "margin") return currentUnbrokenPct(b) - currentUnbrokenPct(a) || b.pub - a.pub;
-      return b.pub - a.pub || currentUnbrokenPct(b) - currentUnbrokenPct(a);
-    });
-    if (!items.length) return;
-    const box = document.createElement("div");
-    box.className = "fam-box";
-    const onCnt = items.filter(p => state.checked.has(p.id)).length;
-    const head = document.createElement("div");
-    head.className = "fam-head";
-    head.innerHTML = `<span>${role.label}</span><span>${onCnt}/${items.length}</span>`;
-    head.addEventListener("click", () => {
-      const allOn = items.every(p => state.checked.has(p.id));
-      items.forEach(p => allOn ? state.checked.delete(p.id) : state.checked.add(p.id));
-      renderAll();
-    });
-    box.appendChild(head);
-
-    const tbl = document.createElement("table");
-    tbl.className = "dir-tbl";
-    const tbody = document.createElement("tbody");
-
-    items.forEach(p => {
-      const isOn = state.checked.has(p.id);
-      const col = colors[p.id] || "transparent";
-      const uPct = currentUnbrokenPct(p);
-      const lin = p.lineage ? LINEAGE_MAP[p.lineage] : null;
-      const tr = document.createElement("tr");
-      tr.className = "alg-row" + (isOn ? "" : " off") + (uPct === 0 ? " broken-row" : "");
-      tr.dataset.id = p.id;
-      if (p.lineage) tr.dataset.lineage = p.lineage;
-      tr.innerHTML = `
-        <td class="c-chk"><input type="checkbox" ${isOn ? "checked" : ""}></td>
-        <td class="c-sw"><span class="sw" style="background:${isOn ? col : "transparent"};border-color:${isOn ? col : "#d1d5db"}"></span></td>
-        <td class="c-name">${p.name}${lin ? `<span class="lin-badge" style="color:${lin.color};background:${lin.bg};border-color:${lin.border}">${lin.short}</span>` : ""}</td>
-        <td class="c-yr">${Math.floor(p.pub)}</td>
-        <td class="c-sp"></td>
-        <td class="c-hr">${uPct === 0 ? "0%" : fmtPct(uPct)}</td>`;
-      tr.querySelector(".c-sp").appendChild(makeSparkline(p, col, isOn));
-      tr.addEventListener("click", e => {
-        if (e.target.tagName === "INPUT") return;
-        if (state.checked.has(p.id)) state.checked.delete(p.id); else state.checked.add(p.id);
-        renderAll();
-      });
-      tr.querySelector("input").addEventListener("change", e => {
-        if (e.target.checked) state.checked.add(p.id); else state.checked.delete(p.id);
-        renderAll();
-      });
-      tr.addEventListener("mouseenter", () => setHover(p.id));
-      tr.addEventListener("mouseleave", () => setHover(null));
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody);
-    box.appendChild(tbl);
-    grid.appendChild(box);
-  });
+  rightLabels.sort((a, b) => a.yRaw - b.yRaw);
+  const minGap = 17;
+  for (let i = 1; i < rightLabels.length; i++) {
+    if (rightLabels[i].yPos - rightLabels[i - 1].yPos < minGap) rightLabels[i].yPos = rightLabels[i - 1].yPos + minGap;
+  }
+  for (let i = rightLabels.length - 1; i >= 0; i--) {
+    if (rightLabels[i].yPos > y1 - 10) rightLabels[i].yPos = y1 - 10;
+    if (i > 0 && rightLabels[i].yPos - rightLabels[i - 1].yPos < minGap) rightLabels[i - 1].yPos = rightLabels[i].yPos - minGap;
+  }
+  for (const rl of rightLabels) {
+    svg.appendChild(svgEl("line", { x1: x1 + 3, y1: rl.yRaw.toFixed(1), x2: x1 + 14, y2: rl.yPos.toFixed(1), stroke: rl.col, "stroke-width": 1, opacity: 0.45 }));
+    svg.appendChild(svgEl("text", { x: x1 + 18, y: (rl.yPos + 3.5).toFixed(1), fill: rl.col, "font-size": 11.2, "font-weight": 700 }, rl.prim.name));
+    svg.appendChild(svgEl("text", { x: W - 6, y: (rl.yPos + 3.5).toFixed(1), "text-anchor": "end", fill: "#4b5563", "font-size": 10.3 }, rl.valTxt));
+  }
 }
 
 function renderLedger() {
-  const tbody = document.querySelector("#ledger-table tbody");
+  const tbody = document.getElementById("ledger-body");
   tbody.innerHTML = "";
-  const colors = colorMap();
   const rows = [];
-  PRIMITIVES.filter(p => state.checked.has(p.id)).forEach(p => {
-    getEvents(p).forEach(e => {
-      if (e.papers && e.papers.length > 1) {
-        e.papers.forEach(pp => rows.push({
-          p, e: { yr: e.yr, broken: pp.broken, full: e.full, label: pp.label, comp: pp.comp, status: pp.status, note: pp.note }
-        }));
-      } else {
-        rows.push({ p, e });
-      }
-    });
-  });
-  rows.sort((a, b) => a.e.yr - b.e.yr || a.e.broken - b.e.broken);
-  rows.forEach(({ p, e }) => {
+  for (const p of PRIMITIVES) {
+    if (!state.checked.has(p.id)) continue;
+    for (const e of p.events) rows.push({ p, e });
+  }
+  rows.sort((a, b) => a.e.yr - b.e.yr || a.p.name.localeCompare(b.p.name));
+  for (const { p, e } of rows) {
     const tr = document.createElement("tr");
-    const badgeCls = e.status === "preprint" ? "b-pre" : (e.status === "broken" ? "b-brk" : (e.status === "design" ? "b-des" : "b-rev"));
-    const badgeTxt = e.status === "preprint" ? "2026 Preprint" : (e.status === "broken" ? "Broken" : (e.status === "design" ? "Design" : "Reviewed"));
+    const pct = Math.round(unbrokenPct(e));
+    const badgeCls = e.status === "broken" ? "b-brk" : (e.status === "preprint" ? "b-pre" : (e.status === "design" ? "b-des" : "b-rev"));
+    const badgeTxt = e.status === "broken" ? "Broken" : (e.status === "preprint" ? "Preprint" : (e.status === "design" ? "Design" : "Reviewed"));
     tr.innerHTML = `
-      <td class="num">${fmtDate(e)}</td>
-      <td><strong style="color:${colors[p.id] || "#111827"}">${p.name}</strong></td>
+      <td>${fmtDate(e)}</td>
+      <td style="font-weight:700;color:${primColor(p)}">${p.name}</td>
       <td>${e.label}</td>
-      <td class="num">${e.broken} / ${e.full} ${p.unit}</td>
-      <td class="num"><strong>${fmtPct(unbrokenPct(e))}</strong></td>
-      <td>${e.comp}</td>
+      <td style="text-align:right;font-variant-numeric:tabular-nums">${e.broken} / ${e.full} ${p.unit}</td>
+      <td style="text-align:right;font-weight:700;font-variant-numeric:tabular-nums">${pct}%</td>
+      <td style="font-size:11.2px;color:#4b5563">${e.comp || "—"}</td>
       <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>`;
     tbody.appendChild(tr);
-  });
+  }
 }
 
 function renderAll() {
-  renderMultiples();
-  renderDirectory();
-  renderMain();
+  renderLineageBar();
+  renderSmallMultiples();
+  renderMainChart();
   renderLedger();
 }
 
-document.getElementById("lineage-bar").addEventListener("mouseleave", () => setHoverLineage(null));
-document.getElementById("dir-grid").addEventListener("mouseleave", () => { setHover(null); setHoverLineage(null); });
-document.getElementById("dir-search").addEventListener("input", e => { state.query = e.target.value; renderDirectory(); });
-document.getElementById("btn-default").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.defaultOn).map(p => p.id)); renderAll(); });
-document.getElementById("btn-live-hashes").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash").map(p => p.id)); renderAll(); });
-document.getElementById("btn-all-hashes").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id)); renderAll(); });
-document.getElementById("btn-ciphers").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "cipher").map(p => p.id)); renderAll(); });
-document.getElementById("btn-broken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => currentUnbrokenPct(p) === 0).map(p => p.id)); renderAll(); });
+document.getElementById("btn-default").addEventListener("click", () => { state.checked = new Set(DEFAULT_IDS); renderAll(); });
+document.getElementById("btn-hashes").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id)); renderAll(); });
+document.getElementById("btn-unbroken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash").map(p => p.id)); renderAll(); });
+document.getElementById("btn-broken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => isBrokenPrim(p)).map(p => p.id)); renderAll(); });
 document.getElementById("btn-all").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.map(p => p.id)); renderAll(); });
-document.getElementById("btn-none").addEventListener("click", () => { state.checked = new Set(); renderAll(); });
-document.querySelectorAll("#view-a-seg button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#view-a-seg button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.scaleA = btn.dataset.val;
-    renderMultiples();
-  });
-});
-document.querySelectorAll(".dir-sort button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".dir-sort button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.sortBy = btn.dataset.sort;
-    renderDirectory();
-  });
-});
 
 renderAll();
+
 </script>
 </body>
 </html>
