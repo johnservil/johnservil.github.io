@@ -539,10 +539,15 @@
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.45; }
   .pill.on .dot { opacity: 1; }
   .pill .boom { font-size: 10px; line-height: 1; }
-  .sm-title .anc-btn { cursor: pointer; border-bottom: 1px dotted transparent; transition: border-color 0.1s; }
-  .sm-title .anc-btn:hover { border-bottom-color: currentColor; }
-  .sm-title .anc-btn.off { opacity: 0.58; font-weight: 500; }
+  .sm-title .anc-btn { cursor: pointer; border-bottom: 1px dotted transparent; transition: all 0.1s; padding: 0 2px; border-radius: 3px; white-space: nowrap; }
+  .sm-title .anc-btn:hover { border-bottom-color: currentColor; background: rgba(17,24,39,0.08); opacity: 1 !important; }
+  .sm-title .anc-btn.hidden-seg { opacity: 0.35; font-weight: 400; text-decoration: line-through; }
   .sm-title .anc-arrow { color: #9ca3af; font-weight: 400; margin: 0 2px; }
+  svg g.hl-dim { opacity: 0.14 !important; transition: opacity 0.1s ease; }
+  svg g.hl-active { opacity: 1 !important; transition: opacity 0.1s ease; }
+  svg g.hl-active path { stroke-width: 3.1 !important; opacity: 1 !important; }
+  svg g.hl-active polygon.sky { opacity: 0.28 !important; }
+  svg g.hl-active circle.pt { stroke-width: 2.2 !important; }
 
 </style>
 </head>
@@ -574,7 +579,7 @@
   <div class="sec-p">
     Every card shares one Y-axis (<code>0×</code> to <code>4.5×</code>) where <code>1×</code> (dashed line) is that primitive’s smallest unbroken round count today
     (<code>4</code> rounds BLAKE3, <code>6</code> rounds SHA-3/TurboSHAKE, <code>40</code> steps SHA-256/SHA-512, <code>4</code> double-rounds ChaCha20).
-    Broken primitives sit at <code>1×</code> with <code>0% unbroken</code> and a 💥 explosion mark. Ancestor lineages (including <code>Salsa20 → ChaCha20</code> and <code>Panama 💥 → RadioGatún</code>) stay stapled automatically; click any ancestor name in a card header or above to toggle its own card.
+    Broken primitives sit at <code>1×</code> with <code>0% unbroken</code> and a 💥 explosion mark. Ancestor lineages (including <code>Salsa20 → ChaCha20</code> and <code>Panama 💥 → RadioGatún</code>) stay stapled automatically; hover any name above a graph to highlight its lines and points, or click any name above a graph to toggle it on/off for that graph only.
   </div>
   <div class="sm-grid" id="sm-grid"></div>
 
@@ -1234,7 +1239,12 @@ const SHORT_NAME = {
 function shortName(id) { return SHORT_NAME[id] || (byId[id] ? byId[id].name : id); }
 
 const DEFAULT_IDS = PRIMITIVES.filter(p => p.defaultOn).map(p => p.id);
-const state = { checked: new Set(DEFAULT_IDS) };
+// cardHidden maps cardKey -> Set of primitive IDs hidden ONLY on that specific Section A card.
+const state = { checked: new Set(DEFAULT_IDS), cardHidden: {} };
+function hiddenForCard(cardKey, defaultHidden = []) {
+  if (!state.cardHidden[cardKey]) state.cardHidden[cardKey] = new Set(defaultHidden);
+  return state.cardHidden[cardKey];
+}
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 function svgEl(tag, attrs = {}, text = null) {
@@ -1333,10 +1343,44 @@ function moveTT(evt) {
 }
 function hideTT() { tt.style.display = "none"; }
 
+function highlightPrim(targetId, scopeEl = null) {
+  // When hovering a card's own lineage legend (scopeEl != null), highlight ONLY inside that one card!
+  // When hovering the top Ancestry & Lineages bar (scopeEl == null), highlight across Section A & Section B.
+  const cardRoot = scopeEl || document;
+  for (const g of cardRoot.querySelectorAll("svg g[data-seg-id]")) {
+    g.classList.remove("hl-active", "hl-dim");
+    if (!targetId) continue;
+    if (g.getAttribute("data-seg-id") === targetId) g.classList.add("hl-active");
+    else g.classList.add("hl-dim");
+  }
+  if (!scopeEl) {
+    const mainSvg = document.getElementById("main-chart");
+    if (mainSvg) {
+      const hasMatch = targetId && mainSvg.querySelector(`g[data-id="${targetId}"]`);
+      for (const g of mainSvg.querySelectorAll("g[data-id]")) {
+        g.classList.remove("hl-active", "hl-dim");
+        if (!hasMatch) continue;
+        if (g.getAttribute("data-id") === targetId) g.classList.add("hl-active");
+        else g.classList.add("hl-dim");
+      }
+    }
+  }
+}
+
 function togglePrim(id) {
+  highlightPrim(null);
   if (state.checked.has(id)) state.checked.delete(id);
   else state.checked.add(id);
   renderAll();
+}
+
+function toggleCardLegend(cardKey, cid, defaultHidden) {
+  highlightPrim(null);
+  // Strictly scoped to THIS card only — never alters any other card, top bar, or Section B!
+  const hset = hiddenForCard(cardKey, defaultHidden);
+  if (hset.has(cid)) hset.delete(cid);
+  else hset.add(cid);
+  renderSmallMultiples();
 }
 
 function renderLineageBar() {
@@ -1375,6 +1419,8 @@ function renderLineageBar() {
         const brk = isBrokenPrim(p) ? '<span class="boom">💥</span>' : '';
         btn.innerHTML = `<span class="dot" style="background:${col}"></span><span>${shortName(id)}</span>${brk}`;
         btn.addEventListener("click", () => togglePrim(id));
+        btn.addEventListener("mouseenter", () => highlightPrim(id, null));
+        btn.addEventListener("mouseleave", () => highlightPrim(null, null));
         rdiv.appendChild(btn);
       });
     });
@@ -1404,14 +1450,26 @@ function renderSmallMultiples() {
   const cards = [];
 
   const absorbed = new Set();
-  if (state.checked.has("sha3") && state.checked.has("turboshake128")) absorbed.add("sha3");
+  // ONE Sponge/Keccak lineage card (never duplicates even when Panama/RadioGatun/SHA3/TurboSHAKE/MiniSHAKE are all checked)
+  const SPONGE_CHAIN = ["panama", "radiogatun", "sha3", "turboshake128", "minishake128"];
+  const spongeActive = SPONGE_CHAIN.filter(id => state.checked.has(id));
+  const spongeLead = spongeActive.length ? spongeActive[spongeActive.length - 1] : null;
+  for (const id of spongeActive) { if (id !== spongeLead) absorbed.add(id); }
+
+  // ONE ARX/BLAKE hash lineage card (never duplicates even when BLAKE-256/BLAKE2s/BLAKE3 are all checked)
+  const BLAKE_CHAIN = ["blake256", "blake2s", "blake3"];
+  const blakeActive = BLAKE_CHAIN.filter(id => state.checked.has(id));
+  const blakeLead = blakeActive.length ? blakeActive[blakeActive.length - 1] : null;
+  for (const id of blakeActive) { if (id !== blakeLead) absorbed.add(id); }
+
+  // ONE Salsa20/ChaCha20 standalone cipher card when either is checked in the top bar
   if (state.checked.has("salsa20") && state.checked.has("chacha20")) absorbed.add("salsa20");
 
   const ORDER_PRIORITY = [
-    "blake3", "blake2b", "chacha20", "salsa20",
-    "turboshake128", "sha3", "minishake128", "shake128", "k12",
+    "blake3", "blake2s", "blake256", "blake2b", "chacha20", "salsa20",
+    "minishake128", "turboshake128", "sha3", "radiogatun", "panama", "shake128", "k12",
     "sha512", "sha256", "ripemd160", "whirlpool", "tiger", "sm3", "skein", "jh", "groestl", "ascon",
-    "sha1", "gost94", "sha0", "md5", "haval", "ripemd", "md4", "md2", "panama", "snefru2",
+    "sha1", "gost94", "sha0", "md5", "haval", "ripemd", "md4", "md2", "snefru2",
   ];
   const checkedList = PRIMITIVES.filter(p => state.checked.has(p.id) && !absorbed.has(p.id));
   checkedList.sort((a, b) => {
@@ -1421,10 +1479,27 @@ function renderSmallMultiples() {
   });
 
   for (const p of checkedList) {
-    const chain = ancestorChain(p.id);
-    const segs = buildLineageSegments(chain);
-    const curEv = bestEvent(p);
-    cards.push({ id: p.id, chainIds: chain, col: primColor(p), lastPrim: p, lastEv: curEv, gapTxt: fmtUnbrokenLabel(curEv), segs });
+    let cardKey, fullChain, defaultHidden;
+    if (p.id === spongeLead) {
+      cardKey = "lineage:sponge";
+      fullChain = SPONGE_CHAIN;
+      // Default hidden on Sponge card: any successor not checked in the top bar (e.g., MiniSHAKE by default)
+      defaultHidden = ["sha3", "turboshake128", "minishake128"].filter(id => !state.checked.has(id));
+    } else if (p.id === blakeLead) {
+      cardKey = "lineage:blake";
+      fullChain = ["salsa20", "chacha20", "blake256", "blake2s", "blake3"];
+      defaultHidden = ["blake3"].filter(id => !state.checked.has(id));
+    } else {
+      cardKey = "prim:" + p.id;
+      fullChain = ancestorChain(p.id);
+      defaultHidden = [];
+    }
+    const hset = hiddenForCard(cardKey, defaultHidden);
+    const visChain = fullChain.filter(cid => !hset.has(cid));
+    const segs = buildLineageSegments(visChain);
+    const leadP = visChain.length ? byId[visChain[visChain.length - 1]] : p;
+    const curEv = bestEvent(leadP);
+    cards.push({ cardKey, defaultHidden, id: leadP.id, chainIds: fullChain, visSet: new Set(visChain), col: primColor(leadP), lastPrim: leadP, lastEv: curEv, gapTxt: visChain.length ? fmtUnbrokenLabel(curEv) : "All hidden", segs });
   }
 
   for (const cardObj of cards) {
@@ -1444,11 +1519,15 @@ function renderSmallMultiples() {
         titleDiv.appendChild(arr);
       }
       const sp = document.createElement("span");
-      const isOn = state.checked.has(cid);
-      sp.className = "anc-btn" + (isOn ? "" : " off");
+      const isHidden = !cardObj.visSet.has(cid);
+      sp.className = "anc-btn" + (isHidden ? " hidden-seg" : "");
       sp.textContent = (cardObj.chainIds.length === 1 ? byId[cid].name : shortName(cid)) + (isBrokenPrim(byId[cid]) && cid !== cardObj.id ? " 💥" : "");
-      sp.title = `Click to ${isOn ? "hide" : "show"} ${byId[cid].name}'s standalone graph`;
-      sp.addEventListener("click", () => togglePrim(cid));
+      sp.title = isHidden
+        ? `Click to show ${byId[cid].name} on this graph`
+        : `Hover to highlight · Click to hide ${byId[cid].name} from this graph`;
+      sp.addEventListener("click", () => toggleCardLegend(cardObj.cardKey, cid, cardObj.defaultHidden));
+      sp.addEventListener("mouseenter", () => { if (!isHidden) highlightPrim(cid, card); });
+      sp.addEventListener("mouseleave", () => highlightPrim(null, card));
       titleDiv.appendChild(sp);
     });
     card.appendChild(titleDiv);
@@ -1523,14 +1602,15 @@ function renderSmallMultiples() {
       }
       atkPts.push([endYr, segValY(seg, runMax, prevFull)]);
 
+      const segG = svgEl("g", { "data-seg-id": seg.prim.id });
       const polyPts = [
         ...ceilPts.map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`),
         ...atkPts.slice().reverse().map(([yr, v]) => `${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`)
       ].join(" ");
-      svg.appendChild(svgEl("polygon", { points: polyPts, fill: segCol, opacity: isAnc ? 0.08 : 0.14, style: "pointer-events:none" }));
+      segG.appendChild(svgEl("polygon", { class: "sky", points: polyPts, fill: segCol, opacity: isAnc ? 0.08 : 0.14, style: "pointer-events:none" }));
 
       const cD = ceilPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
-      svg.appendChild(svgEl("path", { d: cD, fill: "none", stroke: segCol, "stroke-width": isAnc ? 1.5 : 2.1, opacity: isAnc ? 0.72 : 1, style: "pointer-events:none" }));
+      segG.appendChild(svgEl("path", { d: cD, fill: "none", stroke: segCol, "stroke-width": isAnc ? 1.5 : 2.1, opacity: isAnc ? 0.72 : 1, style: "pointer-events:none" }));
 
       if (si > 0) {
         const prevSeg = cardObj.segs[si - 1];
@@ -1543,27 +1623,27 @@ function renderSmallMultiples() {
       }
 
       const aD = atkPts.map(([yr, v], i) => `${i ? "L" : "M"}${xfn(yr).toFixed(1)},${yfn(v).toFixed(1)}`).join(" ");
-      svg.appendChild(svgEl("path", { d: aD, fill: "none", stroke: "#b91c1c", "stroke-width": isAnc ? 1.45 : 1.9, opacity: isAnc ? 0.75 : 0.95, style: "pointer-events:none" }));
+      segG.appendChild(svgEl("path", { d: aD, fill: "none", stroke: "#b91c1c", "stroke-width": isAnc ? 1.45 : 1.9, opacity: isAnc ? 0.75 : 0.95, style: "pointer-events:none" }));
 
       for (const e of evs) {
         const cx = xfn(e.yr);
         if (e.status === "design") {
           const cy = yfn(segValY(seg, e.full, e.full));
-          svg.appendChild(svgEl("circle", { cx, cy, r: 2.8, fill: "#fff", stroke: segCol, "stroke-width": 1.35, style: "pointer-events:none" }));
+          segG.appendChild(svgEl("circle", { class: "pt", cx, cy, r: 2.8, fill: "#fff", stroke: segCol, "stroke-width": 1.35, style: "pointer-events:none" }));
           const hit = svgEl("circle", { cx, cy, r: 8, fill: "transparent", style: "cursor:pointer" });
           hit.addEventListener("mouseenter", ev => showTT(ev, seg.prim, e));
           hit.addEventListener("mousemove", moveTT);
           hit.addEventListener("mouseleave", hideTT);
-          svg.appendChild(hit);
+          segG.appendChild(hit);
         }
         if (e.broken > 0) {
           const cy = yfn(segValY(seg, e.broken, e.full));
           if (e.status === "broken") {
-            svg.appendChild(starburst(cx, cy, isAnc ? 5.6 : 6.4));
+            segG.appendChild(starburst(cx, cy, isAnc ? 5.6 : 6.4));
           } else {
             const isPre = e.status === "preprint";
-            svg.appendChild(svgEl("circle", {
-              cx, cy, r: isPre ? 3.2 : 2.5,
+            segG.appendChild(svgEl("circle", {
+              class: "pt", cx, cy, r: isPre ? 3.2 : 2.5,
               fill: isPre ? "#fff" : "#b91c1c", stroke: "#b91c1c", "stroke-width": isPre ? 1.45 : 0.8,
               style: "pointer-events:none"
             }));
@@ -1572,21 +1652,29 @@ function renderSmallMultiples() {
           hit.addEventListener("mouseenter", ev => showTT(ev, seg.prim, e));
           hit.addEventListener("mousemove", moveTT);
           hit.addEventListener("mouseleave", hideTT);
-          svg.appendChild(hit);
+          segG.appendChild(hit);
         }
       }
+      svg.appendChild(segG);
     });
 
-    const lastSeg = cardObj.segs[cardObj.segs.length - 1];
-    const lastCeilY = yfn(segValY(lastSeg, cardObj.lastEv.full, cardObj.lastEv.full));
-    const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(segValY(lastSeg, cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
-    const gapPx = lastAtkY - lastCeilY;
-    const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
-    svg.appendChild(svgEl("text", {
-      x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
-      "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
-      "font-size": 10.2, "font-weight": 700
-    }, cardObj.gapTxt));
+    if (cardObj.segs.length) {
+      const lastSeg = cardObj.segs[cardObj.segs.length - 1];
+      const lastCeilY = yfn(segValY(lastSeg, cardObj.lastEv.full, cardObj.lastEv.full));
+      const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(segValY(lastSeg, cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
+      const gapPx = lastAtkY - lastCeilY;
+      const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
+      svg.appendChild(svgEl("text", {
+        x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
+        "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
+        "font-size": 10.2, "font-weight": 700
+      }, cardObj.gapTxt));
+    } else {
+      svg.appendChild(svgEl("text", {
+        x: (x0 + x1) / 2, y: (y0 + y1) / 2, "text-anchor": "middle",
+        fill: "#9ca3af", "font-size": 10.5
+      }, "Click any name above to show on this graph"));
+    }
 
     card.appendChild(svg);
     grid.appendChild(card);
@@ -1903,11 +1991,11 @@ function renderAll() {
   renderLedger();
 }
 
-document.getElementById("btn-default").addEventListener("click", () => { state.checked = new Set(DEFAULT_IDS); renderAll(); });
-document.getElementById("btn-hashes").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id)); renderAll(); });
-document.getElementById("btn-unbroken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash").map(p => p.id)); renderAll(); });
-document.getElementById("btn-broken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => isBrokenPrim(p)).map(p => p.id)); renderAll(); });
-document.getElementById("btn-all").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.map(p => p.id)); renderAll(); });
+document.getElementById("btn-default").addEventListener("click", () => { state.checked = new Set(DEFAULT_IDS); state.cardHidden = {}; renderAll(); });
+document.getElementById("btn-hashes").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash" || p.role === "fallen").map(p => p.id)); state.cardHidden = {}; renderAll(); });
+document.getElementById("btn-unbroken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => p.role === "hash").map(p => p.id)); state.cardHidden = {}; renderAll(); });
+document.getElementById("btn-broken").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.filter(p => isBrokenPrim(p)).map(p => p.id)); state.cardHidden = {}; renderAll(); });
+document.getElementById("btn-all").addEventListener("click", () => { state.checked = new Set(PRIMITIVES.map(p => p.id)); state.cardHidden = {}; renderAll(); });
 
 renderAll();
 
