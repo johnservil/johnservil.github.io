@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Headroom of Unstructured Primitives (1990–2026)</title>
+<title>Safety Margins of Unstructured Primitives (1990–2026)</title>
 <style>
   :root {
     --bg: #fffffe;
@@ -449,7 +449,7 @@
 <div class="wrap">
   <h1>Safety margins of unstructured primitives, <span id="chart-year-span">1990–2026</span></h1>
   <p class="dek">
-    <strong>Design ceiling</strong> (solid top line) vs. <strong>best valid attack reach</strong> (crimson line below), plotted in <strong>actual rounds</strong> so 1–2 round local-diffusion attacks never look scarier than deep multi-round breaks. Attacks begin at the first published break (never jumping artificially from zero).
+    <strong>Design ceiling</strong> (solid top line) vs. <strong>best valid attack reach</strong> (crimson line below), plotted in <strong>actual rounds</strong> so shallow reduced-round attacks never look scarier than deep multi-round breaks. Attacks begin at the first published break (never jumping artificially from zero).
   </p>
 
   <div class="sec-row" style="margin-top:14px;">
@@ -460,7 +460,7 @@
     </div>
   </div>
   <p class="sec-sub" id="panel-a-sub">
-    Solid line = full rounds designed (steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break. Shaded band = first 25% of rounds (local diffusion zone where non-extending collisions are expected). Hover or tap any dot or line for details.
+    Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break. Shaded region = remaining unbroken rounds. Hover or tap any dot or line for details.
   </p>
   <div class="multiples" id="multiples-grid"></div>
 
@@ -493,12 +493,12 @@
     <div class="sec-head" id="panel-b-title">B. Shared Overview: Attack Reach as % of Full Design (0% → 100% Broken)</div>
   </div>
   <p class="sec-sub">
-    All shown primitives on one shared linear scale from <code>0%</code> (no qualifying attack) to <code>100%</code> (full design broken). Each curve starts at its first published qualifying attack — no artificial jump from zero.
+    All shown primitives on one shared linear scale from <code>0%</code> (no qualifying attack) to <code>100%</code> (full design broken). Lower = larger untouched fraction of full rounds. Each curve starts at its first published qualifying attack — no artificial jump from zero. Dotted grey connectors trace design lineages (including <code>Salsa20 → ChaCha20 → BLAKE-256 → BLAKE2s → BLAKE3</code>).
   </p>
   <div class="chart-section">
     <svg id="main-chart" class="main-svg" viewBox="0 0 1040 430" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="chart-foot">
-      <span>Hollow circles = 2026 exploratory preprints · Shaded 0–25% band = low-round local diffusion zone</span>
+      <span>Hollow circles = 2026 preprints/posts · Dotted grey = lineage descent · Lower = larger untouched fraction of full rounds</span>
       <span>Hover or tap any line or dot for details · Toggle primitives in the directory above</span>
     </div>
   </div>
@@ -661,10 +661,8 @@
     Primitives with zero qualifying attacks have unbounded headroom (<code>∞</code>, plotted at the top ceiling).
     Salsa20 and ChaCha20 are measured in double-rounds (10 DR = 20 single-rounds); SHA-2, SM3, RIPEMD-160, and MD/SHA-1 are measured in compression steps.
     To avoid collapsing all broken hashes to 1.00 at publication, fallen MD/SHA hashes are calibrated against SHA-256’s 39-step ruler using approximate per-step mixing weights (MD4 0.45×, MD5/RIPEMD 0.55×, HAVAL-128 0.40×, SHA-0 0.65×, SHA-1 0.75×, SHA-2 1.00×).
-    Related: <a href="./">BLINCS Specification &amp; Comparison Portal</a> ·
+    Related: <a href="https://servil-software-factory.github.io/blincs-paper/">BLINCS Portal</a> ·
     <a href="https://eprint.iacr.org/2012/318">Bernstein &amp; Lange (2012/318)</a> ·
-    <a href="https://github.com/servil-software-factory/blincs-paper/issues/98">Fact-Check Audit (#98)</a> ·
-    <a href="https://github.com/servil-software-factory/blincs-paper/issues/15">GitHub Issue #15</a> ·
     <a href="https://servil-software-factory.github.io/symmetric-cryptography-survey/">Symmetric Cryptography Survey</a>.
   </div>
 </div>
@@ -707,7 +705,14 @@ const PRIMITIVES = [
     lineageGroup: "arx-hash", lineageLabel: "← BLAKE2s",
     events: [
       { yr: 2020, broken: 0, full: 7, label: "Published (10 → 7 R)", comp: "No attack (spec §4.4 gives 2 R trail bounds)", status: "design", note: "Derived from BLAKE2s; 7 rounds. Spec Table 5 lists differential trail probabilities, not a collision or preimage attack." },
-      { yr: 2026, broken: 2.0, full: 7, label: "HashSmash blake3-r2 (exploratory)", comp: "Claimed W ≈ 2^62.62 (+2^54 precomp), M ≈ 36 MiB, p = 0.39 (AT/p ≪ 2^128)", status: "preprint", note: "Exploratory heuristic 2-round candidate (Layr-Labs/hash-smash @ 0350ee27); no full 2-round collision exhibited." }
+      {
+        yr: 2026, broken: 3.0, full: 7, label: "2026 breaks (2 R exploratory → 3 R executed, Goldzweig)", comp: "3 R practical (exhibited 129 B / 3-block std-IV pair; full 512-bit state collision on Block 1)", status: "preprint",
+        note: "Exploratory 2-round HashSmash candidate followed by Goldzweig's exhibited practical 3-round standard-IV collision (Dec 17, 2026).",
+        papers: [
+          { label: "HashSmash blake3-r2 (exploratory)", broken: 2.0, comp: "Claimed W ≈ 2^62.62 (+2^54 precomp), M ≈ 36 MiB, p = 0.39 (AT/p ≪ 2^128)", status: "preprint", note: "Exploratory heuristic 2-round candidate (Layr-Labs/hash-smash @ 0350ee27); no full 2-round collision exhibited." },
+          { label: "Goldzweig (@omergoldz, Dec 17, 2026 — 3 rounds executed)", broken: 3.0, comp: "Practical (exhibited 129 B / 3-block standard-IV pair; exact runtime unreported)", status: "preprint", note: "Actual colliding message pair published at x.com/omergoldz/status/2133592917159629282 and independently verified (3-block ordinary collision: 64 B chosen-CV prefix + 64 B flags=0 colliding block achieving a full 512-bit state collision via a 4-word modular-XOR local collision on m[2,3,11,13] + 1 B 0x00; does not collide at 4–7 rounds)." }
+        ]
+      }
     ]
   },
   {
@@ -1102,8 +1107,8 @@ const state = {
   preprints: true,
   checked: new Set(PRIMITIVES.filter(p => p.defaultOn).map(p => p.id)),
   query: "",
-  sortBy: "year",   // "year" | "margin" | "name"
-  scaleA: "rounds", // "rounds" | "pct"
+  sortBy: "year",
+  scaleA: "rounds",
   hoverId: null,
   hoverLineage: null
 };
@@ -1136,7 +1141,6 @@ function fmtRemain(prim, ev) {
   return `${remStr}/${ev.full} ${prim.unit} left (${Math.round((rem / ev.full) * 100)}%)`;
 }
 
-// Deterministic stable color per primitive
 const STABLE_COLORS = {};
 (function initColors() {
   const fallenCols = ["#78716c", "#a16207", "#9f1239", "#64748b", "#57534e"];
@@ -1241,6 +1245,14 @@ function applyHover() {
     });
   });
 
+  document.querySelectorAll("#main-chart .connector-group").forEach(g => {
+    const pA = PRIMITIVES.find(p => p.id === g.dataset.a);
+    const pB = PRIMITIVES.find(p => p.id === g.dataset.b);
+    const isHl = (hasCheckedHover && (g.dataset.a === id || g.dataset.b === id))
+      || (lid && ((pA && pA.lineage === lid) || (pB && pB.lineage === lid)));
+    g.setAttribute("opacity", isHl ? "1" : "0.72");
+  });
+
   const dirGrid = document.getElementById("dir-grid");
   if (dirGrid) dirGrid.classList.toggle("lin-hovering", Boolean(lid));
 
@@ -1296,8 +1308,8 @@ function renderMultiples() {
     ? "A. Ceiling vs. Valid Attack Reach (% of Full Design)"
     : "A. Ceiling vs. Valid Attack Reach (Actual Rounds per Lineage)";
   document.getElementById("panel-a-sub").innerHTML = isPct
-    ? "Every card normalizes full rounds designed to <code>100%</code> (top ceiling) and plots valid attack reach as <code>%</code> of full rounds starting from the first published attack (no jump from zero). Shaded band = first 25% (local-diffusion zone)."
-    : "Solid line = full rounds designed (steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break (never jumping from zero). Shaded band = first 25% of current rounds (local-diffusion zone where non-extending collisions are expected).";
+    ? "Every card normalizes full rounds designed to <code>100%</code> (top ceiling) and plots valid attack reach as <code>%</code> of full rounds starting from the first published attack (no jump from zero). Shaded region = remaining unbroken fraction."
+    : "Solid line = full rounds designed (1 Salsa20/ChaCha20 double-round = 1 BLAKE/BLAKE2/BLAKE3 round; steps down only when designers choose fewer rounds). Crimson line = best valid attack reach starting from its first published break. Shaded region = remaining unbroken rounds.";
 
   const W = 312, H = 162, x0 = 40, x1 = W - 12, y0 = 18, y1 = H - 22;
   const xfn = yr => x0 + ((yr - bMinYr) / (2026.9 - bMinYr)) * (x1 - x0);
@@ -1309,10 +1321,9 @@ function renderMultiples() {
     return d;
   };
 
-  // Build cards: lineage cards first (shared actual-rounds axis!), then remaining standalone primitives
   const cards = [];
 
-  function buildLineageCard(ids, titleFn, subFn, col) {
+  function buildLineageCard(ids, titleFn, subFn, col, unitOverride = null) {
     const segs = [];
     ids.forEach((id, i) => {
       const pr = PRIMITIVES.find(x => x.id === id);
@@ -1327,7 +1338,7 @@ function renderMultiples() {
     const lastSeg = segs[segs.length - 1];
     const lastEv = lastSeg.evs[lastSeg.evs.length - 1];
     const maxFull = Math.max(...segs.flatMap(s => s.evs.map(e => e.full)));
-    const unit = lastSeg.prim.unit;
+    const unit = unitOverride || lastSeg.prim.unit;
     cards.push({
       title: titleFn(segs, lastSeg, lastEv),
       sub: subFn(segs, lastSeg, lastEv),
@@ -1339,18 +1350,24 @@ function renderMultiples() {
     });
   }
 
-  // 1. ARX hash lineage (BLAKE-256 -> BLAKE2s -> BLAKE3)
-  const arxHashIds = ["blake256", "blake2s", "blake3"].filter(id => state.checked.has(id));
-  if (arxHashIds.length > 1 && state.checked.has("blake3")) {
+  // 1. Full ARX lineage (Salsa20 -> ChaCha20 -> BLAKE -> BLAKE2s -> BLAKE3), matching live margins.html
+  const arxIds = ["salsa20", "chacha20", "blake256", "blake2s", "blake3"].filter(id => state.checked.has(id));
+  if (arxIds.length > 1 && state.checked.has("blake3")) {
     buildLineageCard(
-      arxHashIds,
-      segs => segs.map(s => s.prim.name.replace("BLAKE-256", "BLAKE")).join(" → "),
-      (segs, lastSeg, lastEv) => `Designer cuts 14 → 10 → 7 R; ${lastEv.broken}/${lastEv.full} R (${Math.round(brokenPct(lastEv))}%) preprint stays below BLAKE's 2009 2.5 R`,
-      "#0f766e"
+      arxIds,
+      segs => segs.map(s => s.prim.name.replace("BLAKE-256", "BLAKE").replace("BLAKE2s", "2s").replace("BLAKE3", "3")).join(" → "),
+      (segs, lastSeg, lastEv) => {
+        const atkTxt = lastEv.broken > 0
+          ? `BLAKE3 reach ${lastEv.broken}/${lastEv.full} R (${Math.round(brokenPct(lastEv))}%)`
+          : `0/${lastEv.full} R broken`;
+        return `1 DR = 1 BLAKE R; ceiling 10 → 14 → 10 → 7 R; ${atkTxt}`;
+      },
+      "#0f766e",
+      "R / DR"
     );
   }
 
-  // 2. Salsa20 -> ChaCha20 cipher lineage
+  // 2. Salsa20 -> ChaCha20 cipher lineage card (kept standalone alongside full ARX hash lineage, as on live margins.html)
   const hasSalsaChaCha = state.checked.has("salsa20") && state.checked.has("chacha20");
   if (hasSalsaChaCha) {
     buildLineageCard(
@@ -1362,23 +1379,23 @@ function renderMultiples() {
   }
 
   // 3. Keccak / SHA-3 -> TurboSHAKE128 lineage
-  const keccakChainIds = ["sha3", "turboshake128"].filter(id => state.checked.has(id));
-  const hasKeccakCombo = keccakChainIds.length === 2;
+  const keccakChainIds = ["panama", "radiogatun", "sha3", "turboshake128"].filter(id => state.checked.has(id));
+  const hasKeccakCombo = keccakChainIds.length >= 2 && state.checked.has("sha3") && state.checked.has("turboshake128");
   if (hasKeccakCombo) {
     buildLineageCard(
       keccakChainIds,
-      () => "SHA3-256 → TurboSHAKE128",
+      segs => segs.map(s => s.prim.name.replace("TurboSHAKE128", "TurboSHAKE")).join(" → "),
       (segs, lastSeg, lastEv) => {
-        const s3Ev = segs[0].evs[segs[0].evs.length - 1];
+        const s3Seg = segs.find(s => s.prim.id === "sha3");
+        const s3Ev = s3Seg.evs[s3Seg.evs.length - 1];
         return `Designer cut 24 → 12 R (2023); best attack ${lastEv.broken} R (${Math.round(brokenPct(s3Ev))}% of SHA-3, ${Math.round(brokenPct(lastEv))}% of TurboSHAKE)`;
       },
       "#7e22ce"
     );
   }
 
-  // Standalone cards for all other checked primitives (sorted: live hashes first, then ciphers, then fallen)
   const usedInCombo = new Set([
-    ...(arxHashIds.length > 1 && state.checked.has("blake3") ? arxHashIds : []),
+    ...(arxIds.length > 1 && state.checked.has("blake3") ? arxIds : []),
     ...(hasSalsaChaCha ? ["salsa20", "chacha20"] : []),
     ...(hasKeccakCombo ? keccakChainIds : [])
   ]);
@@ -1422,18 +1439,7 @@ function renderMultiples() {
     const valY = (rounds, full) => isPct ? (full > 0 ? (rounds / full) * 100 : 0) : rounds;
     const yfn = v => y1 - (Math.min(Math.max(v, 0), yMax) / yMax) * (y1 - y0);
 
-    // Light bottom local-diffusion band (first 25% of current design)
-    const floorVal = isPct ? 25 : cardObj.lastEv.full * 0.25;
-    const yFloor = yfn(floorVal);
-    svg.appendChild(svgEl("rect", {
-      x: x0, y: yFloor.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - yFloor).toFixed(1),
-      fill: "#f3f4f6", opacity: 0.9
-    }));
-    svg.appendChild(svgEl("text", {
-      x: x0 + 4, y: (y1 - 4).toFixed(1), fill: "#9ca3af", "font-size": 7.6
-    }, "≤25% local diffusion"));
-
-    // Horizontal gridlines & y-axis labels
+    // Horizontal gridlines & y-axis labels (clean, no arbitrary "local diffusion" zone)
     const ticks = isPct ? [0, 25, 50, 75, 100] : niceRoundTicks(cardObj.maxFull);
     ticks.forEach(tv => {
       const yy = yfn(tv);
@@ -1475,16 +1481,14 @@ function renderMultiples() {
       svg.appendChild(h);
     }
 
-    // Draw each generation segment
     let prevCeilEnd = null;
     cardObj.segs.forEach((seg, sIdx) => {
       const { prim, evs, segEnd } = seg;
+      const segCol = colors[prim.id] || cardObj.col;
 
-      // Ceiling points across full segment lifetime
       const cPts = evs.map(e => [e.yr, valY(e.full, e.full), yfn(valY(e.full, e.full)), e]);
       cPts.push([segEnd, cPts[cPts.length - 1][1], cPts[cPts.length - 1][2], evs[evs.length - 1]]);
 
-      // Attack points ONLY starting from the first event with broken > 0 (NO artificial jump from 0!)
       const atkEvs = evs.filter(e => e.broken > 0);
       const aPts = atkEvs.map(e => [e.yr, valY(e.broken, e.full), yfn(valY(e.broken, e.full)), e]);
       if (aPts.length) {
@@ -1492,7 +1496,6 @@ function renderMultiples() {
         if (lastA[0] < segEnd) aPts.push([segEnd, lastA[1], lastA[2], lastA[3]]);
       }
 
-      // Shaded remaining-margin sky between ceiling and attack (or ceiling and baseline where no attack yet)
       const topPoly = [];
       for (let i = 0; i < cPts.length; i++) {
         if (i > 0) topPoly.push([cPts[i][0], cPts[i - 1][2]]);
@@ -1500,7 +1503,6 @@ function renderMultiples() {
       }
       const botPoly = [];
       if (aPts.length) {
-        // Before first attack: bottom edge at y1; from first attack onward: bottom edge along red attack curve
         const firstAtkYr = aPts[0][0];
         if (firstAtkYr > cPts[0][0]) {
           botPoly.push([cPts[0][0], y1]);
@@ -1516,9 +1518,8 @@ function renderMultiples() {
       }
       botPoly.reverse();
       const polyPts = [...topPoly, ...botPoly].map(pt => `${xfn(pt[0]).toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
-      svg.appendChild(svgEl("polygon", { points: polyPts, fill: cardObj.col, opacity: 0.10, style: "pointer-events:none" }));
+      svg.appendChild(svgEl("polygon", { points: polyPts, fill: segCol, opacity: 0.10, style: "pointer-events:none" }));
 
-      // Dotted grey connector from previous generation ceiling (shows designer round cut cleanly!)
       if (prevCeilEnd) {
         const x1c = xfn(prevCeilEnd[0]).toFixed(1), y1c = prevCeilEnd[2].toFixed(1);
         const x2c = xfn(cPts[0][0]).toFixed(1), y2c = cPts[0][2].toFixed(1);
@@ -1527,29 +1528,36 @@ function renderMultiples() {
           stroke: "#9ca3af", "stroke-width": 1.2, "stroke-dasharray": "2,2", style: "pointer-events:none"
         }));
         const prevPrim = cardObj.segs[sIdx - 1].prim;
+        const prevFull = prevCeilEnd[3].full;
+        const nextFull = evs[0].full;
+        const isCut = nextFull < prevFull;
         addHitLine(x1c, y1c, x2c, y2c, e => {
           e.stopPropagation();
-          showCustomTT(e, `${prevPrim.name} → ${prim.name} (${Math.floor(prim.pub)})`, "des", "DESIGNER ROUND CUT",
-            `Intentional design change: ${prevPrim.full} → ${prim.full} ${prim.unit}`,
-            `Ceiling stepped down because designers chose fewer rounds for ${prim.name}, not because of a new attack.`);
+          showCustomTT(
+            e,
+            `${prevPrim.name} → ${prim.name} (${Math.floor(prim.pub)})`,
+            "des",
+            isCut ? "DESIGNER ROUND CUT" : "LINEAGE HAND-OFF",
+            `${prevPrim.name} (${prevFull} ${prevPrim.unit}) → ${prim.name} (${nextFull} ${prim.unit})`,
+            isCut
+              ? `Ceiling stepped down because designers chose fewer rounds for ${prim.name}, not because of a new attack.`
+              : `${prim.name} descends directly from ${prevPrim.name}'s ARX quarter-round design (1 double-round = 1 BLAKE round).`
+          );
         });
       }
       prevCeilEnd = cPts[cPts.length - 1];
 
-      // Draw solid ceiling step line
-      svg.appendChild(svgEl("path", { d: mkStep(cPts), fill: "none", stroke: cardObj.col, "stroke-width": 2.1, style: "pointer-events:none" }));
+      svg.appendChild(svgEl("path", { d: mkStep(cPts), fill: "none", stroke: segCol, "stroke-width": 2.1, style: "pointer-events:none" }));
       for (let i = 1; i < cPts.length; i++) {
         addHitLine(xfn(cPts[i - 1][0]).toFixed(1), cPts[i - 1][2].toFixed(1), xfn(cPts[i][0]).toFixed(1), cPts[i - 1][2].toFixed(1),
           e => { e.stopPropagation(); showTT(e, prim, cPts[i - 1][3]); });
       }
 
-      // Publication dot on ceiling
       const pubDotX = xfn(cPts[0][0]).toFixed(1), pubDotY = cPts[0][2].toFixed(1);
       svg.appendChild(svgEl("circle", {
-        cx: pubDotX, cy: pubDotY, r: 2.5, fill: "#fffffe", stroke: cardObj.col, "stroke-width": 1.3, style: "pointer-events:none"
+        cx: pubDotX, cy: pubDotY, r: 2.5, fill: "#fffffe", stroke: segCol, "stroke-width": 1.3, style: "pointer-events:none"
       }));
 
-      // Draw crimson attack step line (ONLY from first published attack onward!)
       if (aPts.length >= 2) {
         svg.appendChild(svgEl("path", { d: mkStep(aPts), fill: "none", stroke: "#dc2626", "stroke-width": 1.9, style: "pointer-events:none" }));
         for (let i = 1; i < aPts.length; i++) {
@@ -1562,7 +1570,6 @@ function renderMultiples() {
         }
       }
 
-      // Interactive dots on every attack milestone
       atkEvs.forEach(ev => {
         const cx = xfn(ev.yr).toFixed(1);
         const cy = yfn(valY(ev.broken, ev.full)).toFixed(1);
@@ -1588,7 +1595,6 @@ function renderMultiples() {
       svg.appendChild(makeBoom(xfn(cardObj.brokenPt[0]), yfn(valY(cardObj.brokenPt[1], cardObj.brokenPt[2])), 0.62));
     }
 
-    // Remaining margin callout placed cleanly in the open sky between ceiling and attack
     const lastCeilY = yfn(valY(cardObj.lastEv.full, cardObj.lastEv.full));
     const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(valY(cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
     const gapPx = lastAtkY - lastCeilY;
@@ -1613,35 +1619,23 @@ function renderMain() {
   const colors = colorMap();
 
   const checkedPrims = PRIMITIVES.filter(p => state.checked.has(p.id));
+  const byId = Object.fromEntries(checkedPrims.map(p => [p.id, p]));
   const minYr = getMinYr(checkedPrims);
 
   const livePrims = checkedPrims.filter(p => {
     const ev = currentEvent(p);
     return ev && ev.status !== "broken" && !p.endYr;
   });
-  const fallenPrims = checkedPrims.filter(p => {
-    const ev = currentEvent(p);
-    return ev && ev.status === "broken";
-  });
 
   const rightPitch = livePrims.length > 18 ? 14.0 : 16.5;
   const plotH = Math.max(330, livePrims.length * rightPitch + 24);
   const W = 1040;
-  const x0 = 56, x1 = W - 265, y0 = 36, y1 = y0 + plotH;
+  const x0 = 82, x1 = W - 265, y0 = 36, y1 = y0 + plotH;
   const H = y1 + 48;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
   const xfn = yr => x0 + ((yr - minYr) / (2027.4 - minYr)) * (x1 - x0);
   const yfn = pct => y1 - (Math.min(Math.max(pct, 0), 100) / 100) * (y1 - y0);
-
-  // Shaded 0-25% local diffusion floor band
-  const y25 = yfn(25);
-  svg.appendChild(svgEl("rect", {
-    x: x0, y: y25.toFixed(1), width: (x1 - x0).toFixed(1), height: (y1 - y25).toFixed(1),
-    fill: "#f3f4f6", opacity: 0.88
-  }));
-  svg.appendChild(svgEl("text", { x: x0 + 8, y: (y1 - 8).toFixed(1), fill: "#6b7280", "font-size": 10.2, "font-style": "italic" },
-    "0–25% local diffusion zone (trivial 1–2 round attacks that do not extend) · Lower = larger untouched safety margin"));
 
   // Top labels
   svg.appendChild(svgEl("text", { x: x0, y: 14, fill: "#4b5563", "font-size": 10.8, "font-weight": 600 },
@@ -1649,7 +1643,7 @@ function renderMain() {
   svg.appendChild(svgEl("text", { x: W - 4, y: 14, "text-anchor": "end", fill: "#6b7280", "font-size": 10.2, "font-weight": 600 },
     "% broken (% left)"));
 
-  // Horizontal gridlines (0%, 25%, 50%, 75%, 100%)
+  // Clean horizontal gridlines (0%, 25%, 50%, 75%, 100%) — no arbitrary shaded zone
   [0, 25, 50, 75, 100].forEach(v => {
     const yy = yfn(v);
     const isRoof = v === 100;
@@ -1665,7 +1659,7 @@ function renderMain() {
     }, isRoof ? "100% broken" : `${v}%`));
   });
 
-  // Year axis (cleanly stop 5-yr ticks at 2020 so 2025 never crowds 2026)
+  // Year axis
   svg.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#d1d5db", "stroke-width": 0.9 }));
   const ticks = [minYr];
   for (let yr = Math.ceil(minYr / 5) * 5; yr <= 2020; yr += 5) {
@@ -1676,6 +1670,71 @@ function renderMain() {
     const xx = xfn(yr);
     svg.appendChild(svgEl("line", { x1: xx.toFixed(1), y1: y1, x2: xx.toFixed(1), y2: y1 + 4, stroke: "#9ca3af", "stroke-width": 0.9 }));
     svg.appendChild(svgEl("text", { x: xx.toFixed(1), y: y1 + 16, "text-anchor": "middle", fill: "#6b7280", "font-size": 10.2 }, String(yr)));
+  });
+
+  function getMainAnchor(prim) {
+    const evs = getEvents(prim);
+    if (!evs.length) return null;
+    const atkEvs = evs.filter(e => e.broken > 0);
+    const endYr = prim.endYr || 2026.4;
+    const lastEv = evs[evs.length - 1];
+    if (atkEvs.length) {
+      const pts = atkEvs.map(e => ({ yr: e.yr, pct: brokenPct(e) }));
+      if (pts[pts.length - 1].yr < endYr && lastEv.status !== "broken") pts.push({ yr: endYr, pct: pts[pts.length - 1].pct });
+      return { pts, startPt: pts[0], endPt: pts[pts.length - 1] };
+    }
+    const pts = [{ yr: evs[0].yr, pct: 0 }, { yr: endYr, pct: 0 }];
+    return { pts, startPt: pts[0], endPt: pts[pts.length - 1] };
+  }
+  function pctAtYr(pts, yr) {
+    let v = pts[0].pct;
+    for (const p of pts) { if (p.yr <= yr) v = p.pct; }
+    return v;
+  }
+
+  // Dotted lineage hand-off & branch connectors (same lineages as live docs/margins.html)
+  [
+    ["salsa20", "chacha20", "atB"], ["chacha20", "blake256", "atB"], ["blake256", "blake2s", "end"], ["blake2s", "blake3", "end"],
+    ["panama", "radiogatun", "end"], ["radiogatun", "sha3", "end"],
+    ["sha3", "shake128", "atB"], ["sha3", "k12", "atB"], ["sha3", "turboshake128", "atB"], ["sha3", "minishake128", "atB"],
+    ["des", "3des", "atB"], ["des", "rabin_des", "atB"], ["des", "merkle_cbcdes", "atB"], ["des", "merkle_dmdes", "atB"]
+  ].forEach(([aId, bId, mode]) => {
+    if (!byId[aId] || !byId[bId]) return;
+    const pA = getMainAnchor(byId[aId]);
+    const pB = getMainAnchor(byId[bId]);
+    if (!pA || !pB) return;
+    const pObjA = byId[aId], pObjB = byId[bId];
+    const ptB = pB.startPt;
+    const handYr = mode === "end" ? pA.endPt.yr : pObjB.pub;
+    if (Math.abs(ptB.yr - handYr) > 1.5) return;
+    const ptA = mode === "end" ? pA.endPt : { yr: handYr, pct: pctAtYr(pA.pts, handYr) };
+    const cg = svgEl("g", { class: "connector-group", opacity: "0.72" });
+    cg.dataset.a = aId; cg.dataset.b = bId;
+    const x1c = xfn(ptA.yr).toFixed(1), y1c = yfn(ptA.pct).toFixed(1);
+    const x2c = xfn(ptB.yr).toFixed(1), y2c = yfn(ptB.pct).toFixed(1);
+    cg.appendChild(svgEl("line", {
+      x1: x1c, y1: y1c, x2: x2c, y2: y2c,
+      stroke: "#9ca3af", "stroke-width": 1.3, "stroke-dasharray": "3,3", style: "pointer-events:none"
+    }));
+    cg.appendChild(svgEl("circle", {
+      cx: x1c, cy: y1c, r: 2.5, fill: "#fffffe", stroke: colors[aId] || "#6b7280", "stroke-width": 1.2, style: "pointer-events:none"
+    }));
+    const hit = svgEl("line", {
+      x1: x1c, y1: y1c, x2: x2c, y2: y2c,
+      stroke: "transparent", "stroke-width": 10, "pointer-events": "stroke", class: "tt-target", style: "cursor:pointer"
+    });
+    const tipFn = e => {
+      e.stopPropagation();
+      showCustomTT(e, `${pObjA.name} → ${pObjB.name} (${Math.floor(pObjB.pub)})`, "des", "LINEAGE DESCENT",
+        `${pObjB.name} descends from ${pObjA.name}`,
+        `Dotted connector traces design lineage (${pObjA.full} ${pObjA.unit} → ${pObjB.full} ${pObjB.unit}), not an attack.`);
+    };
+    hit.addEventListener("mouseenter", tipFn);
+    hit.addEventListener("mousemove", moveTT);
+    hit.addEventListener("mouseleave", hideTT);
+    hit.addEventListener("click", tipFn);
+    cg.appendChild(hit);
+    svg.appendChild(cg);
   });
 
   const rightLabels = [];
@@ -1749,7 +1808,6 @@ function renderMain() {
         });
       }
     } else {
-      // Zero qualifying attacks: calm dot at 0%
       const cx = xfn(evs[0].yr).toFixed(1), cy = yfn(0).toFixed(1);
       const ex = xfn(endYr).toFixed(1);
       sg.appendChild(svgEl("line", {
@@ -1764,7 +1822,6 @@ function renderMain() {
     svg.appendChild(sg);
   });
 
-  // Non-overlapping right-gutter labels
   rightLabels.sort((a, b) => a.yRaw - b.yRaw || a.prim.name.localeCompare(b.prim.name));
   const minY = y0 + 10, maxY = y1 - 4;
   for (let i = 0; i < rightLabels.length; i++) {
@@ -1792,7 +1849,6 @@ function renderMain() {
     svg.appendChild(g);
   });
 
-  // Broken labels cleanly staggered across two rows above/below 100% roof so 2004 cluster never overlaps
   brokenLabels.sort((a, b) => a.xRaw - b.xRaw);
   const bItems = brokenLabels.map((bl, idx) => {
     const shortName = bl.prim.name.replace(" (3-pass)", "");
@@ -1930,7 +1986,6 @@ function renderDirectory() {
     items.forEach(p => {
       const isOn = state.checked.has(p.id);
       const col = colors[p.id] || "transparent";
-      const ev = currentEvent(p);
       const uPct = currentUnbrokenPct(p);
       const lin = p.lineage ? LINEAGE_MAP[p.lineage] : null;
       const tr = document.createElement("tr");
