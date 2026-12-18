@@ -1115,12 +1115,15 @@ function currentUnbrokenPct(prim) {
 function fmtPct(v) {
   return `${Math.round(v)}%`;
 }
-function fmtRemain(prim, ev) {
-  if (!ev) return "100%";
-  const rem = Math.max(0, ev.full - ev.broken);
-  if (rem <= 1e-6) return "0 (broken)";
-  const remStr = Number.isInteger(rem) ? String(rem) : rem.toFixed(1);
-  return `${remStr}/${ev.full} ${prim.unit} left (${Math.round((rem / ev.full) * 100)}%)`;
+function fmtUnbrokenLabel(ev) {
+  if (!ev) return "100% unbroken";
+  const pct = Math.round(unbrokenPct(ev));
+  return pct <= 0 ? "0% unbroken" : `${pct}% unbroken`;
+}
+function unitWord(unit) {
+  if (unit === "DR") return "double-rounds";
+  if (unit === "st") return "steps";
+  return "rounds";
 }
 
 const STABLE_COLORS = {};
@@ -1145,7 +1148,7 @@ function colorMap() { return STABLE_COLORS; }
 
 const tt = document.getElementById("tooltip");
 function showTT(evt, prim, ev) {
-  const rem = fmtRemain(prim, ev);
+  const rem = fmtUnbrokenLabel(ev);
   const tagCls = ev.status === "preprint" ? "pre" : (ev.status === "broken" ? "brk" : (ev.status === "design" ? "des" : "rev"));
   const tagTxt = ev.status === "preprint" ? "2026 PREPRINT" : (ev.status === "broken" ? "BROKEN" : (ev.status === "design" ? "DESIGN" : "PEER-REVIEWED"));
   if (ev.papers && ev.papers.length > 1) {
@@ -1341,7 +1344,7 @@ function renderMultiples() {
       col, unit, maxFull, segs,
       lastPrim: lastSeg.prim,
       lastEv,
-      gapTxt: fmtRemain(lastSeg.prim, lastEv),
+      gapTxt: fmtUnbrokenLabel(lastEv),
       brokenPt: lastEv.status === "broken" ? [lastEv.yr, lastEv.broken, lastEv.full] : null
     });
   }
@@ -1422,7 +1425,7 @@ function renderMultiples() {
       segs: [{ prim: p, evs, segEnd: p.endYr || 2027.05 }],
       lastPrim: p,
       lastEv,
-      gapTxt: fmtRemain(p, lastEv),
+      gapTxt: fmtUnbrokenLabel(lastEv),
       brokenPt: brkEv ? [brkEv.yr, brkEv.broken, brkEv.full] : null
     });
   });
@@ -1431,11 +1434,12 @@ function renderMultiples() {
     const card = document.createElement("div");
     card.className = "sm-card";
     const uInfo = minUnbroken(cardObj.lastEv);
+    const uw = unitWord(cardObj.lastPrim.unit);
     const normSub = (isNorm && uInfo)
       ? (uInfo.broken
-        ? `Broken (${cardObj.lastEv.full}/${cardObj.lastEv.full} ${cardObj.lastPrim.unit}); plotted at 1.00× threshold`
-        : `1× = ${uInfo.u} ${cardObj.lastPrim.unit} (smallest unbroken) · ceiling ${(cardObj.lastEv.full / uInfo.u).toFixed(2)}× · attack ${cardObj.lastEv.broken}/${cardObj.lastEv.full} ${cardObj.lastPrim.unit}`)
-      : (isNorm ? `0 qualifying attacks (uncalibrated against 1× unbroken)` : cardObj.sub);
+        ? `Fully broken (${cardObj.lastEv.full} of ${cardObj.lastEv.full} ${uw})`
+        : `1× = ${uInfo.u} unbroken ${uw} · ${cardObj.lastEv.broken} of ${cardObj.lastEv.full} ${uw} attacked`)
+      : (isNorm ? `0 qualifying attacks (uncalibrated)` : cardObj.sub);
     card.innerHTML = `<div class="sm-title" style="color:${cardObj.col}">${cardObj.title}</div><div class="sm-sub">${normSub}</div>`;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
 
@@ -1468,8 +1472,8 @@ function renderMultiples() {
     });
     svg.appendChild(svgEl("text", { x: x0 + 2, y: 10, fill: "#6b7280", "font-size": 8.2 },
       isNorm
-        ? (uInfo ? (uInfo.broken ? "× broken full design" : `× smallest unbroken (${uInfo.u} ${cardObj.lastPrim.unit})`) : "no attack (uncalibrated)")
-        : (isPct ? "% of full design" : `${cardObj.unit} (actual)`)));
+        ? (uInfo ? (uInfo.broken ? "× full design" : "× smallest unbroken") : "uncalibrated")
+        : (isPct ? "% of full design" : `${uw} (actual)`)));
 
     // X-axis & year ticks
     svg.appendChild(svgEl("line", { x1: x0, y1: y1, x2: x1, y2: y1, stroke: "#9ca3af", "stroke-width": 0.9 }));
@@ -1609,14 +1613,11 @@ function renderMultiples() {
     const lastAtkY = cardObj.lastEv.broken > 0 ? yfn(valY(cardObj.lastEv.broken, cardObj.lastEv.full)) : y1;
     const gapPx = lastAtkY - lastCeilY;
     const yLbl = gapPx >= 18 ? (lastCeilY + lastAtkY) / 2 + 3 : Math.max(y0 + 11, lastCeilY - 6);
-    const calloutTxt = isNorm && uInfo && !uInfo.broken
-      ? `${(cardObj.lastEv.full / uInfo.u).toFixed(2)}× (${cardObj.gapTxt.replace(/ \(.*\)/, "")})`
-      : cardObj.gapTxt;
     svg.appendChild(svgEl("text", {
       x: x1 - 4, y: Math.min(y1 - 6, Math.max(y0 + 11, yLbl)).toFixed(1),
       "text-anchor": "end", fill: cardObj.lastEv.status === "broken" ? "#991b1b" : cardObj.col,
-      "font-size": 9.4, "font-weight": 700
-    }, calloutTxt));
+      "font-size": 9.8, "font-weight": 700
+    }, cardObj.gapTxt));
 
     card.appendChild(svg);
     grid.appendChild(card);
@@ -1654,7 +1655,7 @@ function renderMain() {
   svg.appendChild(svgEl("text", { x: x0, y: 14, fill: "#4b5563", "font-size": 10.8, "font-weight": 600 },
     "Valid attack reach (% of full rounds; 100% = full design broken)"));
   svg.appendChild(svgEl("text", { x: W - 4, y: 14, "text-anchor": "end", fill: "#6b7280", "font-size": 10.2, "font-weight": 600 },
-    "% broken (% left)"));
+    "% unbroken"));
 
   // Clean horizontal gridlines (0%, 25%, 50%, 75%, 100%) — no arbitrary shaded zone
   [0, 25, 50, 75, 100].forEach(v => {
@@ -1765,10 +1766,11 @@ function renderMain() {
     const lastEv = currentEvent(prim);
 
     if (atkEvs.length) {
-      let runMaxPct = 0;
+      let runMaxRounds = 0;
       const pts = atkEvs.map(e => {
-        runMaxPct = Math.max(runMaxPct, brokenPct(e));
-        return { yr: e.yr, pct: runMaxPct, ev: e };
+        runMaxRounds = Math.max(runMaxRounds, e.broken);
+        const pct = e.full > 0 ? Math.min(100, (runMaxRounds / e.full) * 100) : 0;
+        return { yr: e.yr, pct, ev: e };
       });
       if (pts[pts.length - 1].yr < endYr && lastEv.status !== "broken") {
         pts.push({ yr: endYr, pct: pts[pts.length - 1].pct, ev: lastEv, synthetic: true });
@@ -1817,11 +1819,10 @@ function renderMain() {
 
       if (lastEv.status !== "broken" && !prim.endYr) {
         const lastPt = pts[pts.length - 1];
-        const bP = Math.round(lastPt.pct);
-        const lP = 100 - bP;
+        const lP = Math.round(100 - lastPt.pct);
         rightLabels.push({
           prim, col, lastYr: lastPt.yr, yRaw: yfn(lastPt.pct), yPos: yfn(lastPt.pct),
-          valTxt: `${bP}% (${lP}% left)`
+          valTxt: `${lP}% unbroken`
         });
       }
     } else {
@@ -1832,7 +1833,7 @@ function renderMain() {
       }));
       sg.appendChild(svgEl("circle", { cx, cy, r: 3.0, fill: "#fffffe", stroke: col, "stroke-width": 1.4, style: "pointer-events:none" }));
       if (!prim.endYr) {
-        rightLabels.push({ prim, col, lastYr: endYr, yRaw: yfn(0), yPos: yfn(0), valTxt: `0% (100% left)` });
+        rightLabels.push({ prim, col, lastYr: endYr, yRaw: yfn(0), yPos: yfn(0), valTxt: `100% unbroken` });
       }
     }
 
